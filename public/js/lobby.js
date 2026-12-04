@@ -62,15 +62,28 @@
       line("M20 24h70v46", 2, 0.5) + line("M28 60l14-16 12 8 22-20", 2.600, 0.8),
   };
 
+  // Rol avatarlari: qahramon portretlari (media/images/avatars/<ROL>.jpg); yuklanmasa siluet chiziladi
   function drawFigures() {
     document.querySelectorAll(".role-btn").forEach((btn, i) => {
-      const id = `fg${i}`;
       const el = btn.querySelector(".figure");
       el.setAttribute("aria-hidden", "true");
-      el.innerHTML = `<svg viewBox="0 0 200 264" preserveAspectRatio="xMidYMax meet"><defs>
-        <linearGradient id="${id}" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0" stop-color="currentColor"/><stop offset=".5" stop-color="currentColor" stop-opacity=".62"/><stop offset="1" stop-color="currentColor" stop-opacity=".3"/></linearGradient>
-        </defs><g fill="rgb(var(--t0c))" stroke="rgb(var(--t0c))" stroke-width="5" stroke-linejoin="round">${FIGURES[btn.dataset.role]}</g><g fill="url(#${id})">${FIGURES[btn.dataset.role]}</g></svg>`;
+      const img = new Image();
+      img.className = "avatar";
+      img.alt = "";
+      img.decoding = "async";
+      img.onerror = () => drawSilhouette(btn, el, i);
+      img.src = `media/images/avatars/${btn.dataset.role}.jpg`;
+      el.classList.add("has-avatar");
+      el.replaceChildren(img);
     });
+  }
+
+  function drawSilhouette(btn, el, i) {
+    el.classList.remove("has-avatar");
+    const id = `fg${i}`;
+    el.innerHTML = `<svg viewBox="0 0 200 264" preserveAspectRatio="xMidYMax meet"><defs>
+      <linearGradient id="${id}" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0" stop-color="currentColor"/><stop offset=".5" stop-color="currentColor" stop-opacity=".62"/><stop offset="1" stop-color="currentColor" stop-opacity=".3"/></linearGradient>
+      </defs><g fill="rgb(var(--t0c))" stroke="rgb(var(--t0c))" stroke-width="5" stroke-linejoin="round">${FIGURES[btn.dataset.role]}</g><g fill="url(#${id})">${FIGURES[btn.dataset.role]}</g></svg>`;
   }
 
   // ---------- Tungi shahar ----------

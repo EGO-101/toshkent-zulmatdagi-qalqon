@@ -317,6 +317,16 @@ input[type="range"] { width: 100%; accent-color: var(--blue); }
 .role-btn:nth-child(3n) .figure svg { animation-delay: -3.4s; }
 .role-btn:hover .figure svg { animation-duration: 2.4s; }
 @keyframes breathe { 50% { transform: scale(1.022, 1.03); } }
+/* Rol avatarlari (portret) */
+.role-btn .figure.has-avatar { inset: 0; }
+.role-btn .figure .avatar {
+  width: 100%; height: 100%; display: block; object-fit: cover; object-position: 50% 12%;
+  -webkit-mask-image: linear-gradient(180deg, #000 62%, transparent 96%); mask-image: linear-gradient(180deg, #000 62%, transparent 96%);
+  filter: saturate(0.92) contrast(1.04); transition: transform 0.45s ease, filter 0.25s;
+}
+.role-btn .figure.has-avatar::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(var(--c), 0.10), transparent 40%); box-shadow: inset 0 0 0 1px rgba(var(--c), 0.25); pointer-events: none; }
+.role-btn:hover .figure .avatar, .role-btn:focus-visible .figure .avatar { transform: scale(1.04); filter: saturate(1.05) contrast(1.06); }
+@media (prefers-reduced-motion: reduce) { .role-btn .figure .avatar { transition: none; } }
 .role-btn .cap { position: relative; padding: 42px 16px 15px; min-height: 124px; display: flex; flex-direction: column; justify-content: flex-end; gap: 3px; background: linear-gradient(180deg, transparent, rgba(var(--t0c), 0.88) 44%); }
 .role-btn .cap i { font-style: normal; font-weight: 750; font-size: 12px; color: rgb(var(--c)); }
 .role-btn .cap strong { font-size: 16px; line-height: 1.2; }
