@@ -11,6 +11,9 @@
 - Yangilash: yangi `.exe` ni ustidan ishga tushiring. Hisobotlar va qo‘shilgan media saqlanadi, eski `balance.json` nusxasi `balance_eski.json` bo‘lib qoladi.
 - Qayta yig‘ish: `powershell -ExecutionPolicy Bypass -File tools\ornatuvchi\build.ps1`
 
+## Internetga joylash
+Server `ONLINE=1` bilan ishga tushsa, har tashrif buyuruvchi alohida xona oladi (`?r=abcde`), jamoa shu havola bilan qo‘shiladi, hisobotlar diskka yozilmaydi. Render.com sozlamasi: `render.yaml`.
+
 ## Tillar
 O‘zbek (lotin), o‘zbek (kirill), rus, ingliz. Lug‘at: `public/i18n/dict_ui.js` va `dict_scenario.js`. Kirill yozuvi avtomatik hosil bo‘ladi. Ovozlar o‘zbekcha.
 

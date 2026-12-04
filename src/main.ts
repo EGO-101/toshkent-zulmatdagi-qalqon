@@ -8,6 +8,7 @@ import { WebSocketTransport } from "@colyseus/ws-transport";
 import { BlackoutRoom, completedAarArchive } from "./rooms/BlackoutRoom.js";
 
 import { startHttpsProxy } from "./https/httpsProxy.js";
+import { ONLINE } from "./online.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PORT = Number(process.env.PORT) || 2567;
@@ -27,7 +28,7 @@ const server = defineServer({
   // Standart 4 KB chegara ratsiya ovozini sig‘dirmaydi va gapirgan o‘yinchini uzib qo‘yadi
   transport: new WebSocketTransport({ maxPayload: 256 * 1024 }),
   rooms: {
-    blackout_tashkent: defineRoom(BlackoutRoom),
+    blackout_tashkent: defineRoom(BlackoutRoom).filterBy(["code"]),
   },
   express: (app) => {
     app.use(cors());
@@ -48,7 +49,7 @@ const server = defineServer({
 
     // Kirish ekranidagi QR-kod uchun tarmoq manzillari
     app.get("/api/lan", (_req, res) => {
-      res.json({ addresses: lanAddresses().map((ip) => `https://${ip}:${HTTPS_PORT}`) });
+      res.json({ online: ONLINE, addresses: ONLINE ? [] : lanAddresses().map((ip) => `https://${ip}:${HTTPS_PORT}`) });
     });
 
     app.get("/api/aar/:roomId", (req, res) => {
@@ -63,6 +64,7 @@ const server = defineServer({
 
 server.listen(PORT).then(() => {
   console.log(`[TOSHKENT-BLACKOUT] v3.0 server ishga tushdi: http://localhost:${PORT}`);
+  if (ONLINE) return; // HTTPS ni hosting beradi
   const addresses = lanAddresses();
   startHttpsProxy({ httpPort: PORT, httpsPort: HTTPS_PORT, addresses, dir: path.resolve(__dirname, "../data/cert") });
   addresses.forEach((ip) => {

@@ -366,13 +366,29 @@
     return true;
   }
 
+  // Internet serveri: har tashrif buyuruvchiga alohida xona, havolasi bilan jamoa qo'shiladi
+  const serverInfo = fetch("api/lan").then((r) => r.json()).catch(() => ({ addresses: [] }));
+  async function setupOnline() {
+    if (!(await serverInfo).online) return;
+    const q = new URLSearchParams(location.search);
+    if (!/^[a-z0-9]{5}$/.test(q.get("r") || "")) {
+      const abc = "abcdefghjkmnpqrstuvwxyz23456789";
+      const code = [...crypto.getRandomValues(new Uint8Array(5))].map((n) => abc[n % abc.length]).join("");
+      history.replaceState(null, "", `${location.pathname}?r=${code}`);
+    }
+    document.getElementById("online-hint").classList.remove("hidden");
+  }
+
   async function showQr() {
     const box = document.getElementById("qr-pop");
     if (!box.classList.contains("hidden")) return box.classList.add("hidden");
-    const { addresses } = await fetch("api/lan").then((r) => r.json()).catch(() => ({ addresses: [] }));
+    const info = await fetch("api/lan").then((r) => r.json()).catch(() => ({ addresses: [] }));
+    const addresses = info.online ? [location.href] : info.addresses;
     const url = addresses[0];
     box.querySelector("code").textContent = addresses.join("  ");
-    box.querySelector("p span").textContent = url
+    box.querySelector("p span").textContent = info.online
+      ? "Havolani jamoadoshlaringizga yuboring yoki QR-kodni skanerlashsin. Har kim o‘z rolini tanlaydi."
+      : url
       ? "Shu tarmoqdagi telefon, planshet yoki kompyuter kamerasi bilan skanerlang. Brauzer ogohlantirsa: «Qo‘shimcha» → «Davom etish»."
       : "Kompyuter hech qanday tarmoqqa ulanmagan. Wi-Fi yoki kabelga ulang va qayta bosing.";
     box.querySelector("canvas").classList.toggle("hidden", !url || !drawQr(box.querySelector("canvas"), url));
@@ -383,6 +399,7 @@
     drawFigures();
     startCity(document.getElementById("lobby-canvas"));
     document.getElementById("btn-qr").onclick = showQr;
+    window.Lobby.ready = setupOnline();
   }
 
   window.Lobby = { start, qrMatrix, FIGURES };

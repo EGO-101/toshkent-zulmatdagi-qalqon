@@ -19,6 +19,7 @@ import { RippleEngine } from "../engine/RippleEngine.js";
 import { ActionContext, applyCorridors, applyForces, CALL_ROUTES, runRoleAction } from "../engine/RoleActions.js";
 import { FACILITIES, resolveGuards, seedFacilities, setIncident, tickFacilities } from "../engine/Facilities.js";
 import { evaluateRole, Grade } from "../engine/Evaluation.js";
+import { ONLINE } from "../online.js";
 import { applyEffects, BalanceConfig, scaleOptionEffects, ServiceDebt, Tier } from "../engine/Balance.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -119,7 +120,8 @@ export class BlackoutRoom extends Room<{ state: BlackoutRoomState }> {
   state = new BlackoutRoomState();
   // Rollar soni onJoin da cheklanadi; zaxira joy uzilgan o'yinchi qayta kirishi uchun.
   maxClients = 24;
-  autoDispose = false;
+  // Lokal tarmoqda xona yopilmaydi; internetda bo‘sh xona xotirani band qilmasin
+  autoDispose = ONLINE;
 
   private scenarioData!: { beats: ScenarioBeat[] };
   private balance!: BalanceConfig;
@@ -149,10 +151,20 @@ export class BlackoutRoom extends Room<{ state: BlackoutRoomState }> {
   private callSeq = 0;
   private lastRadio = new Map<string, number>();
 
-  onCreate() {
+  private code = "";
+
+  onCreate(options?: { code?: string }) {
+    if (ONLINE) {
+      this.code = String(options?.code ?? "");
+      if (!/^[a-z0-9]{5}$/.test(this.code)) throw new Error("Xona kodi noto‘g‘ri.");
+    }
     this.initGame();
     this.registerMessageHandlers();
     this.setSimulationInterval(() => this.onTickSecond(), 1000);
+  }
+
+  onDispose() {
+    if (ONLINE) completedAarArchive.delete(this.roomId);
   }
 
   initGame() {
@@ -165,7 +177,8 @@ export class BlackoutRoom extends Room<{ state: BlackoutRoomState }> {
     this.recordMetrics("START");
   }
 
-  onJoin(client: Client, options: { role?: RoleCode; callsign?: string }) {
+  onJoin(client: Client, options: { role?: RoleCode; callsign?: string; code?: string }) {
+    if (ONLINE && options?.code !== this.code) throw new Error("Xona kodi noto‘g‘ri.");
     const role = options?.role as RoleCode;
     if (!ALL_ROLES.includes(role)) throw new Error("Noma’lum rol.");
 
@@ -487,6 +500,7 @@ export class BlackoutRoom extends Room<{ state: BlackoutRoomState }> {
         client.send("archive_list", this.listArchive());
         return null;
       case "archive_get": {
+        if (ONLINE) return no("Hisobot topilmadi.");
         const name = path.basename(String(p.file || ""));
         const file = path.join(DATA_DIR, "aar", name);
         if (!/^[\w.-]+\.json$/.test(name) || !fs.existsSync(file)) return no("Hisobot topilmadi.");
@@ -548,6 +562,7 @@ export class BlackoutRoom extends Room<{ state: BlackoutRoomState }> {
   }
 
   private listArchive() {
+    if (ONLINE) return []; // begona jamoalar hisoboti ko‘rinmasin
     const dir = path.join(DATA_DIR, "aar");
     if (!fs.existsSync(dir)) return [];
     return fs.readdirSync(dir).filter((f) => f.endsWith(".json")).sort().reverse().slice(0, 60).flatMap((file) => {
@@ -893,7 +908,7 @@ export class BlackoutRoom extends Room<{ state: BlackoutRoomState }> {
   }
 
   private saveReport(report: { roomId: string; finishedAt: string }) {
-    if (!report.roomId) return; // sinov rejimi
+    if (!report.roomId || ONLINE) return; // sinov rejimi yoki internet serveri
     try {
       const dir = path.join(DATA_DIR, "aar");
       fs.mkdirSync(dir, { recursive: true });

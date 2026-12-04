@@ -7,6 +7,8 @@ window.I18N.add([
   ["IIBB shtab simulyatori", "Симулятор штаба ГУВД", "Police HQ simulator"],
   ["Toshkent: Zulmatdagi Qalqon", "Ташкент: Щит во тьме", "Tashkent: Shield in the Dark"],
   ["Lavozimingizni tanlang va shtab tarmog‘iga ulaning", "Выберите должность и подключитесь к сети штаба", "Choose your post and join the HQ network"],
+  ["Yolg‘iz sinash uchun «IIBB Boshlig‘i» ni tanlang. Bu o‘quv o‘yini, rasmiy tizim emas.", "Чтобы попробовать в одиночку, выберите «Начальник ГУВД». Это учебная игра, а не официальная система.", "To try it solo, choose the Police Chief role. This is a training game, not an official system."],
+  ["Havolani jamoadoshlaringizga yuboring yoki QR-kodni skanerlashsin. Har kim o‘z rolini tanlaydi.", "Отправьте ссылку команде или дайте отсканировать QR-код. Каждый выбирает свою роль.", "Send the link to your teammates or let them scan the QR code. Everyone picks their own role."],
   ["Boshqa qurilmani ulash (QR)", "Подключить другое устройство (QR)", "Connect another device (QR)"],
   ["Chaqiruv belgisi (masalan: Boshliq-1)", "Позывной (например: Начальник-1)", "Call sign (for example: Chief-1)"],
   ["IIBB Boshlig‘i", "Начальник ГУВД", "Police Chief"],

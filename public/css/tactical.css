@@ -288,6 +288,7 @@ input[type="range"] { width: 100%; accent-color: var(--blue); }
 .lobby-call { display: flex; gap: 10px; align-items: center; padding: 10px; border-radius: 20px; }
 .lobby-call input { flex: 1; font-size: 16px; min-height: 46px; border-radius: 14px; }
 .lobby-call .btn { min-height: 46px; }
+.online-hint { margin: 0; color: var(--soft); text-align: center; }
 .role-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 13px; }
 .role-btn {
   --c: var(--acc);

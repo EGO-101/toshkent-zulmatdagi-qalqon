@@ -12,6 +12,11 @@
   const { ROLE_NAMES, esc } = window.AarReport;
   const params = new URLSearchParams(location.search);
   const role = params.get("role");
+  // Internet serverida jamoaning xona kodi (?r=abcde); lokal tarmoqda bo'lmaydi
+  const lobbyUrl = () => {
+    const code = new URLSearchParams(location.search).get("r");
+    return location.pathname + (code ? `?r=${encodeURIComponent(code)}` : "");
+  };
   window.RoleModules = window.RoleModules || {};
 
   let room = null;
@@ -221,7 +226,7 @@
 
   // Sahifa yangilanganda eski ulanish bir lahza band ko'rinishi mumkin
   async function joinWithRetry(client) {
-    const options = { role, callsign: params.get("callsign") || undefined };
+    const options = { role, callsign: params.get("callsign") || undefined, code: params.get("r") || undefined };
     for (let attempt = 0; ; attempt++) {
       try {
         return await client.joinOrCreate("blackout_tashkent", options);
@@ -239,11 +244,14 @@
     input.value = localStorage.getItem("qalqon_callsign") || "";
     setConnection("Rol tanlang", false);
     document.querySelectorAll(".role-btn").forEach((btn) => {
-      btn.onclick = () => {
+      btn.onclick = async () => {
+        await window.Lobby.ready; // xona kodi tayyor bo‘lsin
         const q = new URLSearchParams({ role: btn.dataset.role });
         const callsign = input.value.trim();
         localStorage.setItem("qalqon_callsign", callsign);
         if (callsign) q.set("callsign", callsign);
+        const code = new URLSearchParams(location.search).get("r");
+        if (code) q.set("r", code);
         location.search = q.toString();
       };
     });
@@ -253,7 +261,7 @@
     console.error("[NET]", err);
     setConnection(`Xato: ${err.message || "ulanib bo‘lmadi"}`, false);
     const back = document.createElement("a");
-    back.href = location.pathname;
+    back.href = lobbyUrl();
     back.className = "btn-action";
     back.style.alignSelf = "flex-start";
     back.textContent = "Rol tanlashga qaytish";
@@ -318,7 +326,7 @@
       },
     };
     window.TacticalPTT.onSendAudio = (msg) => room.send("ptt_audio", msg);
-    $("btn-exit").onclick = () => (location.search = "");
+    $("btn-exit").onclick = () => (location.href = lobbyUrl());
     $("btn-start-sim").onclick = () => ctx.startSimulation();
     setConnection(ROLE_NAMES[role], true);
     safely(() => mod.mount($("role-workspace"), ctx));
