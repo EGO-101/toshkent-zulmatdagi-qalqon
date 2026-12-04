@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#070b16" />
+  <title>Toshkent: Zulmatdagi Qalqon — IIBB Taktik Shtab Simulyatori</title>
+  <script src="js/theme.js"></script>
+  <link rel="stylesheet" href="css/themes.css" />
+  <link rel="stylesheet" href="css/tactical.css" />
+  <link rel="stylesheet" href="css/roles.css" />
+  <script src="/vendor/colyseus.js"></script>
+</head>
+<body>
+  <!-- Rol tanlash lobbisi (agar URL da ?role=... bo'lmasa ko'rinadi) -->
+  <div id="role-selector-overlay" class="overlay hidden">
+    <canvas id="lobby-canvas" aria-hidden="true"></canvas>
+    <div class="lobby">
+      <div class="lobby-head">
+        <div>
+          <div class="badge-red">IIBB shtab simulyatori</div>
+          <h1>Toshkent: Zulmatdagi Qalqon</h1>
+          <p>Lavozimingizni tanlang va shtab tarmog‘iga ulaning</p>
+        </div>
+        <div class="lobby-side">
+          <div data-theme-row></div>
+          <div data-lang-switch></div>
+        </div>
+      </div>
+      <div class="lobby-call glass">
+        <input id="callsign-input" type="text" placeholder="Chaqiruv belgisi (masalan: Boshliq-1)" maxlength="24" />
+        <button id="btn-qr" type="button" class="btn teal">Boshqa qurilmani ulash (QR)</button>
+      </div>
+      <div id="qr-pop" class="qr-pop glass hidden"><canvas></canvas><p><span></span><code translate="no"></code></p></div>
+      <div class="role-grid">
+        <button class="role-btn" data-role="R0_CHIEF"><span class="figure"></span><span class="cap"><i translate="no">R0</i><strong>IIBB Boshlig‘i</strong><span>Strategik boshqaruv va qonuniylik</span></span></button>
+        <button class="role-btn" data-role="R1_PUBSAFE"><span class="figure"></span><span class="cap"><i translate="no">R1</i><strong>JXX Boshlig‘i</strong><span>12 tuman jamoat xavfsizligi</span></span></button>
+        <button class="role-btn" data-role="R2_YHXB"><span class="figure"></span><span class="cap"><i translate="no">R2</i><strong>YHXB Boshlig‘i</strong><span>Chorrahalar va Yashil yo‘lak</span></span></button>
+        <button class="role-btn" data-role="R3_INFO112"><span class="figure"></span><span class="cap"><i translate="no">R3</i><strong>102/112 va Axborot</strong><span>Triyaj, TETRA va Feyk-radar</span></span></button>
+        <button class="role-btn" data-role="R4_LOGISTICS"><span class="figure"></span><span class="cap"><i translate="no">R4</i><strong>MTT va Shtab aloqa</strong><span>IIBB ta’minoti va Shtab monitori</span></span></button>
+        <button class="role-btn" data-role="R5_INSTRUCTOR"><span class="figure"></span><span class="cap"><i translate="no">R5</i><strong>O‘qituvchi</strong><span>Kuzatuv, boshqaruv va baholash</span></span></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Yuqori status panel -->
+  <header class="top-bar">
+    <div class="top-left">
+      <span id="conn-dot" class="dot offline"></span>
+      <button id="btn-exit" class="btn sm" title="Rol tanlashga qaytish" aria-label="Rol tanlashga qaytish">‹</button>
+      <span id="role-badge" class="role-pill">Ulanmoqda...</span>
+      <span id="beat-badge" class="beat-pill">Tugun: —</span>
+    </div>
+    <div class="top-center">
+      <div class="telemetry-chip"><span>Vaqt</span> <strong id="sim-clock">17.11.2026 18:30</strong></div>
+      <div class="telemetry-chip"><span>Harorat</span> <strong id="sim-temp">-4°C</strong></div>
+      <div class="telemetry-chip timer"><span>Taymer</span> <strong id="beat-timer">05:00</strong></div>
+      <div class="telemetry-chip"><span>Aloqa shovqini</span> <strong id="comms-noise">0%</strong></div>
+    </div>
+    <div class="top-right">
+      <div data-theme-button></div>
+      <div data-lang-switch></div>
+      <button id="btn-mute" class="btn-secondary"></button>
+      <button id="btn-start-sim" class="btn-signal hidden">Simulyatsiyani boshlash</button>
+      <span id="status-pill" class="status-pill">Kutish</span>
+    </div>
+  </header>
+
+  <!-- Prokuratura va tezkor Inject ogohlantirish chiziqlari -->
+  <div id="prosecutor-banner" class="alert-strip red hidden"></div>
+  <div id="inject-banner" class="alert-strip amber hidden"></div>
+
+  <!-- Asosiy plagin ishchi maydoni -->
+  <main id="role-workspace" class="workspace"></main>
+
+  <!-- Pastki qaror va 4 kanalli PTT paneli -->
+  <footer class="bottom-dock">
+    <div id="dock-scene" class="dock-scene hidden"></div>
+    <div class="decision-zone">
+      <div id="prompt-short" class="prompt-line">Shtab signali kutilmoqda...</div>
+      <div id="decision-buttons" class="decision-row"></div>
+    </div>
+
+    <div class="ptt-zone">
+      <div class="ptt-header">
+        <span>TETRA ratsiya</span>
+        <span id="ptt-rx-indicator" class="rx-led">Efir bo‘sh</span>
+      </div>
+      <div class="ptt-channels">
+        <button class="ch-btn active" data-ch="1">1-kanal: Shtab</button>
+        <button class="ch-btn" data-ch="2">2-kanal: JXX/YPX</button>
+        <button class="ch-btn" data-ch="3">3-kanal: 112/MTT</button>
+        <button class="ch-btn" data-ch="4">4-kanal: To‘g‘ri</button>
+      </div>
+      <div class="ptt-controls">
+        <select id="ptt-target-role" title="4-kanal uchun manzil">
+          <option value="">Barchaga (Kanal)</option>
+          <option value="R0_CHIEF">R0 · IIBB Boshlig‘i</option>
+          <option value="R1_PUBSAFE">R1 · JXX</option>
+          <option value="R2_YHXB">R2 · YHXB</option>
+          <option value="R3_INFO112">R3 · 102/112</option>
+          <option value="R4_LOGISTICS">R4 · MTT</option>
+        </select>
+        <button id="btn-ptt-talk" class="ptt-talk-btn">Bosib gapiring [SPACE]</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Yakuniy AAR modal oynasi -->
+  <div id="aar-modal" class="overlay hidden">
+    <div class="aar-box" id="aar-content"></div>
+  </div>
+
+  <div id="scene-splash" class="scene-splash hidden"></div>
+  <div id="intro" class="scene-splash intro hidden"></div>
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="js/i18n.js"></script>
+  <script src="i18n/dict_ui.js"></script>
+  <script src="i18n/dict_scenario.js"></script>
+  <script src="js/icons.js"></script>
+  <script src="js/lobby.js"></script>
+  <script src="js/report.js"></script>
+  <script src="js/sound.js"></script>
+  <script src="js/intro.js"></script>
+  <script src="js/ptt.js"></script>
+  <script src="js/net.js"></script>
+</body>
+</html>

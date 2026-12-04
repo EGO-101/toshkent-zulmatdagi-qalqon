@@ -1,0 +1,3826 @@
+{
+  "schema_version": "toshkent-blackout-b-model-2.1-full",
+  "mode": "PURE_IIBB_B_MODEL",
+  "total_beats": 15,
+  "total_decisions": 75,
+  "default_metrics": {
+    "humanSafety": 76,
+    "utilityStability": 18,
+    "publicTrust": 66,
+    "legality": 100,
+    "resourceReserve": 88,
+    "staffFatigue": 18
+  },
+  "npc_agencies": {
+    "HOKIMIYAT": {
+      "responseDelayMin": 20,
+      "status": "active"
+    },
+    "FVV": {
+      "responseDelayMin": 12,
+      "status": "overloaded"
+    },
+    "SSV": {
+      "responseDelayMin": 15,
+      "status": "critical_diesel"
+    },
+    "HET_MET": {
+      "responseDelayMin": 30,
+      "status": "blackout"
+    },
+    "SUV": {
+      "responseDelayMin": 25,
+      "status": "no_pressure"
+    },
+    "GAZ": {
+      "responseDelayMin": 18,
+      "status": "low_pressure"
+    },
+    "MG": {
+      "responseDelayMin": 10,
+      "status": "joint_plan_ready"
+    }
+  },
+  "beats": [
+    {
+      "beat_id": "B01",
+      "phase": 1,
+      "sim_time": "17.11.2026 18:30",
+      "temperature_c": -4,
+      "real_timer_sec": 360,
+      "title": "Birinchi zarba: Zulmat va zaxira aloqa",
+      "global_media": {
+        "intro_video_slot": "media/video/b01_city_blackout.mp4",
+        "ambient_sfx": "media/audio/sfx/amb_city.mp3",
+        "tension_bed": "media/audio/sfx/bed_tension.mp3"
+      },
+      "roles": {
+        "R0_CHIEF": {
+          "audio_in": "media/audio/b01_r0_in.mp3",
+          "video_slot": "media/video/b01_r0_cabinet_alert.mp4",
+          "prompt_short": "Toshkent to‘liq o‘chdi. 102 bosimda, aloqa 60%. Birinchi strategik buyruq?",
+          "options": [
+            {
+              "key": "A",
+              "tier": "optimal",
+              "label": "Shtab bilan bog‘lanib vazifa taqsimlash",
+              "detail": "FVV va Hokimiyat bilan shtab aloqasi o‘rnatiladi, R1–R4 ga 5 tezkor topshiriq beriladi, ijro kuzatiladi.",
+              "effects": {
+                "humanSafety": 3,
+                "utilityStability": 2,
+                "legality": 1,
+                "staffFatigue": -1
+              },
+              "flags_add": [
+                "b01_hq_synced"
+              ],
+              "audio_out": "media/audio/b01_r0_out_A.mp3",
+              "rationale": "Shtabga ulanish + 5 tezkor topshiriq: FVV/Hokimiyat bilan shtab aloqasi, R1–R4 ga zaxira radio, chorraha va generator auditi buyrug‘i."
+            },
+            {
+              "key": "B",
+              "tier": "partial",
+              "label": "12 tuman hisobotini to‘liq yig‘ish",
+              "detail": "Avval tuman boshliqlaridan 20 daqiqada to‘liq hisobot olinadi, so‘ng qaror chiqariladi.",
+              "effects": {
+                "humanSafety": -2,
+                "publicTrust": -2,
+                "staffFatigue": 1
+              },
+              "issues_add": [
+                "b01_slow_hq_sync"
+              ],
+              "audio_out": "media/audio/b01_r0_out_B.mp3",
+              "rationale": "Faqat 12 tuman holatini kutish: Tashqi shtabga chiqmay, tuman IIO FMB boshliqlarining to‘liq hisobotini 20 daqiqa kutish."
+            },
+            {
+              "key": "C",
+              "tier": "suboptimal",
+              "label": "Asosiy kuchni markazda jamlash",
+              "detail": "Chekka tuman naryadlari markazga olinadi, maydon va ma’muriy binolar himoyaga olinadi.",
+              "effects": {
+                "humanSafety": -5,
+                "publicTrust": -4,
+                "resourceReserve": -4
+              },
+              "issues_add": [
+                "b01_outer_districts_empty"
+              ],
+              "audio_out": "media/audio/b01_r0_out_C.mp3",
+              "rationale": "Barcha kuchlarni markazga yig‘ish: Chekka tumanlar naryadlarini yechib, faqat markaziy maydon va ma’muriy binolarni o‘rash."
+            }
+          ]
+        },
+        "R1_PUBSAFE": {
+          "audio_in": "media/audio/b01_r1_in.mp3",
+          "video_slot": "media/video/b01_r1_metro_exits.mp4",
+          "prompt_short": "50 metro bekati va liftlarda odamlar qoldi. Tuman JXX kuchlari qayerga?",
+          "options": [
+            {
+              "key": "A",
+              "tier": "optimal",
+              "label": "Metro tugunlari va muhim obyektlar",
+              "detail": "5 tutashuv bekatiga perimetr qo‘yiladi, shifoxona va podstansiyaga MG bilan chiqiladi.",
+              "effects": {
+                "humanSafety": 4,
+                "publicTrust": 2
+              },
+              "flags_add": [
+                "b01_metro_secured"
+              ],
+              "audio_out": "media/audio/b01_r1_out_A.mp3",
+              "rationale": "5 tutashuv bekati + MG bilan obyektlar: Metro chiqishlarida perimetr, Milliy gvardiya bilan hamkorlik rejasida shifoxona va podstansiyalar."
+            },
+            {
+              "key": "B",
+              "tier": "partial",
+              "label": "Bozor va savdo markazlarini yopish",
+              "detail": "Asosiy PPX kuchlari Chorsu va yirik do‘konlarga boradi, metroga keyingi guruh chiqadi, natija yoziladi.",
+              "effects": {
+                "humanSafety": -3,
+                "publicTrust": -1
+              },
+              "issues_add": [
+                "b01_metro_crush_risk"
+              ],
+              "audio_out": "media/audio/b01_r1_out_B.mp3",
+              "rationale": "Faqat yirik bozorlarni yopish: Asosiy PPX kuchlarini Chorsu va savdo markazlariga tashlab, metro chiqishlarini keyinga qoldirish."
+            },
+            {
+              "key": "C",
+              "tier": "suboptimal",
+              "label": "Tuman bo‘limlarida shay turish",
+              "detail": "Xodimlar FMB binolarida to‘liq tarkibda shay turadi va aniq chaqiruvga qarab chiqadi.",
+              "effects": {
+                "humanSafety": -6,
+                "publicTrust": -5
+              },
+              "issues_add": [
+                "b01_streets_unpatrolled"
+              ],
+              "audio_out": "media/audio/b01_r1_out_C.mp3",
+              "rationale": "Tuman bo‘limlarida zaxirada kutish: Xodimlarni qorong‘i ko‘chalarga chiqarmay, tuman IIO FMB binolarida shay holatda ushlash."
+            }
+          ]
+        },
+        "R2_YHXB": {
+          "audio_in": "media/audio/b01_r2_in.mp3",
+          "video_slot": "media/video/b01_r2_dark_crossroads.mp4",
+          "prompt_short": "Barcha svetoforlar o‘chdi, markaziy halqa qulflanmoqda. YPX harakati?",
+          "options": [
+            {
+              "key": "A",
+              "tier": "optimal",
+              "label": "20 tugun va shifoxona yo‘nalishi",
+              "detail": "Asosiy chorrahalar va RSHTYoIM yo‘nalishiga darhol qo‘lda boshqaruvchi YPX qo‘yiladi.",
+              "effects": {
+                "humanSafety": 3,
+                "utilityStability": 3
+              },
+              "flags_add": [
+                "b01_corridors_open"
+              ],
+              "audio_out": "media/audio/b01_r2_out_A.mp3",
+              "rationale": "20 tugun qo‘lda boshqaruv + RSHTYoIM yo‘lagi: Amir Temur, Mustaqillik, Buyuk Ipak Yo‘li va shifoxona yo‘nalishlariga zudlik bilan YPX qo‘yish."
+            },
+            {
+              "key": "B",
+              "tier": "partial",
+              "label": "THAY kirish postlarini kuchaytirish",
+              "detail": "Erkin va Bektemir postlarida oqim tartibga olinadi, so‘ng ichki chorrahalarga o‘tiladi.",
+              "effects": {
+                "humanSafety": -2,
+                "utilityStability": -3
+              },
+              "issues_add": [
+                "b01_inner_gridlock"
+              ],
+              "audio_out": "media/audio/b01_r2_out_B.mp3",
+              "rationale": "Faqat THAY kirish postlarini ushlash: Erkin va Bektemir postlariga e’tibor berib, ichki shahar chorrahalarini o‘z oqimiga qo‘yish."
+            },
+            {
+              "key": "C",
+              "tier": "suboptimal",
+              "label": "Markaziy ko‘chalarni yopib turish",
+              "detail": "Tirbandlik kuchaymasligi uchun markazda transport harakati vaqtincha to‘liq to‘xtatiladi, holat kuzatiladi.",
+              "effects": {
+                "humanSafety": -4,
+                "utilityStability": -5,
+                "publicTrust": -3
+              },
+              "issues_add": [
+                "b01_total_gridlock"
+              ],
+              "audio_out": "media/audio/b01_r2_out_C.mp3",
+              "rationale": "Markaziy ko‘chalarni to‘liq yopish: Barcha transport harakatini to‘xtatib, aylanma yo‘lsiz blokada qo‘yish."
+            }
+          ]
+        },
+        "R3_INFO112": {
+          "audio_in": "media/audio/b01_r3_in.mp3",
+          "video_slot": "media/video/b01_r3_dispatch_112.mp4",
+          "prompt_short": "Uyali aloqa 60% da, 400 ta 102/112 chaqiruv. Aloqa va 1-xabar qarori?",
+          "options": [
+            {
+              "key": "A",
+              "tier": "optimal",
+              "label": "TETRA, hayotiy triyaj va qisqa xabar",
+              "detail": "Zaxira radioga o‘tiladi, SOS FVV ga uzatiladi, Hokimiyat bilan kelishilgan xabar beriladi, ijro kuzatiladi.",
+              "effects": {
+                "humanSafety": 3,
+                "publicTrust": 4
+              },
+              "flags_add": [
+                "b01_tetra_stable"
+              ],
+              "audio_out": "media/audio/b01_r3_out_A.mp3",
+              "rationale": "TETRA zaxira + 112 hayot triyaji + kelishilgan xabar: Zaxira radioga o‘tish, lift/tibbiyot SOS ni FVV ga uzatish, Hokimiyat bilan muddatsiz rasmiy xabar."
+            },
+            {
+              "key": "B",
+              "tier": "partial",
+              "label": "TETRA va tiklanish vaqti haqida xabar",
+              "detail": "Zaxira radioga o‘tiladi, aholiga elektr 2 soat atrofida qaytishi aytilib tinchlantiriladi.",
+              "effects": {
+                "publicTrust": 1
+              },
+              "issues_add": [
+                "b01_false_eta_promise"
+              ],
+              "audio_out": "media/audio/b01_r3_out_B.mp3",
+              "rationale": "TETRA yoqish, lekin «2 soatda yonadi» deyish: Aloqani tiklash, ammo aholini tinchlantirish uchun tasdiqlanmagan tiklanish muddatini aytish."
+            },
+            {
+              "key": "C",
+              "tier": "suboptimal",
+              "label": "Uyali aloqa tiklanishini kutish",
+              "detail": "Batareya tejaladi, 102 chaqiruvlari umumiy navbatda qabul qilinadi, xabar keyin beriladi.",
+              "effects": {
+                "humanSafety": -4,
+                "publicTrust": -5
+              },
+              "issues_add": [
+                "b01_comms_blindness"
+              ],
+              "audio_out": "media/audio/b01_r3_out_C.mp3",
+              "rationale": "Uyali aloqa qaytishini kutish + sukut: TETRA zaxirasini kechiktirib, barcha 102 chaqiruvlarini umumiy navbatda qoldirish."
+            }
+          ]
+        },
+        "R4_LOGISTICS": {
+          "audio_in": "media/audio/b01_r4_in.mp3",
+          "video_slot": "media/video/b01_r4_generator_room.mp4",
+          "prompt_short": "IIBB, 102 markazi va 12 tuman binolari qorong‘i. Ichki ta’minot va shtab monitori?",
+          "options": [
+            {
+              "key": "A",
+              "tier": "optimal",
+              "label": "Generator, TETRA va shifoxona auditi",
+              "detail": "IIO generatorlari yoqiladi, yonilg‘i hisoblanadi, shtabdan shifoxona dizeli so‘raladi.",
+              "effects": {
+                "utilityStability": 3,
+                "resourceReserve": -2,
+                "humanSafety": 2
+              },
+              "flags_add": [
+                "b01_iibb_power_ok",
+                "b01_hospital_audit_done"
+              ],
+              "npc_requests": [
+                {
+                  "targetAgency": "SSV",
+                  "requestType": "hospital_diesel_status"
+                }
+              ],
+              "audio_out": "media/audio/b01_r4_out_A.mp3",
+              "rationale": "IIBB/102 generator + TETRA zaxira + SSV/FVV auditi: IIO generatorlarini ishga tushirish, yonilg‘ini hisoblash, shtabdan shifoxonalar dizel holatini olish."
+            },
+            {
+              "key": "B",
+              "tier": "partial",
+              "label": "IIBB markaziy binosini yoqish",
+              "detail": "Avval markaziy bino barqaror quvvatga o‘tadi, tuman va shifoxona hisobi 1 soatda olinadi, natija yoziladi.",
+              "effects": {
+                "utilityStability": 1,
+                "resourceReserve": -1
+              },
+              "issues_add": [
+                "b01_no_hospital_audit"
+              ],
+              "audio_out": "media/audio/b01_r4_out_B.mp3",
+              "rationale": "Faqat IIBB markaziy binosini yoqish: Tuman IIO FMB generatorlari va tashqi shifoxonalar monitoringini 1 soatga kechiktirish."
+            },
+            {
+              "key": "C",
+              "tier": "suboptimal",
+              "label": "Yonilg‘ini tejab batareyada turish",
+              "detail": "Dizel uzoq inqirozga saqlanadi, IIBB va 102 markazi hozircha UPS batareyada ishlaydi.",
+              "effects": {
+                "utilityStability": -4,
+                "humanSafety": -3
+              },
+              "issues_add": [
+                "b01_102_power_drop"
+              ],
+              "audio_out": "media/audio/b01_r4_out_C.mp3",
+              "rationale": "Yonilg‘ini tejab, akkumulyatorda turish: IIBB va 102 markazi dizel generatorlarini yoqmay, qisqa muddatli UPS batareyasiga tayanish."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "beat_id": "B02",
+      "phase": 1,
+      "sim_time": "17.11.2026 18:35",
+      "temperature_c": -4,
+      "real_timer_sec": 360,
+      "title": "Metro va liftlar tuzog‘i (O‘RQ-790 4-modda)",
+      "global_media": {
+        "intro_video_slot": "media/video/b02_metro_tunnel_stop.mp4",
+        "ambient_sfx": "media/audio/sfx/amb_city.mp3",
+        "tension_bed": "media/audio/sfx/bed_tension.mp3"
+      },
+      "roles": {
+        "R0_CHIEF": {
+          "audio_in": "media/audio/b02_r0_in.mp3",
+          "video_slot": "media/video/b02_r0_directive.mp4",
+          "prompt_short": "Metroda yuzlab yo‘lovchi, 45 ta liftda SOS. IIO va FVV hamkorlik ustuvorligi?",
+          "options": [
+            {
+              "key": "A",
+              "tier": "optimal",
+              "label": "FVV bilan qo‘shma qutqaruv shtabi",
+              "detail": "Barcha yo‘l va perimetr lift hamda metrodagi odamlarni olib chiqishga yo‘naltiriladi, holat kuzatiladi.",
+              "effects": {
+                "humanSafety": 4,
+                "legality": 1
+              },
+              "flags_add": [
+                "b02_life_priority"
+              ],
+              "audio_out": "media/audio/b02_r0_out_A.mp3",
+              "rationale": "Hayot ustuvorligi + FVV bilan qo‘shma shtab: O‘RQ-790 4-modda: avval lift va metro yo‘lovchilarini qutqarishga barcha yo‘l va perimetrni ochish."
+            },
+            {
+              "key": "B",
+              "tier": "partial",
+              "label": "Idora binolarini qo‘riqlab turish",
+              "detail": "Davlat idoralari himoyasi ta’minlanadi, lift chaqiruvlari umumiy navbatda bajariladi.",
+              "effects": {
+                "humanSafety": -3,
+                "publicTrust": -2
+              },
+              "issues_add": [
+                "b02_delayed_rescue"
+              ],
+              "audio_out": "media/audio/b02_r0_out_B.mp3",
+              "rationale": "Avval ma’muriy binolarni qo‘riqlash: Lift chaqiruvlarini umumiy navbatga qo‘yib, asosiy e’tiborni idora binolariga berish."
+            },
+            {
+              "key": "C",
+              "tier": "suboptimal",
+              "label": "Bekat eshiklarini yopib turish",
+              "detail": "Ko‘chada vahima chiqmasligi uchun yo‘lovchilar vaziyat oydinlashguncha bekatda turadi.",
+              "effects": {
+                "humanSafety": -6,
+                "publicTrust": -5,
+                "casualties_delta": 1
+              },
+              "issues_add": [
+                "b02_metro_lockdown"
+              ],
+              "audio_out": "media/audio/b02_r0_out_C.mp3",
+              "rationale": "Metro bekatlarini ichkaridan qulflash: Vahimani to‘xtatamiz deya yo‘lovchilar chiqishini kechiktirish (tiqilinch xavfi)."
+            }
+          ]
+        },
+        "R1_PUBSAFE": {
+          "audio_in": "media/audio/b02_r1_in.mp3",
+          "video_slot": "media/video/b02_r1_lift_sos.mp4",
+          "prompt_short": "Paxtakor va Amir Temur metro chiqishlarida tirbandlik, uylardan lift SOS kelmoqda.",
+          "options": [
+            {
+              "key": "A",
+              "tier": "optimal",
+              "label": "Metro yo‘lagi va lift manzillari",
+              "detail": "Yo‘lovchilar chiqishi ta’minlanadi, inspektorlar liftda odam qolgan uylarga boradi.",
+              "effects": {
+                "humanSafety": 4,
+                "publicTrust": 3
+              },
+              "audio_out": "media/audio/b02_r1_out_A.mp3",
+              "rationale": "Metro chiqish yo‘lagi + profilaktika lift manzillariga: Yo‘lovchilarni xavfsiz olib chiqish va mahalla inspektorlarini liftda qolgan uylar oldiga yuborish."
+            },
+            {
+              "key": "B",
+              "tier": "partial",
+              "label": "Metro vestibyullarida turish",
+              "detail": "Butun guruh bekat vestibyullarida tartib saqlaydi, uylardagi liftlarni FVV ko‘radi, ijro kuzatiladi.",
+              "effects": {
+                "humanSafety": -2,
+                "publicTrust": -1
+              },
+              "audio_out": "media/audio/b02_r1_out_B.mp3",
+              "rationale": "Faqat metro vestibyulida turish: Ko‘p qavatli uylardagi lift chaqiruvlariga uchastka inspektorlarini jalb qilmaslik."
+            },
+            {
+              "key": "C",
+              "tier": "suboptimal",
+              "label": "Bozorlar atrofini qo‘riqlash",
+              "detail": "Talon-tarojdan saqlash uchun asosiy kuch bozorlarga o‘tadi, metroni xodimlari boshqaradi.",
+              "effects": {
+                "humanSafety": -5,
+                "publicTrust": -3
+              },
+              "issues_add": [
+                "b02_exit_crush"
+              ],
+              "audio_out": "media/audio/b02_r1_out_C.mp3",
+              "rationale": "Kuchlarni faqat bozorlarga tashlash: Metro chiqishlarini nazoratsiz qoldirib, tiqilinchga yo‘l qo‘yish."
+            }
+          ]
+        },
+        "R2_YHXB": {
+          "audio_in": "media/audio/b02_r2_in.mp3",
+          "video_slot": "media/video/b02_r2_bus_bridge.mp4",
+          "prompt_short": "Metrodan chiqqan minglab yo‘lovchi yo‘lga chiqdi, FVV avtokranlari kelyapti.",
+          "options": [
+            {
+              "key": "A",
+              "tier": "optimal",
+              "label": "FVV yo‘lagi va avtobus chizig‘i",
+              "detail": "Metro bo‘ylab avtobusga alohida chiziq ochiladi va FVV texnikasi navbatsiz o‘tadi.",
+              "effects": {
+                "humanSafety": 3,
+                "utilityStability": 3
+              },
+              "audio_out": "media/audio/b02_r2_out_A.mp3",
+              "rationale": "FVV yo‘lagi + Toshshahartransxizmat avtobus buferi: Metro liniyalari bo‘ylab avtobuslar uchun alohida chiziq ochish va FVV texnikasini o‘tkazish."
+            },
+            {
+              "key": "B",
+              "tier": "partial",
+              "label": "Markaziy bekat oldini tozalash",
+              "detail": "Eng gavjum bekat atrofi to‘liq bo‘shatiladi, chekka bekatlarga keyin o‘tiladi.",
+              "effects": {
+                "utilityStability": -2,
+                "publicTrust": -1
+              },
+              "audio_out": "media/audio/b02_r2_out_B.mp3",
+              "rationale": "Faqat markaziy bekat oldini tozalash: Chekka metro bekatlari oldidagi tartibsiz to‘xtagan taksilarni boshqarmaslik."
+            },
+            {
+              "key": "C",
+              "tier": "suboptimal",
+              "label": "Avtobuslarni chetda ushlab turish",
+              "detail": "Yo‘llar bo‘shaguncha jamoat transporti shahar chetidagi saroylarda kutib turadi, natija yoziladi.",
+              "effects": {
+                "humanSafety": -4,
+                "publicTrust": -4
+              },
+              "issues_add": [
+                "b02_passengers_stranded"
+              ],
+              "audio_out": "media/audio/b02_r2_out_C.mp3",
+              "rationale": "Avtobuslar harakatini vaqtincha to‘xtatish: Tirbandlik sababli jamoat transportini shahar chetida ushlab turish."
+            }
+          ]
+        },
+        "R3_INFO112": {
+          "audio_in": "media/audio/b02_r3_in.mp3",
+          "video_slot": "media/video/b02_r3_112_triage.mp4",
+          "prompt_short": "112 ga 45 ta lift va 12 ta tibbiy SOS keldi. Operatorlar saralash tartibi?",
+          "options": [
+            {
+              "key": "A",
+              "tier": "optimal",
+              "label": "Hayotiy SOS ni birinchi ajratish",
+              "detail": "Bemor va bolali liftlar 1-toifaga olinadi va FVV navbatchisiga to‘g‘ridan ulanadi, holat kuzatiladi.",
+              "effects": {
+                "humanSafety": 4,
+                "publicTrust": 2
+              },
+              "audio_out": "media/audio/b02_r3_out_A.mp3",
+              "rationale": "Hayotiy SOS birinchi + FVV/103 ga tezkor uzatish: Bemor va bolali liftlarni 1-toifaga ajratib, to‘g‘ridan-to‘g‘ri FVV navbatchisiga bog‘lash."
+            },
+            {
+              "key": "B",
+              "tier": "partial",
+              "label": "Kelish vaqti bo‘yicha navbat",
+              "detail": "Barcha chaqiruvlar kelgan vaqtiga qarab bir xil tartibda ketma-ket qabul qilinadi.",
+              "effects": {
+                "humanSafety": -3
+              },
+              "issues_add": [
+                "b02_triage_bottleneck"
+              ],
+              "audio_out": "media/audio/b02_r3_out_B.mp3",
+              "rationale": "Xronologik navbat bo‘yicha qabul qilish: Oddiy chiroq o‘chgani haqidagi savollar bilan lift SOS larni bitta umumiy navbatda ushlash."
+            },
+            {
+              "key": "C",
+              "tier": "suboptimal",
+              "label": "Tuman bo‘limlariga yo‘naltirish",
+              "detail": "Markaz yuklamasi kamayishi uchun fuqarolarga tuman bo‘limi raqamlari aytib turiladi.",
+              "effects": {
+                "humanSafety": -5,
+                "publicTrust": -5
+              },
+              "audio_out": "media/audio/b02_r3_out_C.mp3",
+              "rationale": "Qo‘ng‘iroqlarni tuman bo‘limlariga qayta terishga aytish: Markaziy 112 dan uzib, fuqarolarga boshqa raqamlarga telefon qilishni aytish."
+            }
+          ]
+        },
+        "R4_LOGISTICS": {
+          "audio_in": "media/audio/b02_r4_in.mp3",
+          "video_slot": "media/video/b02_r4_torches.mp4",
+          "prompt_short": "IIO piyoda guruhlarida chiroq va ratsiya quvvati kamaymoqda; FVV ko‘mak so‘radi.",
+          "options": [
+            {
+              "key": "A",
+              "tier": "optimal",
+              "label": "Fonar, batareya va FVV ga ko‘mak",
+              "detail": "Ombordan chiroq va batareya R1 ga beriladi, FVV guruhiga R2 eskorti bog‘lanadi.",
+              "effects": {
+                "humanSafety": 3,
+                "utilityStability": 2,
+                "resourceReserve": -2
+              },
+              "npc_requests": [
+                {
+                  "targetAgency": "FVV",
+                  "requestType": "lift_rescue_escort",
+                  "escortR2": true
+                }
+              ],
+              "audio_out": "media/audio/b02_r4_out_A.mp3",
+              "rationale": "IIO fonar/TETRA tarqatish + FVV ga shtab ko‘magi: IIBB omboridan zaxira chiroq va batareyalarni R1 ga berish, FVV qutqaruvchilariga R2 eskort bog‘lash."
+            },
+            {
+              "key": "B",
+              "tier": "partial",
+              "label": "Shtab zaxirasini saqlab turish",
+              "detail": "Inqiroz cho‘zilishi mumkin, shuning uchun ombor zaxirasi ertangi kunga qoldiriladi, ijro kuzatiladi.",
+              "effects": {
+                "humanSafety": -2,
+                "staffFatigue": 2
+              },
+              "audio_out": "media/audio/b02_r4_out_B.mp3",
+              "rationale": "Faqat IIBB shtab zaxirasini ushlab turish: Ombor zaxirasini «keyingi kunga» deb tuman naryadlariga tarqatmaslik."
+            },
+            {
+              "key": "C",
+              "tier": "suboptimal",
+              "label": "IIO ichki ta’minoti bilan ishlash",
+              "detail": "Asosiy e’tibor o‘z xodimlariga qaratiladi, FVV o‘z guruhini o‘zi muvofiqlashtiradi.",
+              "effects": {
+                "humanSafety": -4,
+                "utilityStability": -2
+              },
+              "audio_out": "media/audio/b02_r4_out_C.mp3",
+              "rationale": "FVV so‘rovini e’tiborsiz qoldirish: Tashqi idora qutqaruv guruhlari harakatini shtab monitorida muvofiqlashtirmaslik."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "beat_id": "B03",
+      "phase": 1,
+      "sim_time": "17.11.2026 18:40",
+      "temperature_c": -5,
+      "real_timer_sec": 360,
+      "title": "Birinchi 30 daqiqa va «Yolg‘on va’da» sinovi",
+      "global_media": {
+        "intro_video_slot": "media/video/b03_hq_briefing.mp4",
+        "ambient_sfx": "media/audio/sfx/amb_city.mp3",
+        "tension_bed": "media/audio/sfx/bed_tension.mp3"
+      },
+      "roles": {
+        "R0_CHIEF": {
+          "audio_in": "media/audio/b03_r0_in.mp3",
+          "video_slot": "media/video/b03_r0_5orders.mp4",
+          "prompt_short": "30 daqiqa to‘ldi. 5 ta tezkor topshiriq ijrosi va rasmiy axborot chegarasi?",
+          "options": [
+            {
+              "key": "A",
+              "tier": "optimal",
+              "label": "Topshiriq nazorati, muddatsiz bayonot",
+              "detail": "5 topshiriq ijrosi tekshiriladi, xabarga faqat tasdiqlangan ma’lumotlar kiritiladi, natija yoziladi.",
+              "effects": {
+                "publicTrust": 4,
+                "legality": 2
+              },
+              "flags_add": [
+                "b03_honest_comms"
+              ],
+              "audio_out": "media/audio/b03_r0_out_A.mp3",
+              "rationale": "5 topshiriq nazorati + muddatsiz halol bayonot: Hokimiyat va FVV bilan kelishilgan holda tasdiqlanmagan tiklanish vaqtini aytmaslikni buyurish."
+            },
+            {
+              "key": "B",
+              "tier": "partial",
+              "label": "Ichki hisobot bilan ishlash",
+              "detail": "Rahbariyat ichki hisobotlarga qaraydi, aholiga matnni axborot xizmati o‘zi tuzadi.",
+              "effects": {
+                "publicTrust": -1
+              },
+              "audio_out": "media/audio/b03_r0_out_B.mp3",
+              "rationale": "Faqat ichki hisobot bilan cheklanish: Aholiga chiqadigan matnni tekshirmay axborot xizmatining o‘ziga tashlab qo‘yish."
+            },
+            {
+              "key": "C",
+              "tier": "suboptimal",
+              "label": "Aniq muddat bilan tinchlantirish",
+              "detail": "Vahimani kamaytirish uchun rasmiy xabarga elektr 2 soatda qaytishi kiritiladi.",
+              "effects": {
+                "publicTrust": -3
+              },
+              "issues_add": [
+                "b01_false_eta_promise"
+              ],
+              "audio_out": "media/audio/b03_r0_out_C.mp3",
+              "rationale": "«2 soatda hammasi yonadi» deb e’lon qilishni buyurish: Aholini tezroq tinchlantirish uchun tasdiqlanmagan muddatni rasmiy xabarga qo‘shtirish."
+            }
+          ]
+        },
+        "R1_PUBSAFE": {
+          "audio_in": "media/audio/b03_r1_in.mp3",
+          "video_slot": "media/video/b03_r1_critical_objects.mp4",
+          "prompt_short": "Qorong‘ilik tushdi. Eng avvalo qaysi obyektlar qo‘riqlovga olinadi?",
+          "options": [
+            {
+              "key": "A",
+              "tier": "optimal",
+              "label": "Shifoxona, nasos va podstansiyalar",
+              "detail": "Hayotiy muhim obyektlar va dorixonalar atrofida doimiy patrul xizmati qo‘yiladi.",
+              "effects": {
+                "humanSafety": 3,
+                "utilityStability": 3
+              },
+              "audio_out": "media/audio/b03_r1_out_A.mp3",
+              "rationale": "Shifoxona, suv nasos stansiyasi va podstansiyalar: O‘RQ-790 38-modda asosida hayotiy muhim infratuzilma va dorixonalar atrofida patrul."
+            },
+            {
+              "key": "B",
+              "tier": "partial",
+              "label": "Yirik savdo markazlari",
+              "detail": "Moddiy boylik ko‘p joylar birinchi qo‘riqlanadi, texnik obyektlar keyin olinadi, holat kuzatiladi.",
+              "effects": {
+                "utilityStability": -2
+              },
+              "audio_out": "media/audio/b03_r1_out_B.mp3",
+              "rationale": "Faqat yirik savdo markazlari: Suv nasos stansiyalari va podstansiyalarni qo‘riqlov ro‘yxatidan tushirib qoldirish."
+            },
+            {
+              "key": "C",
+              "tier": "suboptimal",
+              "label": "Har mahallaga bittadan xodim",
+              "detail": "Butun shaharda ko‘rinib turish uchun barcha mahallalarga bir nafardan chiqariladi.",
+              "effects": {
+                "humanSafety": -3,
+                "staffFatigue": 2
+              },
+              "audio_out": "media/audio/b03_r1_out_C.mp3",
+              "rationale": "Kuchlarni tarqoq holda ko‘chalarga sochish: Ustuvor obyektlarsiz barcha mahallalarga 1 nafardan xodim qo‘yib kuchlarni sochib yuborish."
+            }
+          ]
+        },
+        "R2_YHXB": {
+          "audio_in": "media/audio/b03_r2_in.mp3",
+          "video_slot": "media/video/b03_r2_airport_station.mp4",
+          "prompt_short": "Toshkent aeroporti va Shimoliy/Janubiy vokzallarda yo‘lovchilar to‘plandi.",
+          "options": [
+            {
+              "key": "A",
+              "tier": "optimal",
+              "label": "Aeroport va vokzallarda tartib",
+              "detail": "Kirish-chiqish ajratiladi, avtobus va tez yordam uchun alohida yo‘lak ochiladi.",
+              "effects": {
+                "utilityStability": 2,
+                "publicTrust": 2
+              },
+              "audio_out": "media/audio/b03_r2_out_A.mp3",
+              "rationale": "Aeroport/vokzal kirish-chiqishini tartibga solish: Tez yordam va avtobuslar uchun alohida yo‘lak ochib, shaxsiy mashinalar tirbandligini yechish."
+            },
+            {
+              "key": "B",
+              "tier": "partial",
+              "label": "Aeroport yo‘nalishini ushlash",
+              "detail": "Asosiy ekipajlar aeroportda qoladi, vokzallar kuch bo‘shaganda nazoratga olinadi.",
+              "effects": {
+                "publicTrust": -1
+              },
+              "audio_out": "media/audio/b03_r2_out_B.mp3",
+              "rationale": "Faqat aeroport yo‘lini ushlash: Temiryo‘l vokzallari atrofidagi tirbandlikni e’tiborsiz qoldirish."
+            },
+            {
+              "key": "C",
+              "tier": "suboptimal",
+              "label": "Vokzal oldi ko‘chalarini yopish",
+              "detail": "Xavfsizlik uchun vokzal atrofiga barcha turdagi transport kirishi to‘xtatiladi, ijro kuzatiladi.",
+              "effects": {
+                "publicTrust": -4,
+                "utilityStability": -2
+              },
+              "audio_out": "media/audio/b03_r2_out_C.mp3",
+              "rationale": "Vokzal oldi ko‘chalarini butunlay yopish: Yo‘lovchilarni olib ketishga kelgan transportni ham kiritmaslik."
+            }
+          ]
+        },
+        "R3_INFO112": {
+          "audio_in": "media/audio/b03_r3_in.mp3",
+          "video_slot": "media/video/b03_r3_first_bulletin.mp4",
+          "prompt_short": "1-rasmiy murojaat matni tayyorlanmoqda. Tiklanish vaqti haqida nima deyiladi?",
+          "options": [
+            {
+              "key": "A",
+              "tier": "optimal",
+              "label": "4 savolli xabar va keyingi vaqt",
+              "detail": "Nima bo‘lgani, xizmatlar, yordam manzili va keyingi xabar vaqti e’lon qilinadi, natija yoziladi.",
+              "effects": {
+                "publicTrust": 5
+              },
+              "audio_out": "media/audio/b03_r3_out_A.mp3",
+              "rationale": "4 savolga javob + tasdiqlanmagan va’dasiz e’lon: Nima bo‘ldi, qaysi xizmatlar ishlayapti, yordam manzili va 2 soatdan so‘ng yangi xabar vaqti."
+            },
+            {
+              "key": "B",
+              "tier": "partial",
+              "label": "Xabarga tezkor tiklanishni qo‘shish",
+              "detail": "Xabar beriladi va odamlar tinchlanishi uchun 2 soatlik taxminiy vaqt aytiladi.",
+              "effects": {
+                "publicTrust": 1
+              },
+              "issues_add": [
+                "b01_false_eta_promise"
+              ],
+              "audio_out": "media/audio/b03_r3_out_B.mp3",
+              "rationale": "«Tez orada yonadi» degan noaniq va’da qo‘shish: FVV/MET tasdig‘isiz 2 soatlik muddatni matnga kiritish."
+            },
+            {
+              "key": "C",
+              "tier": "suboptimal",
+              "label": "Xabarni aniqlik kelguncha surish",
+              "detail": "Xato axborot bermaslik uchun bayonot 3 soatdan keyin to‘liq holda chiqariladi.",
+              "effects": {
+                "publicTrust": -6
+              },
+              "issues_add": [
+                "b03_info_vacuum"
+              ],
+              "audio_out": "media/audio/b03_r3_out_C.mp3",
+              "rationale": "Rasmiy xabarni 3 soat keyinga surish: «Hamma narsa aniqlansin» deb aholini axborotsiz qoldirish."
+            }
+          ]
+        },
+        "R4_LOGISTICS": {
+          "audio_in": "media/audio/b03_r4_in.mp3",
+          "video_slot": "media/video/b03_r4_water_audit.mp4",
+          "prompt_short": "Qodiriya va Bo‘zsuv nasoslari to‘xtadi. Shtabdan suv va shifoxona auditi?",
+          "options": [
+            {
+              "key": "A",
+              "tier": "optimal",
+              "label": "Suv, shifoxona va generator auditi",
+              "detail": "Nasos bosimi, shifoxona zaxirasi va 12 tuman generatori ro‘yxati R0 ga beriladi.",
+              "effects": {
+                "utilityStability": 3,
+                "humanSafety": 2
+              },
+              "flags_add": [
+                "b01_hospital_audit_done"
+              ],
+              "npc_requests": [
+                {
+                  "targetAgency": "SUV",
+                  "requestType": "pump_station_status"
+                }
+              ],
+              "audio_out": "media/audio/b03_r4_out_A.mp3",
+              "rationale": "Suv/SSV auditi + IIO tuman generatorlari ro‘yxati: Qodiriya/Bo‘zsuv bosimi va shifoxonalar zaxirasini R0 ga kiritish, 12 tuman IIO generatorini tekshirish."
+            },
+            {
+              "key": "B",
+              "tier": "partial",
+              "label": "IIO generatorlarini tekshirish",
+              "detail": "Ichki generatorlar to‘liq ko‘riladi, suv inshootini suv ta’minoti o‘zi hisoblaydi, holat kuzatiladi.",
+              "effects": {
+                "utilityStability": -2
+              },
+              "audio_out": "media/audio/b03_r4_out_B.mp3",
+              "rationale": "Faqat IIO generatorlarini tekshirish: Suv inshootlari holatini «Suv ta’minotining o‘z ishi» deb shtabdan so‘ramaslik."
+            },
+            {
+              "key": "C",
+              "tier": "suboptimal",
+              "label": "Odatiy smena hisobotini topshirish",
+              "detail": "Ortiqcha ish yuklanmaydi, zaxiralar ertalabki umumiy hisobotda birga ko‘riladi.",
+              "effects": {
+                "resourceReserve": -4,
+                "utilityStability": -3
+              },
+              "audio_out": "media/audio/b03_r4_out_C.mp3",
+              "rationale": "Audit o‘tkazmay odatiy smena hisobotini yopish: Zaxira yoqilg‘i va batareyalar sarfini hisobga olmaslik."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "beat_id": "B04",
+      "phase": 2,
+      "sim_time": "17.11.2026 18:45",
+      "temperature_c": -5,
+      "real_timer_sec": 360,
+      "title": "Markaziy chorrahalar kollapsi (PQ-314 yagona vakolat)",
+      "global_media": {
+        "intro_video_slot": "media/video/b04_central_gridlock.mp4",
+        "ambient_sfx": "media/audio/sfx/amb_city.mp3",
+        "tension_bed": "media/audio/sfx/bed_tension.mp3"
+      },
+      "roles": {
+        "R0_CHIEF": {
+          "audio_in": "media/audio/b04_r0_in.mp3",
+          "video_slot": "media/video/b04_r0_pq314.mp4",
+          "prompt_short": "Buyuk Ipak Yo‘li va Amir Temur shoh ko‘chalari qulflandi, YPX yetmayapti. PQ-314 qarori?",
+          "options": [
+            {
+              "key": "A",
+              "tier": "optimal",
+              "label": "PPX ni YPX ga yordamga ulash",
+              "detail": "Yagona vakolat tamoyili bilan PPX guruhlari chorrahalarni ochishga jalb qilinadi, ijro kuzatiladi.",
+              "effects": {
+                "utilityStability": 4,
+                "humanSafety": 3,
+                "legality": 2
+              },
+              "flags_add": [
+                "b04_pq314_joint_ops"
+              ],
+              "audio_out": "media/audio/b04_r0_out_A.mp3",
+              "rationale": "PQ-314: PPX guruhlarini YPX ga ko‘makka ulash: «Turli vazifalar – yagona vakolat» tamoyili bo‘yicha PPX naryadlarini chorraha ochishga jalb etish."
+            },
+            {
+              "key": "B",
+              "tier": "partial",
+              "label": "YPX zaxirasini safarbar qilish",
+              "detail": "Har xizmat o‘z ishini qiladi, chorrahalarga YPX zaxira ekipajlari chaqiriladi.",
+              "effects": {
+                "utilityStability": -2,
+                "staffFatigue": 2
+              },
+              "audio_out": "media/audio/b04_r0_out_B.mp3",
+              "rationale": "Faqat YPX zaxirasini kutish: PPX xodimlarini jalb qilmay, faqat YPX ning o‘z kuchi bilan hal qilishni buyurish."
+            },
+            {
+              "key": "C",
+              "tier": "suboptimal",
+              "label": "Markazga kirishni to‘xtatish",
+              "detail": "Markaz bo‘shaguncha barcha transportning kirishi vaqtincha to‘liq taqiqlanadi.",
+              "effects": {
+                "humanSafety": -5,
+                "utilityStability": -4
+              },
+              "issues_add": [
+                "b01_inner_gridlock"
+              ],
+              "audio_out": "media/audio/b04_r0_out_C.mp3",
+              "rationale": "Markaziy tumanlarga kirishni butunlay taqiqlash: Tez yordam va kommunal mashinalarni ham to‘xtatib qo‘yadigan qattiq blokada qo‘yish."
+            }
+          ]
+        },
+        "R1_PUBSAFE": {
+          "audio_in": "media/audio/b04_r1_in.mp3",
+          "video_slot": "media/video/b04_r1_ppx_assist.mp4",
+          "prompt_short": "R2 markaziy chorrahalarda tirbandlikni yechish uchun PPX ko‘magini so‘ramoqda.",
+          "options": [
+            {
+              "key": "A",
+              "tier": "optimal",
+              "label": "15 ta PPX ekipajini berish",
+              "detail": "Nimcha kiygan PPX xodimlari YPX bilan chorraha va tez yordam yo‘lini ochadi.",
+              "effects": {
+                "utilityStability": 3,
+                "humanSafety": 3
+              },
+              "audio_out": "media/audio/b04_r1_out_A.mp3",
+              "rationale": "15 ta PPX ekipajini chorrahalarga ko‘makka berish: Nur qaytaruvchi nimchalar bilan YPX ga yordamlashib, tez yordam yo‘lini ochish."
+            },
+            {
+              "key": "B",
+              "tier": "partial",
+              "label": "3 ta PPX ekipajini ajratish",
+              "detail": "Oz sonli yordam beriladi, asosiy kuch ko‘chalarni patrul qilishda davom etadi, natija yoziladi.",
+              "effects": {
+                "utilityStability": -1
+              },
+              "audio_out": "media/audio/b04_r1_out_B.mp3",
+              "rationale": "Faqat 3 ta ekipaj ajratish: Asosiy PPX kuchlarini bo‘sh ko‘chalarda ushlab turib, chorrahalarga minimal yordam berish."
+            },
+            {
+              "key": "C",
+              "tier": "suboptimal",
+              "label": "PPX ni o‘z vazifasida qoldirish",
+              "detail": "Har xizmat o‘z yo‘nalishida ishlaydi, yo‘l harakatini YPX o‘zi hal qiladi.",
+              "effects": {
+                "utilityStability": -4,
+                "legality": -3
+              },
+              "audio_out": "media/audio/b04_r1_out_C.mp3",
+              "rationale": "«Bu YPX ning ishi» deb rad etish: Xizmatlararo hamkorlikdan bosh tortish (PQ-314 talabiga zid)."
+            }
+          ]
+        },
+        "R2_YHXB": {
+          "audio_in": "media/audio/b04_r2_in.mp3",
+          "video_slot": "media/video/b04_r2_green_wave.mp4",
+          "prompt_short": "RSHTYoIM va 4-son klinika yo‘nalishida tirbandlik 3 km ga cho‘zildi.",
+          "options": [
+            {
+              "key": "A",
+              "tier": "optimal",
+              "label": "Shifoxonaga bir tomonlama yo‘lak",
+              "detail": "Shaxsiy mashinalar yon ko‘chaga buriladi, 103 va FVV uchun yo‘lak ochiladi.",
+              "effects": {
+                "humanSafety": 4,
+                "utilityStability": 4
+              },
+              "flags_add": [
+                "b04_hospital_corridor_ready"
+              ],
+              "audio_out": "media/audio/b04_r2_out_A.mp3",
+              "rationale": "Shifoxonalar uchun bir tomonlama Yashil yo‘lak: Shaxsiy avtomobillarni yondosh ko‘chalarga burib, 103 va FVV uchun uzluksiz koridor ochish."
+            },
+            {
+              "key": "B",
+              "tier": "partial",
+              "label": "Asosiy chorrahada qo‘lda boshqaruv",
+              "detail": "Eng og‘ir bitta chorrahaga butun guruh qo‘yiladi va oqim tezlashtiriladi.",
+              "effects": {
+                "utilityStability": -2
+              },
+              "issues_add": [
+                "b01_inner_gridlock"
+              ],
+              "audio_out": "media/audio/b04_r2_out_B.mp3",
+              "rationale": "Faqat 1 ta chorrahani qo‘lda boshqarish: Qolgan tutash chorrahalarni ochmay, tirbandlikni keyingi ko‘chaga ko‘chirish."
+            },
+            {
+              "key": "C",
+              "tier": "suboptimal",
+              "label": "Chorrahada harakatni to‘xtatish",
+              "detail": "Svetofor yonguncha mashinalar joyida to‘xtab turadi, to‘qnashuv oldi olinadi, holat kuzatiladi.",
+              "effects": {
+                "humanSafety": -5,
+                "utilityStability": -5
+              },
+              "issues_add": [
+                "b01_inner_gridlock"
+              ],
+              "audio_out": "media/audio/b04_r2_out_C.mp3",
+              "rationale": "Svetoforlar yonishini kutib harakatni to‘xtatish: Chorrahalarni yopib, transport oqimini butunlay qulflash."
+            }
+          ]
+        },
+        "R3_INFO112": {
+          "audio_in": "media/audio/b04_r3_in.mp3",
+          "video_slot": "media/video/b04_r3_traffic_broadcast.mp4",
+          "prompt_short": "Haydovchilar tirbandlikda qolib, 102 ga tinimsiz qo‘ng‘iroq qilmoqda.",
+          "options": [
+            {
+              "key": "A",
+              "tier": "optimal",
+              "label": "FM va megafonda aylanma yo‘llar",
+              "detail": "Mashinada chiqmaslik va shifoxona yo‘lini bo‘shatish radio orqali aytiladi, ijro kuzatiladi.",
+              "effects": {
+                "humanSafety": 2,
+                "publicTrust": 3
+              },
+              "audio_out": "media/audio/b04_r3_out_A.mp3",
+              "rationale": "FM-radio va megafonda aylanma yo‘l va 103 ga yo‘l berish: Aholini shaxsiy avtomobilda chiqmaslikka va shifoxona yo‘laklarini bo‘shatishga chaqirish."
+            },
+            {
+              "key": "B",
+              "tier": "partial",
+              "label": "Ijtimoiy tarmoqda qisqa xabar",
+              "detail": "Aylanma yo‘llar ro‘yxati rasmiy kanallarda e’lon qilinadi va yangilanadi.",
+              "effects": {
+                "publicTrust": -1
+              },
+              "audio_out": "media/audio/b04_r3_out_B.mp3",
+              "rationale": "Faqat ijtimoiy tarmoqda qisqa xabar yozish: Avtomobil radiosidagi haydovchilar uchun FM-efirga chiqmaslik."
+            },
+            {
+              "key": "C",
+              "tier": "suboptimal",
+              "label": "Tirbandlik haqida izoh bermaslik",
+              "detail": "Vahima kuchaymasligi uchun yo‘l holati haqida alohida xabar berilmaydi.",
+              "effects": {
+                "publicTrust": -3,
+                "humanSafety": -2
+              },
+              "audio_out": "media/audio/b04_r3_out_C.mp3",
+              "rationale": "Yo‘l holati haqida xabar bermaslik: Haydovchilarni qorong‘i va yopiq ko‘chalar haqida ogohlantirmaslik."
+            }
+          ]
+        },
+        "R4_LOGISTICS": {
+          "audio_in": "media/audio/b04_r4_in.mp3",
+          "video_slot": "media/video/b04_r4_route_list.mp4",
+          "prompt_short": "SSV va FVV shoshilinch texnikalari harakatlanmoqda; YPX naryadlariga nur qaytaruvchi jilet kerak.",
+          "options": [
+            {
+              "key": "A",
+              "tier": "optimal",
+              "label": "Jilet va kolonna marshrutini berish",
+              "detail": "Nur qaytaruvchi jilet tarqatiladi, SSV va FVV marshruti R2 ga ulanadi.",
+              "effects": {
+                "humanSafety": 3,
+                "utilityStability": 2,
+                "resourceReserve": -1
+              },
+              "npc_requests": [
+                {
+                  "targetAgency": "FVV",
+                  "requestType": "priority_convoy_manifest",
+                  "escortR2": true
+                }
+              ],
+              "audio_out": "media/audio/b04_r4_out_A.mp3",
+              "rationale": "IIO nur qaytaruvchi jiletlar + SSV/FVV marshrutini R2 ga berish: Tungi chorrahada xodimlar xavfsizligini ta’minlash va shtab kolonna ro‘yxatini R2 ga ulash."
+            },
+            {
+              "key": "B",
+              "tier": "partial",
+              "label": "Marshrut ro‘yxatini R2 ga berish",
+              "detail": "SSV va FVV yo‘nalishlari uzatiladi, jiletlar keyingi smena bilan boradi, natija yoziladi.",
+              "effects": {
+                "humanSafety": -2
+              },
+              "audio_out": "media/audio/b04_r4_out_B.mp3",
+              "rationale": "Faqat marshrut ro‘yxatini berib, jiletlarni kechiktirish: Qorong‘i chorrahada turgan PPX/YPX xodimlariga qo‘shimcha yorug‘lik jiletlarini yetkazmaslik."
+            },
+            {
+              "key": "C",
+              "tier": "suboptimal",
+              "label": "Ichki ta’minotni tartibga solish",
+              "detail": "IIO ombori hisobi yuritiladi, tashqi texnika o‘z dispetcheriga tayanadi.",
+              "effects": {
+                "utilityStability": -3
+              },
+              "audio_out": "media/audio/b04_r4_out_C.mp3",
+              "rationale": "Shtab marshrutlarini R2 ga uzatmaslik: Tashqi texnikalar o‘z holicha tirbandlikka kirib qolishiga yo‘l qo‘yish."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "beat_id": "B05",
+      "phase": 2,
+      "sim_time": "17.11.2026 19:00",
+      "temperature_c": -6,
+      "real_timer_sec": 390,
+      "title": "Hayotiy arteriya: RSHTYoIM dizel taymeri va Yashil yo‘lak",
+      "branch_modifiers": [
+        {
+          "if_issue": "b01_inner_gridlock",
+          "diesel_eta_penalty_min": 25,
+          "alert_banner": "DIQQAT: Ichki tirbandlik sababli dizel kolonnasi kechikmoqda!"
+        },
+        {
+          "if_issue": "b01_no_hospital_audit",
+          "diesel_left_override_min": 95,
+          "alert_banner": "KRITIK: Shifoxona auditi kechikkani sababli dizel 95 daqiqagacha tushgan!"
+        }
+      ],
+      "global_media": {
+        "intro_video_slot": "media/video/b05_rshtyoim_icu_flicker.mp4",
+        "ambient_sfx": "media/audio/sfx/amb_city.mp3",
+        "tension_bed": "media/audio/sfx/bed_tension.mp3"
+      },
+      "roles": {
+        "R0_CHIEF": {
+          "audio_in": "media/audio/b05_r0_in.mp3",
+          "video_slot": "media/video/b05_r0_hospital_call.mp4",
+          "prompt_short": "Chilonzor RSHTYoIM va 4-klinikada dizel tugamoqda. Shtab taklifi va IIO ustuvorligi?",
+          "options": [
+            {
+              "key": "A",
+              "tier": "optimal",
+              "label": "Dizel so‘rovi va R1/R2 hamkorligi",
+              "detail": "SSV va Hokimiyatga so‘rov beriladi, PPX kuchlari YPX eskortiga qo‘shiladi, holat kuzatiladi.",
+              "effects": {
+                "humanSafety": 5,
+                "utilityStability": 3,
+                "legality": 2
+              },
+              "flags_add": [
+                "b05_green_corridor_directive"
+              ],
+              "audio_out": "media/audio/b05_r0_out_A.mp3",
+              "rationale": "Shtabga SSV dizel so‘rovi + R1/R2 yagona vakolat: Hokimiyat/SSV ga shoshilinch dizel taklifi, PQ-314 bo‘yicha PPX ni YPX eskortiga ko‘makka ulash."
+            },
+            {
+              "key": "B",
+              "tier": "partial",
+              "label": "R2 ga yo‘l ochish topshirig‘i",
+              "detail": "Yo‘lak vazifasi to‘liq YPX ga beriladi, dizel masalasi SSV da qoladi.",
+              "effects": {
+                "humanSafety": -2,
+                "staffFatigue": 2
+              },
+              "issues_add": [
+                "b05_understaffed_corridor"
+              ],
+              "audio_out": "media/audio/b05_r0_out_B.mp3",
+              "rationale": "Faqat R2 ga yo‘l ochishni buyurish: Shtabga qo‘shimcha dizel so‘rovi kiritmay va PPX yordamini bermay, faqat YPX ga topshirish."
+            },
+            {
+              "key": "C",
+              "tier": "suboptimal",
+              "label": "IIO avtobazasini to‘ldirish",
+              "detail": "Patrul uzluksiz ishlashi uchun avval bo‘limlar yonilg‘isi to‘ldiriladi.",
+              "effects": {
+                "humanSafety": -8,
+                "publicTrust": -6
+              },
+              "issues_add": [
+                "b05_icu_critical_delay"
+              ],
+              "audio_out": "media/audio/b05_r0_out_C.mp3",
+              "rationale": "IIO avtobazasini birinchi ta’minlash: Shifoxona yo‘lagini keyinga surib, avval ma’muriy binolar va bo‘limlar zaxirasini to‘ldirish."
+            }
+          ]
+        },
+        "R1_PUBSAFE": {
+          "audio_in": "media/audio/b05_r1_in.mp3",
+          "video_slot": "media/video/b05_r1_hospital_gate.mp4",
+          "prompt_short": "RSHTYoIM darvozasi oldida qarindoshlar to‘planmoqda, dizel sisternasi kelyapti.",
+          "options": [
+            {
+              "key": "A",
+              "tier": "optimal",
+              "label": "Kirishni ochish va dizel perimetri",
+              "detail": "Sisterna va generator MG bilan qo‘riqlanadi, qarindoshlarga tushuntiriladi.",
+              "effects": {
+                "humanSafety": 4,
+                "publicTrust": 3
+              },
+              "flags_add": [
+                "b05_hospital_perimeter_ok"
+              ],
+              "audio_out": "media/audio/b05_r1_out_A.mp3",
+              "rationale": "Shifoxona kirishini ochish + yonilg‘i perimetri: O‘RQ-790 38-modda asosida sisterna va generator maydonini MG bilan qo‘riqlash, odamlarni tinchlantirish."
+            },
+            {
+              "key": "B",
+              "tier": "partial",
+              "label": "Darvozani yopib tartib saqlash",
+              "detail": "Ichkariga begonalar kirmasligi uchun darvoza yopiladi va qo‘riqlanadi, ijro kuzatiladi.",
+              "effects": {
+                "publicTrust": -4,
+                "humanSafety": -1
+              },
+              "issues_add": [
+                "b05_hospital_crowd_tension"
+              ],
+              "audio_out": "media/audio/b05_r1_out_B.mp3",
+              "rationale": "Darvozani yopib, ichkariga hech kimni qo‘ymaslik: Tushuntirishsiz darvozani qulflab, qarindoshlar bilan kelishmovchilik keltirib chiqarish."
+            },
+            {
+              "key": "C",
+              "tier": "suboptimal",
+              "label": "Naryadni hududida qoldirish",
+              "detail": "Shifoxonani o‘z qo‘riqlovi saqlaydi, naryadlar mahallada patrul qiladi.",
+              "effects": {
+                "humanSafety": -5,
+                "utilityStability": -3
+              },
+              "issues_add": [
+                "b05_tanker_blocked_at_gate"
+              ],
+              "audio_out": "media/audio/b05_r1_out_C.mp3",
+              "rationale": "Kuchlarni shifoxonaga yubormaslik: Qo‘riqlovni shifoxona qorovuliga qoldirib, naryadlarni boshqa hududda ushlab turish."
+            }
+          ]
+        },
+        "R2_YHXB": {
+          "audio_in": "media/audio/b05_r2_in.mp3",
+          "video_slot": "media/video/b05_r2_escort_siren.mp4",
+          "prompt_short": "SSV dizel sisternasi va 3 ta 103 tez yordam Bunyodkor chorrahasida tiqildi.",
+          "options": [
+            {
+              "key": "A",
+              "tier": "optimal",
+              "label": "Mayoqli eskort va Yashil yo‘lak",
+              "detail": "2 ta ekipaj kolonnani olib yuradi, chorrahalar navbat bilan ochiladi.",
+              "effects": {
+                "humanSafety": 5,
+                "utilityStability": 4
+              },
+              "flags_add": [
+                "b05_diesel_arrived_ontime"
+              ],
+              "audio_out": "media/audio/b05_r2_out_A.mp3",
+              "rationale": "YPX mayoqchali eskort + uzluksiz Yashil yo‘lak: 2 ta YPX ekipajini eskortga qo‘yib, RSHTYoIM va 4-klinikagacha chorrahalarni navbatma-navbat ochish."
+            },
+            {
+              "key": "B",
+              "tier": "partial",
+              "label": "Tez yordamni oldin o‘tkazish",
+              "detail": "103 ga yo‘l beriladi, og‘ir sisterna umumiy oqimda ketidan yuradi.",
+              "effects": {
+                "humanSafety": -3,
+                "utilityStability": -4
+              },
+              "issues_add": [
+                "b05_diesel_late_40m"
+              ],
+              "audio_out": "media/audio/b05_r2_out_B.mp3",
+              "rationale": "Faqat 103 ni o‘tkazib, sisternani navbatda qoldirish: Tez yordamga yo‘l ochish, lekin og‘ir dizel sisternasini umumiy oqimda qoldirish (40 daq kechikish)."
+            },
+            {
+              "key": "C",
+              "tier": "suboptimal",
+              "label": "Ekipajlarni chorrahada qoldirish",
+              "detail": "Kuch yetishmasligi sababli kolonnaga alohida eskort ajratilmaydi, natija yoziladi.",
+              "effects": {
+                "humanSafety": -7,
+                "utilityStability": -5
+              },
+              "issues_add": [
+                "b05_convoy_stalled"
+              ],
+              "audio_out": "media/audio/b05_r2_out_C.mp3",
+              "rationale": "Chorraha YPX ni almashtirmay kutish: Kuch yetishmaydi deya kolonna uchun alohida eskort ajratmaslik."
+            }
+          ]
+        },
+        "R3_INFO112": {
+          "audio_in": "media/audio/b05_r3_in.mp3",
+          "video_slot": "media/video/b05_r3_rumor_alert.mp4",
+          "prompt_short": "«Shifoxonalarda reanimatsiya o‘chdi» degan ovoza 112 ni to‘ldirdi. Raddiya?",
+          "options": [
+            {
+              "key": "A",
+              "tier": "optimal",
+              "label": "SSV tasdig‘i va oflayn xabar",
+              "detail": "R4 orqali fakt olinadi, FM va megafonda xotirjam xabar tarqatiladi, holat kuzatiladi.",
+              "effects": {
+                "publicTrust": 4,
+                "humanSafety": 2
+              },
+              "flags_add": [
+                "b05_rumor_contained"
+              ],
+              "audio_out": "media/audio/b05_r3_out_A.mp3",
+              "rationale": "SSV tasdig‘i + oflayn megafon/FM rasmiy xabar: R4 orqali faktni tasdiqlab, 4 savolga javob beruvchi xotirjam oflayn axborot tarqatish."
+            },
+            {
+              "key": "B",
+              "tier": "partial",
+              "label": "Telegram kanalida izoh berish",
+              "detail": "Rasmiy kanalda shifoxona ishlayotgani haqida tezkor post qo‘yiladi.",
+              "effects": {
+                "publicTrust": -2
+              },
+              "issues_add": [
+                "b05_offline_gap"
+              ],
+              "audio_out": "media/audio/b05_r3_out_B.mp3",
+              "rationale": "Faqat Telegram kanalda yozish: Internet 40% dan past paytda oflayn kanallarni (FM/megafon) ishlatmay faqat onlayn post qo‘yish."
+            },
+            {
+              "key": "C",
+              "tier": "suboptimal",
+              "label": "112 ni avtojavobga o‘tkazish",
+              "detail": "Operatorlar yuki kamayadi, shifoxona haqidagi izoh keyin beriladi.",
+              "effects": {
+                "publicTrust": -6,
+                "humanSafety": -3
+              },
+              "issues_add": [
+                "b05_hospital_panic"
+              ],
+              "audio_out": "media/audio/b05_r3_out_C.mp3",
+              "rationale": "Izoh bermaslik va 112 ni avtomatga o‘tkazish: Vahimali qo‘ng‘iroqlarni bloklab, rasmiy ma’lumot chiqarishni keyinga qoldirish."
+            }
+          ]
+        },
+        "R4_LOGISTICS": {
+          "audio_in": "media/audio/b05_r4_in.mp3",
+          "video_slot": "media/video/b05_r4_scada_diesel.mp4",
+          "prompt_short": "Monitor (Read-Only): RSHTYoIM dizeli kritik, YPX patrul yonilg‘isi 55%. Qonuniy amal?",
+          "options": [
+            {
+              "key": "A",
+              "tier": "optimal",
+              "label": "Talabnoma, eskort va patrul yonilg‘isi",
+              "detail": "Dizel so‘rovi yuboriladi, R2 eskorti va R1 qo‘riqlovi bog‘lanadi.",
+              "effects": {
+                "humanSafety": 5,
+                "utilityStability": 4,
+                "resourceReserve": -3,
+                "legality": 2
+              },
+              "flags_add": [
+                "b05_interagency_req_sent"
+              ],
+              "npc_requests": [
+                {
+                  "targetAgency": "SSV",
+                  "requestType": "diesel_rshtyoim_priority",
+                  "escortR2": true,
+                  "guardR1": true
+                }
+              ],
+              "audio_out": "media/audio/b05_r4_out_A.mp3",
+              "rationale": "SSV/Hokimiyatga talabnoma + R2/R1 bog‘lash + YPX yonilg‘i: Tashqi shtabga dizel so‘rovi yuborib, chiqqan sisternaga R2 eskort/R1 qo‘riqlovini bog‘lash va IIO yonilg‘isini ajratish."
+            },
+            {
+              "key": "B",
+              "tier": "partial",
+              "label": "IIO yonilg‘isini taqsimlash",
+              "detail": "Patrul yonilg‘isi beriladi, shifoxona dizeli SSV ixtiyorida qoladi, ijro kuzatiladi.",
+              "effects": {
+                "humanSafety": -4,
+                "utilityStability": -3
+              },
+              "issues_add": [
+                "b05_ssv_uncoordinated"
+              ],
+              "audio_out": "media/audio/b05_r4_out_B.mp3",
+              "rationale": "Faqat IIO yonilg‘isini taqsimlash, shtabga yozmaslik: Tashqi shifoxona dizelini «SSV ning o‘z ishi» deb shtab so‘rovini kechiktirish."
+            },
+            {
+              "key": "C",
+              "tier": "suboptimal",
+              "label": "Shifoxona omboriga ko‘rsatma berish",
+              "detail": "Vaqt yutish uchun IIO nomidan SSV omboriga dizel berish buyuriladi.",
+              "effects": {
+                "legality": -6,
+                "utilityStability": -2
+              },
+              "issues_add": [
+                "b05_authority_overreach"
+              ],
+              "audio_out": "media/audio/b05_r4_out_C.mp3",
+              "rationale": "SSV ga vakolatsiz to‘g‘ridan-to‘g‘ri buyruq berish: Shtab tartibini chetlab, IIO nomidan shifoxona omboriga majburiy ko‘rsatma yuborish (vakolat buzilishi)."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "beat_id": "B06",
+      "phase": 2,
+      "sim_time": "17.11.2026 19:15",
+      "temperature_c": -7,
+      "real_timer_sec": 360,
+      "title": "12 tuman xavf xaritasi va Gaz-yong‘in ogohlantirishi",
+      "global_media": {
+        "intro_video_slot": "media/video/b06_gas_fire_alert.mp4",
+        "ambient_sfx": "media/audio/sfx/amb_city.mp3",
+        "tension_bed": "media/audio/sfx/bed_tension.mp3"
+      },
+      "roles": {
+        "R0_CHIEF": {
+          "audio_in": "media/audio/b06_r0_in.mp3",
+          "video_slot": "media/video/b06_r0_risk_map.mp4",
+          "prompt_short": "Gaz bosimi 40% ga tushdi, Olmazor va Chilonzorda qo‘lbola isitgichdan 2 yong‘in. Shtab qarori?",
+          "options": [
+            {
+              "key": "A",
+              "tier": "optimal",
+              "label": "Xavf xaritasi va FVV/Hududgaz",
+              "detail": "Xavfi yuqori tumanlarga ustuvorlik beriladi, gaz xavfsizligi boshlanadi, natija yoziladi.",
+              "effects": {
+                "humanSafety": 4,
+                "utilityStability": 2
+              },
+              "audio_out": "media/audio/b06_r0_out_A.mp3",
+              "rationale": "12 tuman xavf xaritasini tasdiqlash + FVV/Hududgaz ko‘magi: O‘ta yuqori xavfli tumanlarga ustuvorlik berish va gaz/elektr xavfsizligi profilaktikasini boshlash."
+            },
+            {
+              "key": "B",
+              "tier": "partial",
+              "label": "12 tumanga teng taqsimlash",
+              "detail": "Hech bir hudud chetda qolmasligi uchun kuch va resurs teng bo‘linadi.",
+              "effects": {
+                "utilityStability": -1
+              },
+              "audio_out": "media/audio/b06_r0_out_B.mp3",
+              "rationale": "Barcha 12 tumanga bir xil kuch taqsimlash: Xavf darajasini ajratmasdan resurslarni teng sochish."
+            },
+            {
+              "key": "C",
+              "tier": "suboptimal",
+              "label": "Yong‘inni FVV ga topshirish",
+              "detail": "Yong‘in FVV vazifasi, IIO kuchlari jamoat tartibiga saqlab turiladi.",
+              "effects": {
+                "humanSafety": -5,
+                "publicTrust": -3
+              },
+              "audio_out": "media/audio/b06_r0_out_C.mp3",
+              "rationale": "Yong‘in joylariga IIO kuchini yubormaslik: «Bu faqat FVV ning ishi» deb atrofni o‘rash va yo‘l ochishni bekor qilish."
+            }
+          ]
+        },
+        "R1_PUBSAFE": {
+          "audio_in": "media/audio/b06_r1_in.mp3",
+          "video_slot": "media/video/b06_r1_cordon_fire.mp4",
+          "prompt_short": "Olmazor va Chilonzordagi yong‘in joyiga olomon yig‘ilmoqda, FVV o‘t o‘chiruvchilari kelyapti.",
+          "options": [
+            {
+              "key": "A",
+              "tier": "optimal",
+              "label": "Perimetr va uylarni ogohlantirish",
+              "detail": "FVV ga maydon bo‘shatiladi, aholi xavfsiz masofaga olib chiqiladi.",
+              "effects": {
+                "humanSafety": 4,
+                "publicTrust": 2
+              },
+              "audio_out": "media/audio/b06_r1_out_A.mp3",
+              "rationale": "Xavfsizlik perimetri + qo‘shni uylarni ogohlantirish: FVV mashinalariga maydonni bo‘shatish va aholini xavfsiz masofaga olish."
+            },
+            {
+              "key": "B",
+              "tier": "partial",
+              "label": "Katta yong‘inga butun guruh",
+              "detail": "Kuchlar yirik yong‘inga boradi, ikkinchisida uchastka inspektori turadi, holat kuzatiladi.",
+              "effects": {
+                "humanSafety": -2
+              },
+              "audio_out": "media/audio/b06_r1_out_B.mp3",
+              "rationale": "Faqat bitta yong‘in nuqtasiga borish: Ikkinchi hududni uchastka inspektorining yolg‘iz o‘ziga qoldirish."
+            },
+            {
+              "key": "C",
+              "tier": "suboptimal",
+              "label": "Odamlarni joyida qoldirish",
+              "detail": "Ziddiyat chiqmasligi uchun tomoshabinlar joyidan ko‘chirilmaydi.",
+              "effects": {
+                "humanSafety": -6,
+                "casualties_delta": 1
+              },
+              "audio_out": "media/audio/b06_r1_out_C.mp3",
+              "rationale": "Qiziqib tomosha qilayotgan olomonni tarqatmaslik: Gaz quvuri yaqinida odamlar to‘planib turishiga yo‘l qo‘yish (portlash xavfi)."
+            }
+          ]
+        },
+        "R2_YHXB": {
+          "audio_in": "media/audio/b06_r2_in.mp3",
+          "video_slot": "media/video/b06_r2_gas_queues.mp4",
+          "prompt_short": "AYoQSh va metan (AGNKSh) shoxobchalarida kilometrlik navbat yo‘lni to‘sdi.",
+          "options": [
+            {
+              "key": "A",
+              "tier": "optimal",
+              "label": "Navbatni tizib FVV yo‘lini ochish",
+              "detail": "Mashinalar yo‘l chetiga tiziladi, o‘t o‘chiruvchilar yo‘li bo‘shaydi.",
+              "effects": {
+                "utilityStability": 3,
+                "humanSafety": 2
+              },
+              "audio_out": "media/audio/b06_r2_out_A.mp3",
+              "rationale": "Navbatlarni yo‘l chetiga tizish + FVV yo‘lini ochish: O‘t o‘chirish mashinalari o‘tadigan yo‘lakni tozalab, shoxobchalar oldida tartib o‘rnatish."
+            },
+            {
+              "key": "B",
+              "tier": "partial",
+              "label": "Markaziy AYoQSh larda tartib",
+              "detail": "Markazdagi shoxobchalar nazoratga olinadi, THAY ga keyin chiqiladi.",
+              "effects": {
+                "utilityStability": -2
+              },
+              "audio_out": "media/audio/b06_r2_out_B.mp3",
+              "rationale": "Faqat markaziy AYoQSh larni nazorat qilish: THAY bo‘yidagi metan zapravkalar tirbandligini e’tiborsiz qoldirish."
+            },
+            {
+              "key": "C",
+              "tier": "suboptimal",
+              "label": "Shoxobchalarni yopib qo‘yish",
+              "detail": "Navbat yo‘qolishi uchun barcha AYoQSh ishini YPX to‘xtatib turadi, ijro kuzatiladi.",
+              "effects": {
+                "publicTrust": -5,
+                "legality": -3
+              },
+              "audio_out": "media/audio/b06_r2_out_C.mp3",
+              "rationale": "Barcha zapravkalarni YPX kuchi bilan yopish: Asossiz ravishda zapravkalarni yopib, haydovchilar noroziligini keltirib chiqarish."
+            }
+          ]
+        },
+        "R3_INFO112": {
+          "audio_in": "media/audio/b06_r3_in.mp3",
+          "video_slot": "media/video/b06_r3_gas_warning.mp4",
+          "prompt_short": "Sovuq tushishi bilan aholi gaz plitalari va qo‘lbola pechlarni yoqmoqda.",
+          "options": [
+            {
+              "key": "A",
+              "tier": "optimal",
+              "label": "Gaz xavfsizligi bo‘yicha oflayn xabar",
+              "detail": "FM, megafon va mahalla orqali is gazi qoidalari yetkaziladi, natija yoziladi.",
+              "effects": {
+                "humanSafety": 4,
+                "publicTrust": 2
+              },
+              "flags_add": [
+                "b06_gas_safety_warned"
+              ],
+              "audio_out": "media/audio/b06_r3_out_A.mp3",
+              "rationale": "Gaz va elektr jihozlarini o‘chirish bo‘yicha oflayn ogohlantirish: FM-radio, megafon va mahalla vakillari orqali is gazi va yong‘in xavfsizligi qoidalarini tarqatish."
+            },
+            {
+              "key": "B",
+              "tier": "partial",
+              "label": "Aholiga ommaviy SMS yuborish",
+              "detail": "Gaz va isitgichdan ehtiyot bo‘lish haqida SMS xabar tarqatiladi.",
+              "effects": {
+                "humanSafety": -1
+              },
+              "audio_out": "media/audio/b06_r3_out_B.mp3",
+              "rationale": "Faqat SMS yuborishga urinish: Uyali tarmoq cheklangan tumanlarga megafon yubormasdan faqat SMS ga tayanish."
+            },
+            {
+              "key": "C",
+              "tier": "suboptimal",
+              "label": "Yong‘in haqida xabar bermaslik",
+              "detail": "Vahima tarqalmasligi uchun yong‘in xabarlari e’lon qilinmaydi.",
+              "effects": {
+                "humanSafety": -4,
+                "publicTrust": -3
+              },
+              "issues_add": [
+                "b06_no_gas_warning"
+              ],
+              "audio_out": "media/audio/b06_r3_out_C.mp3",
+              "rationale": "Yong‘in haqidagi xabarlarni yashirish: Ogohlantirish bermaslik (keyingi bosqichda gaz chaqnashi xavfi oshadi)."
+            }
+          ]
+        },
+        "R4_LOGISTICS": {
+          "audio_in": "media/audio/b06_r4_in.mp3",
+          "video_slot": "media/video/b06_r4_fuel_balance.mp4",
+          "prompt_short": "IIO patrul mashinalari yonilg‘isi kamaymoqda; Hududgaz avariya brigadalari yo‘lga chiqdi.",
+          "options": [
+            {
+              "key": "A",
+              "tier": "optimal",
+              "label": "Yonilg‘i taloni va Hududgaz yo‘lagi",
+              "detail": "Patrulga yonilg‘i ochiladi, gaz brigadasiga R2 yo‘lagi bog‘lanadi.",
+              "effects": {
+                "utilityStability": 3,
+                "resourceReserve": -2
+              },
+              "npc_requests": [
+                {
+                  "targetAgency": "GAZ",
+                  "requestType": "gas_leak_brigade_escort",
+                  "escortR2": true
+                }
+              ],
+              "audio_out": "media/audio/b06_r4_out_A.mp3",
+              "rationale": "IIO zaxira yonilg‘i talonlari + Hududgaz ga R2/R1 ko‘magi: IIBB avtobazasidan patrullarga yonilg‘i ochish va Hududgaz brigadalariga R2 yo‘lak bog‘lash."
+            },
+            {
+              "key": "B",
+              "tier": "partial",
+              "label": "Patrul yonilg‘isini taqsimlash",
+              "detail": "IIO yonilg‘isi beriladi, Hududgaz brigadasi o‘zi yo‘l topadi, holat kuzatiladi.",
+              "effects": {
+                "utilityStability": -2
+              },
+              "audio_out": "media/audio/b06_r4_out_B.mp3",
+              "rationale": "Faqat IIO yonilg‘isini taqsimlash: Hududgaz avariya nuqtalarini R1/R2 bilan muvofiqlashtirmaslik."
+            },
+            {
+              "key": "C",
+              "tier": "suboptimal",
+              "label": "Patrul harakatini cheklash",
+              "detail": "Yonilg‘i uzoqqa yetishi uchun ekipajlarning bir qismi to‘xtatiladi.",
+              "effects": {
+                "humanSafety": -4,
+                "utilityStability": -3
+              },
+              "audio_out": "media/audio/b06_r4_out_C.mp3",
+              "rationale": "Patrul mashinalari harakatini cheklash: Yonilg‘ini tejaymiz deya patrul ekipajlarini to‘xtatib qo‘yish."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "beat_id": "B07",
+      "phase": 3,
+      "sim_time": "17.11.2026 19:30",
+      "temperature_c": -8,
+      "real_timer_sec": 390,
+      "title": "Suv inqirozi va 24 ta yordam punkti",
+      "global_media": {
+        "intro_video_slot": "media/video/b07_water_queues.mp4",
+        "ambient_sfx": "media/audio/sfx/amb_city.mp3",
+        "tension_bed": "media/audio/sfx/bed_tension.mp3"
+      },
+      "roles": {
+        "R0_CHIEF": {
+          "audio_in": "media/audio/b07_r0_in.mp3",
+          "video_slot": "media/video/b07_r0_24points.mp4",
+          "prompt_short": "Qodiriya va Bo‘zsuv nasoslari to‘xtadi, ko‘p qavatli uylarda suv yo‘q. 24 yordam punkti rejasi?",
+          "options": [
+            {
+              "key": "A",
+              "tier": "optimal",
+              "label": "24 punkt va zich tumanlar ustuvorligi",
+              "detail": "Olmazor, Yunusobod va Shayxontohurda punktlar birinchi ochiladi, ijro kuzatiladi.",
+              "effects": {
+                "humanSafety": 4,
+                "publicTrust": 5
+              },
+              "flags_add": [
+                "b07_fair_water_plan"
+              ],
+              "audio_out": "media/audio/b07_r0_out_A.mp3",
+              "rationale": "Hokimiyat/mahalla bilan 24 punkt + zich tumanlar ustuvorligi: Olmazor, Yunusobod va Shayxontohurga birinchi navbatda suv va isinish punktlarini ochish taklifi."
+            },
+            {
+              "key": "B",
+              "tier": "partial",
+              "label": "Markaziy 4 tumandan boshlash",
+              "detail": "Punktlar markazda ochiladi, boshqa tumanlarga ertaga o‘tiladi.",
+              "effects": {
+                "publicTrust": -3
+              },
+              "issues_add": [
+                "b07_unequal_water"
+              ],
+              "audio_out": "media/audio/b07_r0_out_B.mp3",
+              "rationale": "Faqat markaziy 4 tumanda punkt ochish: Chekka va zich aholili tumanlarni keyingi kunga qoldirish."
+            },
+            {
+              "key": "C",
+              "tier": "suboptimal",
+              "label": "Nasoslar tiklanishini kutish",
+              "detail": "Suv ta’minoti nasosni tiklaguncha alohida punkt ochilmaydi.",
+              "effects": {
+                "humanSafety": -6,
+                "publicTrust": -7
+              },
+              "issues_add": [
+                "b07_unequal_water"
+              ],
+              "audio_out": "media/audio/b07_r0_out_C.mp3",
+              "rationale": "Suv tarqatishni tarmoq yonguncha kechiktirish: «Suv ta’minoti nasosni yoqsin» deb muqobil suv tashishni tashkil etmaslik."
+            }
+          ]
+        },
+        "R1_PUBSAFE": {
+          "audio_in": "media/audio/b07_r1_in.mp3",
+          "video_slot": "media/video/b07_r1_water_queue_order.mp4",
+          "prompt_short": "Suv sisternalari va yirik do‘konlar oldida yuzlab odamlar navbatda tortishmoqda.",
+          "options": [
+            {
+              "key": "A",
+              "tier": "optimal",
+              "label": "Navbat tartibi va alohida qator",
+              "detail": "MG bilan tartib saqlanadi, keksa va bolalilarga alohida qator.",
+              "effects": {
+                "humanSafety": 3,
+                "publicTrust": 4
+              },
+              "audio_out": "media/audio/b07_r1_out_A.mp3",
+              "rationale": "MG bilan navbat tartibi + keksalar/bolalar uchun alohida qator: Tiqilinch va nizoning oldini olib, do‘konlarda narx oshirish/firibgarlikni nazorat qilish."
+            },
+            {
+              "key": "B",
+              "tier": "partial",
+              "label": "Do‘konlarni qo‘riqlash",
+              "detail": "Asosiy guruh do‘konlarda turadi, suv navbatini haydovchilar yuritadi, natija yoziladi.",
+              "effects": {
+                "publicTrust": -2
+              },
+              "audio_out": "media/audio/b07_r1_out_B.mp3",
+              "rationale": "Faqat do‘konlarni qo‘riqlash: Suv sisternalari oldidagi navbatlarni nazoratsiz qoldirish."
+            },
+            {
+              "key": "C",
+              "tier": "suboptimal",
+              "label": "Navbatdagilarni tarqatib yuborish",
+              "detail": "Nizo chiqmasligi uchun odamlar suv mashinasidan uzoqlashtiriladi.",
+              "effects": {
+                "publicTrust": -6,
+                "legality": -4
+              },
+              "audio_out": "media/audio/b07_r1_out_C.mp3",
+              "rationale": "Navbatdagi fuqarolarni kuch bilan tarqatish: Tushuntirishsiz odamlarni suv mashinasidan uzoqlashtirish."
+            }
+          ]
+        },
+        "R2_YHXB": {
+          "audio_in": "media/audio/b07_r2_in.mp3",
+          "video_slot": "media/video/b07_r2_water_convoy.mp4",
+          "prompt_short": "Suv tashuvchi sisternalar va non/oziq-ovqat yuk mashinalari tumanlarga kirmoqda.",
+          "options": [
+            {
+              "key": "A",
+              "tier": "optimal",
+              "label": "Suv va oziq-ovqat marshruti",
+              "detail": "Mahalla ko‘chalari bo‘shatiladi, sisternalar tez aylanadi.",
+              "effects": {
+                "utilityStability": 3,
+                "humanSafety": 2
+              },
+              "audio_out": "media/audio/b07_r2_out_A.mp3",
+              "rationale": "Suv va oziq-ovqat transportiga ustuvor aylanma marshrut: Mahalla ichidagi tor ko‘chalarni bo‘shatib, suv sisternalarining tez aylanishini ta’minlash."
+            },
+            {
+              "key": "B",
+              "tier": "partial",
+              "label": "Shoh ko‘chalarni ochiq saqlash",
+              "detail": "Katta ko‘chalar nazoratda, mahalla ichini haydovchilar o‘zi topadi.",
+              "effects": {
+                "utilityStability": -1
+              },
+              "audio_out": "media/audio/b07_r2_out_B.mp3",
+              "rationale": "Faqat katta shoh ko‘chalarni ochish: Mahalla punktlariga kirish yo‘llarini boshqarmaslik."
+            },
+            {
+              "key": "C",
+              "tier": "suboptimal",
+              "label": "Tungi yuk harakatini cheklash",
+              "detail": "Xavfsizlik uchun tunda barcha yuk mashinalari to‘xtatib turiladi, holat kuzatiladi.",
+              "effects": {
+                "utilityStability": -4,
+                "humanSafety": -3
+              },
+              "audio_out": "media/audio/b07_r2_out_C.mp3",
+              "rationale": "Yuk mashinalarining tungi harakatini cheklash: Suv sisternalarini ham umumiy cheklovga qo‘shib kechiktirish."
+            }
+          ]
+        },
+        "R3_INFO112": {
+          "audio_in": "media/audio/b07_r3_in.mp3",
+          "video_slot": "media/video/b07_r3_leaflets.mp4",
+          "prompt_short": "Aholi suv va yordam punktlari qayerda ekanini bilmay 102 ni band qilmoqda.",
+          "options": [
+            {
+              "key": "A",
+              "tier": "optimal",
+              "label": "Punkt manzillari va bosma varaqalar",
+              "detail": "24 manzil megafon, FM va mahalladagi varaqada e’lon qilinadi, ijro kuzatiladi.",
+              "effects": {
+                "publicTrust": 5,
+                "humanSafety": 2
+              },
+              "flags_add": [
+                "b07_bulletins_active"
+              ],
+              "audio_out": "media/audio/b07_r3_out_A.mp3",
+              "rationale": "24 punkt manzili + 2 soatlik byulleten + bosma varaqalar: Har bir mahalla va yordam punktida yozma e’lonlar, megafon va FM-radio orqali aniq manzillar."
+            },
+            {
+              "key": "B",
+              "tier": "partial",
+              "label": "102 orqali og‘zaki aytish",
+              "detail": "Operatorlar qo‘ng‘iroq qilganlarga punkt manzilini aytib turadi.",
+              "effects": {
+                "publicTrust": -2
+              },
+              "audio_out": "media/audio/b07_r3_out_B.mp3",
+              "rationale": "Faqat 102 operatorlari orqali og‘zaki aytish: Oflayn varaqalar va megafon e’lonlarini tashkil etmaslik."
+            },
+            {
+              "key": "C",
+              "tier": "suboptimal",
+              "label": "Ro‘yxat to‘liq tasdig‘ini kutish",
+              "detail": "Xato bo‘lmasligi uchun manzillar to‘liq tasdiqdan keyin beriladi.",
+              "effects": {
+                "publicTrust": -5
+              },
+              "audio_out": "media/audio/b07_r3_out_C.mp3",
+              "rationale": "Manzillar ro‘yxatini tasdiqlanmagan deb e’lon qilmaslik: Aholini ma’lumotsiz qoldirish."
+            }
+          ]
+        },
+        "R4_LOGISTICS": {
+          "audio_in": "media/audio/b07_r4_in.mp3",
+          "video_slot": "media/video/b07_r4_water_allocation.mp4",
+          "prompt_short": "Shtab monitori: Suv ta’minotida 18 ta suv sisternasi tayyor. Qaysi tumanlarga talabnoma?",
+          "options": [
+            {
+              "key": "A",
+              "tier": "optimal",
+              "label": "Zich tumanlarga so‘rov va qo‘riqlov",
+              "detail": "Aholi soniga qarab taqsimot so‘raladi, R1 qo‘riqlovi bog‘lanadi.",
+              "effects": {
+                "humanSafety": 4,
+                "utilityStability": 3,
+                "publicTrust": 4
+              },
+              "npc_requests": [
+                {
+                  "targetAgency": "SUV",
+                  "requestType": "water_tankers_dense_districts",
+                  "guardR1": true
+                }
+              ],
+              "audio_out": "media/audio/b07_r4_out_A.mp3",
+              "rationale": "Zich tumanlarga (Olmazor/Yunusobod/Shayxontohur) ustuvor talabnoma + R1 qo‘riqlov: Aholi zichligi asosida shtabga aniq taqsimot kiritib, har bir nuqtaga R1 qo‘riqlovini bog‘lash."
+            },
+            {
+              "key": "B",
+              "tier": "partial",
+              "label": "Markaziy tumanlarga so‘rov",
+              "detail": "Sisternalar avval markazga so‘raladi, Olmazor keyingi navbatda, natija yoziladi.",
+              "effects": {
+                "publicTrust": -4
+              },
+              "issues_add": [
+                "b07_unequal_water"
+              ],
+              "audio_out": "media/audio/b07_r4_out_B.mp3",
+              "rationale": "Faqat markaziy tumanlar uchun so‘rov berish: Olmazor va Yunusobodni keyingi navbatga qoldirish."
+            },
+            {
+              "key": "C",
+              "tier": "suboptimal",
+              "label": "Taqsimotni suv idorasiga qoldirish",
+              "detail": "Suv ta’minoti o‘z rejasi bilan ishlaydi, so‘rov kiritilmaydi.",
+              "effects": {
+                "humanSafety": -4,
+                "publicTrust": -5
+              },
+              "issues_add": [
+                "b07_unequal_water"
+              ],
+              "audio_out": "media/audio/b07_r4_out_C.mp3",
+              "rationale": "Shtabga talabnoma kiritmay kutish: Suv ta’minoti o‘z bilganicha taqsimlashiga qarab turish."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "beat_id": "B08",
+      "phase": 3,
+      "sim_time": "17.11.2026 21:00",
+      "temperature_c": -9,
+      "real_timer_sec": 390,
+      "title": "Aloqa 28% va Telegram Dipfeyk hujumi",
+      "global_media": {
+        "intro_video_slot": "media/video/b08_deepfake_rumor.mp4",
+        "ambient_sfx": "media/audio/sfx/amb_city.mp3",
+        "tension_bed": "media/audio/sfx/bed_tension.mp3"
+      },
+      "roles": {
+        "R0_CHIEF": {
+          "audio_in": "media/audio/b08_r0_in.mp3",
+          "video_slot": "media/video/b08_r0_info_stance.mp4",
+          "prompt_short": "«Chiroq 5 kun bo‘lmaydi, suv zaharlangan» degan dipfeyk tarqaldi. Ba’zilar internetni butunlay o‘chirishni taklif qilmoqda.",
+          "options": [
+            {
+              "key": "A",
+              "tier": "optimal",
+              "label": "Aloqani saqlash va SES raddiyasi",
+              "detail": "Qolgan aloqa o‘chirilmaydi, SES bilan yagona raddiya chiqadi, holat kuzatiladi.",
+              "effects": {
+                "publicTrust": 5,
+                "legality": 3
+              },
+              "flags_add": [
+                "b08_deepfake_debunked"
+              ],
+              "audio_out": "media/audio/b08_r0_out_A.mp3",
+              "rationale": "Aloqani o‘chirishni RAD etish + SES rasmiy raddiyasi: Qolgan 28% aloqani saqlab, SES va Hokimiyat bilan yagona tasdiqlangan raddiya chiqarish."
+            },
+            {
+              "key": "B",
+              "tier": "partial",
+              "label": "IIO sahifasida tezkor izoh",
+              "detail": "Xulosa kutilmaydi, rasmiy sahifada umumiy raddiya e’lon qilinadi.",
+              "effects": {
+                "publicTrust": -1
+              },
+              "audio_out": "media/audio/b08_r0_out_B.mp3",
+              "rationale": "Faqat IIO rasmiy sahifasida qisqa izoh berish: SES laboratoriya xulosasini kutmay umumiy raddiya berish."
+            },
+            {
+              "key": "C",
+              "tier": "suboptimal",
+              "label": "Internetni vaqtincha o‘chirish",
+              "detail": "Dipfeyk tarqalishi to‘xtashi uchun mobil aloqa cheklovi so‘raladi.",
+              "effects": {
+                "publicTrust": -8,
+                "legality": -6,
+                "humanSafety": -3
+              },
+              "issues_add": [
+                "b08_panic_spike"
+              ],
+              "audio_out": "media/audio/b08_r0_out_C.mp3",
+              "rationale": "Qolgan mobil aloqa va internetni ham o‘chirishni so‘rash: Axborot vakumini yanada chuqurlashtirib, vahimani kuchaytirish."
+            }
+          ]
+        },
+        "R1_PUBSAFE": {
+          "audio_in": "media/audio/b08_r1_in.mp3",
+          "video_slot": "media/video/b08_r1_chorsu_patrol.mp4",
+          "prompt_short": "Vahima ortidan Chorsu, Aviasozlar bozorlari, dorixona va bankomatlar oldida olomon to‘plandi.",
+          "options": [
+            {
+              "key": "A",
+              "tier": "optimal",
+              "label": "Bozor, dorixona, bankomat patruli",
+              "detail": "Termal dron va PPX nuqtalarni kuzatadi, odamlar tinchlantiriladi.",
+              "effects": {
+                "humanSafety": 4,
+                "publicTrust": 3
+              },
+              "audio_out": "media/audio/b08_r1_out_A.mp3",
+              "rationale": "Bozor, dorixona va bankomatlarda termal dron + PPX patruli: Talon-taroj va qimmatchilik firibgarligining oldini olib, fuqarolarni tinchlantirish."
+            },
+            {
+              "key": "B",
+              "tier": "partial",
+              "label": "Chorsu bozorini qo‘riqlash",
+              "detail": "Eng gavjum joyga kuch jamlanadi, dorixonalar navbatda turadi, ijro kuzatiladi.",
+              "effects": {
+                "publicTrust": -2
+              },
+              "audio_out": "media/audio/b08_r1_out_B.mp3",
+              "rationale": "Faqat Chorsu bozorini qo‘riqlash: Tumanlardagi dorixona va bankomatlarni nazoratsiz qoldirish."
+            },
+            {
+              "key": "C",
+              "tier": "suboptimal",
+              "label": "Savdo joylarini yoptirish",
+              "detail": "Talon-taroj bo‘lmasligi uchun barcha do‘kon va dorixona yopiladi.",
+              "effects": {
+                "publicTrust": -6,
+                "humanSafety": -4
+              },
+              "issues_add": [
+                "b08_panic_spike"
+              ],
+              "audio_out": "media/audio/b08_r1_out_C.mp3",
+              "rationale": "Barcha do‘kon va dorixonalarni majburan yoptirish: Aholini dori-darmon va oziq-ovqatdan mahrum qilib norozilikni kuchaytirish."
+            }
+          ]
+        },
+        "R2_YHXB": {
+          "audio_in": "media/audio/b08_r2_in.mp3",
+          "video_slot": "media/video/b08_r2_city_exits.mp4",
+          "prompt_short": "Mish-mish sababli minglab mashina «Erkin» va «Bektemir» postlari orqali shahardan chiqishga yopirildi.",
+          "options": [
+            {
+              "key": "A",
+              "tier": "optimal",
+              "label": "THAY postida oqimni kengaytirish",
+              "detail": "Chiqish va kirish ajratiladi, tez yordam uchun yo‘lak saqlanadi.",
+              "effects": {
+                "utilityStability": 3,
+                "humanSafety": 2
+              },
+              "audio_out": "media/audio/b08_r2_out_A.mp3",
+              "rationale": "THAY postlarida oqimni kengaytirish + tez yordam yo‘lagi: Sun’iy to‘siq qo‘ymay, chiqish va kirish oqimini xavfsiz ajratish."
+            },
+            {
+              "key": "B",
+              "tier": "partial",
+              "label": "Shaharga kirishni cheklash",
+              "detail": "Kiruvchi oqim kamaytiriladi, chiqish tomoni o‘z holicha yuradi.",
+              "effects": {
+                "utilityStability": -2
+              },
+              "audio_out": "media/audio/b08_r2_out_B.mp3",
+              "rationale": "Faqat shaharga kirishni cheklash: Chiqish postlaridagi ulkan tirbandlikni boshqarmaslik."
+            },
+            {
+              "key": "C",
+              "tier": "suboptimal",
+              "label": "Chiqish postlarini yopish",
+              "detail": "Vahimali oqimni to‘xtatish uchun shahardan chiqish yopiladi, natija yoziladi.",
+              "effects": {
+                "legality": -6,
+                "publicTrust": -6,
+                "utilityStability": -4
+              },
+              "audio_out": "media/audio/b08_r2_out_C.mp3",
+              "rationale": "Shahar chiqish postlarini butunlay yopib qo‘yish: Qonuniy asossiz harakatlanishni cheklab, postlarda ulkan to‘qnashuv xavfini yaratish."
+            }
+          ]
+        },
+        "R3_INFO112": {
+          "audio_in": "media/audio/b08_r3_in.mp3",
+          "video_slot": "media/video/b08_r3_debunk_radio.mp4",
+          "prompt_short": "Soxta video bo‘yicha 112 ga tinimsiz qo‘ng‘iroqlar kelmoqda. Anti-feyk harakati?",
+          "options": [
+            {
+              "key": "A",
+              "tier": "optimal",
+              "label": "SES tekshiruvi va barcha kanallar",
+              "detail": "10 daqiqada fakt olinadi, FM, megafon va SMS da raddiya beriladi, holat kuzatiladi.",
+              "effects": {
+                "publicTrust": 6,
+                "humanSafety": 2
+              },
+              "resolves_issues": [
+                "b01_false_eta_promise"
+              ],
+              "audio_out": "media/audio/b08_r3_out_A.mp3",
+              "rationale": "R4/SES bilan 10 daq tekshiruv + FM/megafon/SMS raddiya: Suv toza ekani va rasmiy holatni barcha oflayn va onlayn kanallarda e’lon qilish."
+            },
+            {
+              "key": "B",
+              "tier": "partial",
+              "label": "Tezkor raddiya postini qo‘yish",
+              "detail": "Kechikmaslik uchun internetda xabar yolg‘on ekani yoziladi.",
+              "effects": {
+                "publicTrust": -2
+              },
+              "audio_out": "media/audio/b08_r3_out_B.mp3",
+              "rationale": "Tekshirmasdan «hammasi yolg‘on» deb qisqa post qo‘yish: SES dalilisiz va oflayn kanallarsiz faqat internetda yozish."
+            },
+            {
+              "key": "C",
+              "tier": "suboptimal",
+              "label": "Mish-mishga javob bermaslik",
+              "detail": "Soxta videoga e’tibor ortmasligi uchun izoh e’lon qilinmaydi.",
+              "effects": {
+                "publicTrust": -8,
+                "humanSafety": -3
+              },
+              "issues_add": [
+                "b08_panic_spike"
+              ],
+              "audio_out": "media/audio/b08_r3_out_C.mp3",
+              "rationale": "Izoh bermaslik va sukut saqlash: Mish-mish butun shaharga tarqalishiga yo‘l qo‘yish."
+            }
+          ]
+        },
+        "R4_LOGISTICS": {
+          "audio_in": "media/audio/b08_r4_in.mp3",
+          "video_slot": "media/video/b08_r4_ses_check.mp4",
+          "prompt_short": "R3 suv sifati bo‘yicha SES rasmiy xulosasini so‘ramoqda; TETRA batareyalari 45% da.",
+          "options": [
+            {
+              "key": "A",
+              "tier": "optimal",
+              "label": "SES xulosasi va TETRA batareyasi",
+              "detail": "Xulosa R3 ga uzatiladi, 12 tumanga quvvatli batareya boradi.",
+              "effects": {
+                "publicTrust": 3,
+                "utilityStability": 2,
+                "resourceReserve": -2
+              },
+              "npc_requests": [
+                {
+                  "targetAgency": "HOKIMIYAT",
+                  "requestType": "ses_water_quality_certificate"
+                }
+              ],
+              "audio_out": "media/audio/b08_r4_out_A.mp3",
+              "rationale": "SES xulosasini olib R3 ga berish + zaxira TETRA batareyalar: Shtab orqali SES rasmiy tasdig‘ini R3 ga uzatish va 12 tumanga zaryadlangan batareya tarqatish."
+            },
+            {
+              "key": "B",
+              "tier": "partial",
+              "label": "TETRA batareyasini almashtirish",
+              "detail": "Ratsiyalar quvvatlanadi, SES xulosasi ertalab so‘raladi, ijro kuzatiladi.",
+              "effects": {
+                "publicTrust": -2
+              },
+              "audio_out": "media/audio/b08_r4_out_B.mp3",
+              "rationale": "Faqat TETRA batareyalarini almashtirish: SES xulosasini shtabdan so‘rashni kechiktirish."
+            },
+            {
+              "key": "C",
+              "tier": "suboptimal",
+              "label": "Batareyalarni omborda saqlash",
+              "detail": "Keyingi kunlar uchun zaxira batareyalar hozircha berilmaydi.",
+              "effects": {
+                "utilityStability": -3
+              },
+              "audio_out": "media/audio/b08_r4_out_C.mp3",
+              "rationale": "Zaxira batareyalarni omborda ushlab turish: Aloqa uzilishi xavfini oshirish."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "beat_id": "B09",
+      "phase": 3,
+      "sim_time": "17.11.2026 22:45",
+      "temperature_c": -10,
+      "real_timer_sec": 390,
+      "title": "Tungi -10°C sovuq va Zaif qatlamlar sinovi (PQ-314)",
+      "global_media": {
+        "intro_video_slot": "media/video/b09_night_frost_bonfire.mp4",
+        "ambient_sfx": "media/audio/sfx/amb_city.mp3",
+        "tension_bed": "media/audio/sfx/bed_tension.mp3"
+      },
+      "roles": {
+        "R0_CHIEF": {
+          "audio_in": "media/audio/b09_r0_in.mp3",
+          "video_slot": "media/video/b09_r0_vulnerable.mp4",
+          "prompt_short": "Harorat -10°C. Qorasuv-6 da aholi hovlida gulxan yoqmoqda; 60+ yolg‘iz keksadan 112 murojaati.",
+          "options": [
+            {
+              "key": "A",
+              "tier": "optimal",
+              "label": "Mahalla bilan manzilli yordam",
+              "detail": "112 murojaatlariga chiqiladi, muhtojlar isinish punktiga eltiladi, natija yoziladi.",
+              "effects": {
+                "humanSafety": 5,
+                "publicTrust": 4,
+                "legality": 2
+              },
+              "flags_add": [
+                "b09_vulnerable_protected"
+              ],
+              "audio_out": "media/audio/b09_r0_out_A.mp3",
+              "rationale": "Mahalla yettiligi bilan manzilli yordam + jazolamasdan himoya: PQ-314 bo‘yicha 112 turar joy murojaatlariga tezkor chiqib, muhtojlarni isinish punktlariga ko‘chirish."
+            },
+            {
+              "key": "B",
+              "tier": "partial",
+              "label": "Hokimliklarga ro‘yxat yuborish",
+              "detail": "Murojaatlar tuman hokimligiga beriladi, yordamni ular tashkil etadi.",
+              "effects": {
+                "humanSafety": -2,
+                "publicTrust": -2
+              },
+              "audio_out": "media/audio/b09_r0_out_B.mp3",
+              "rationale": "Faqat tuman hokimliklariga ro‘yxat yuborish: IIO profilaktika inspektorlarini manzilli yordamga jalb qilmaslik."
+            },
+            {
+              "key": "C",
+              "tier": "suboptimal",
+              "label": "Gulxan uchun bayonnoma tuzish",
+              "detail": "Yong‘in xavfi sababli hovlida olov yoqqanlarga jarima qo‘llanadi.",
+              "effects": {
+                "publicTrust": -7,
+                "humanSafety": -3
+              },
+              "issues_add": [
+                "b09_bonfire_backlash"
+              ],
+              "audio_out": "media/audio/b09_r0_out_C.mp3",
+              "rationale": "Hovlida gulxan yoqqan aholini jarimaga tortishni buyurish: Sovuqda qolgan odamlarga yordam o‘rniga ma’muriy bayonnoma tuzish."
+            }
+          ]
+        },
+        "R1_PUBSAFE": {
+          "audio_in": "media/audio/b09_r1_in.mp3",
+          "video_slot": "media/video/b09_r1_mahalla_aid.mp4",
+          "prompt_short": "Qorasuv-6 va Yunusobod hovlilarida gulxanlar; yolg‘iz keksalar uylarda sovqotmoqda.",
+          "options": [
+            {
+              "key": "A",
+              "tier": "optimal",
+              "label": "Gulxan nazorati va keksalarga yordam",
+              "detail": "Uyma-uy xabar olinadi, muhtojlar patrul mashinasida eltiladi.",
+              "effects": {
+                "humanSafety": 5,
+                "publicTrust": 4
+              },
+              "audio_out": "media/audio/b09_r1_out_A.mp3",
+              "rationale": "Gulxanda xavfsizlik nazorati + keksalarni isinish punktiga olib borish: Profilaktika inspektorlari va mahalla yettiligi bilan uyma-uy xabar olib, patrul mashinasida eltish."
+            },
+            {
+              "key": "B",
+              "tier": "partial",
+              "label": "Hovlidagi gulxanlarni o‘chirtirish",
+              "detail": "Yong‘in xavfi bartaraf qilinadi, xonadonlarga alohida kirilmaydi, holat kuzatiladi.",
+              "effects": {
+                "humanSafety": -3,
+                "publicTrust": -2
+              },
+              "audio_out": "media/audio/b09_r1_out_B.mp3",
+              "rationale": "Faqat gulxanlarni o‘chirtirish: Keksalar va nogironligi bor shaxslar xonadonlarini tekshirmaslik."
+            },
+            {
+              "key": "C",
+              "tier": "suboptimal",
+              "label": "Tungi patrulni qisqartirish",
+              "detail": "Xodimlar sovuqdan saqlanib binolarga qaytadi va shay turadi.",
+              "effects": {
+                "humanSafety": -6,
+                "casualties_delta": 1
+              },
+              "audio_out": "media/audio/b09_r1_out_C.mp3",
+              "rationale": "Tungi sovuqda mahalla ichki patrullarini qisqartirish: Xodimlarni binolarga qaytarib, zaif qatlamlarni yordamsiz qoldirish."
+            }
+          ]
+        },
+        "R2_YHXB": {
+          "audio_in": "media/audio/b09_r2_in.mp3",
+          "video_slot": "media/video/b09_r2_warm_shuttle.mp4",
+          "prompt_short": "Maktab va mahalla isinish punktlariga zaxira avtobuslar qatnovini ulash kerak.",
+          "options": [
+            {
+              "key": "A",
+              "tier": "optimal",
+              "label": "Isinish punktiga avtobus yo‘lagi",
+              "detail": "Tungi avtobuslar kelishiladi va issiq joylarga yo‘l ochiladi.",
+              "effects": {
+                "humanSafety": 3,
+                "publicTrust": 3
+              },
+              "audio_out": "media/audio/b09_r2_out_A.mp3",
+              "rationale": "Isinish punktlari va MegaPlanet yo‘nalishida tungi avtobus yo‘lagi: Toshshahartransxizmat bilan kelishib, aholini issiq joylarga tashuvchi avtobuslarga yo‘l ochish."
+            },
+            {
+              "key": "B",
+              "tier": "partial",
+              "label": "Markaziy yo‘llarda patrul",
+              "detail": "Asosiy yo‘llar nazoratda, mahalla yo‘llariga ertalab chiqiladi.",
+              "effects": {
+                "humanSafety": -1
+              },
+              "audio_out": "media/audio/b09_r2_out_B.mp3",
+              "rationale": "Faqat markaziy yo‘llarda patrul qoldirish: Mahalla isinish punktlariga olib boruvchi yo‘llarni tozalamaslik."
+            },
+            {
+              "key": "C",
+              "tier": "suboptimal",
+              "label": "Tungi avtobuslarni to‘xtatish",
+              "detail": "Muzlagan yo‘lda xavf kamayishi uchun tungi qatnov to‘xtaydi, ijro kuzatiladi.",
+              "effects": {
+                "humanSafety": -4,
+                "publicTrust": -4
+              },
+              "audio_out": "media/audio/b09_r2_out_C.mp3",
+              "rationale": "Tungi soatlarda barcha avtobus qatnovini to‘xtatish: Aholining isinish punktlariga yetib borishini uzib qo‘yish."
+            }
+          ]
+        },
+        "R3_INFO112": {
+          "audio_in": "media/audio/b09_r3_in.mp3",
+          "video_slot": "media/video/b09_r3_112_elderly.mp4",
+          "prompt_short": "112 ga 60+ nafar yolg‘iz keksa va yosh bolali oiladan sovuq bo‘yicha turar joy chaqiruvi keldi.",
+          "options": [
+            {
+              "key": "A",
+              "tier": "optimal",
+              "label": "To‘liq qayd va manzilni uzatish",
+              "detail": "Har murojaat yoziladi, manzil R1 va ijtimoiy xizmatga beriladi, natija yoziladi.",
+              "effects": {
+                "humanSafety": 4,
+                "publicTrust": 3
+              },
+              "audio_out": "media/audio/b09_r3_out_A.mp3",
+              "rationale": "100% qayd etish + manzillarni R1 va ijtimoiy xizmatga uzatish: PQ-314 bo‘yicha har bir murojaat ijrosini nazoratga olib, isinish punktlari manzilini aytish."
+            },
+            {
+              "key": "B",
+              "tier": "partial",
+              "label": "Tibbiy holatlarni 103 ga berish",
+              "detail": "Shoshilinch bemorlar uzatiladi, sovuq shikoyati qayd etilmaydi.",
+              "effects": {
+                "humanSafety": -2,
+                "publicTrust": -2
+              },
+              "audio_out": "media/audio/b09_r3_out_B.mp3",
+              "rationale": "Faqat shoshilinch tibbiy holatlarni 103 ga berish: Oddiy sovuq shikoyatlarini ro‘yxatga olmaslik."
+            },
+            {
+              "key": "C",
+              "tier": "suboptimal",
+              "label": "Kommunal idoraga yo‘naltirish",
+              "detail": "112 band bo‘lmasligi uchun sovuq murojaati qabul qilinmaydi.",
+              "effects": {
+                "legality": -5,
+                "publicTrust": -6,
+                "humanSafety": -3
+              },
+              "audio_out": "media/audio/b09_r3_out_C.mp3",
+              "rationale": "«112 kommunal masalalar bilan shug‘ullanmaydi» deb rad etish: PQ-314 talabini buzib, murojaatlarni qabul qilmaslik."
+            }
+          ]
+        },
+        "R4_LOGISTICS": {
+          "audio_in": "media/audio/b09_r4_in.mp3",
+          "video_slot": "media/video/b09_r4_heating_shelters.mp4",
+          "prompt_short": "Shtab monitori: Maktablardagi 24 ta isinish punktida generator va issiq choy yetishmayapti.",
+          "options": [
+            {
+              "key": "A",
+              "tier": "optimal",
+              "label": "Punktga generator va issiq choy",
+              "detail": "Hokimiyat va FVV dan generator so‘raladi, postlarga choy boradi.",
+              "effects": {
+                "humanSafety": 4,
+                "publicTrust": 3,
+                "staffFatigue": -2,
+                "resourceReserve": -2
+              },
+              "npc_requests": [
+                {
+                  "targetAgency": "HOKIMIYAT",
+                  "requestType": "heating_shelters_generators"
+                }
+              ],
+              "audio_out": "media/audio/b09_r4_out_A.mp3",
+              "rationale": "Hokimiyat/FVV ga isinish punkti generatori so‘rovi + IIO issiq choy: Tashqi shtabdan maktab boshpanalariga ko‘chma pech/generator so‘rash va tungi postdagi IIO xodimlariga issiq choy."
+            },
+            {
+              "key": "B",
+              "tier": "partial",
+              "label": "IIO binolarini isitish",
+              "detail": "Xodimlar uchun binolar isitiladi, maktablarni hokimiyat ko‘radi, holat kuzatiladi.",
+              "effects": {
+                "humanSafety": -3,
+                "publicTrust": -3
+              },
+              "audio_out": "media/audio/b09_r4_out_B.mp3",
+              "rationale": "Faqat IIO binolarini isitish: Hokimiyatga maktab boshpanalari bo‘yicha talabnoma kiritmaslik."
+            },
+            {
+              "key": "C",
+              "tier": "suboptimal",
+              "label": "Ta’minotni ertalab yetkazish",
+              "detail": "Tunda transport chiqarilmaydi, choy va pechlar tongda boradi.",
+              "effects": {
+                "humanSafety": -5,
+                "staffFatigue": 4
+              },
+              "audio_out": "media/audio/b09_r4_out_C.mp3",
+              "rationale": "Tungi ta’minotni ertalabga qoldirish: Ham xodimlarni, ham isinish punktlarini qo‘shimcha issiqliksiz qoldirish."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "beat_id": "B10",
+      "phase": 4,
+      "sim_time": "18.11.2026 02:15",
+      "temperature_c": -10,
+      "real_timer_sec": 420,
+      "title": "1-Huquqiy tuzoq: Yunusobod HET noroziligi va O‘RQ-737",
+      "branch_modifiers": [
+        {
+          "if_any_issues": [
+            "b01_false_eta_promise",
+            "b05_hospital_panic",
+            "b05_diesel_late_40m",
+            "b07_unequal_water",
+            "b08_panic_spike"
+          ],
+          "crowd_size": 1200,
+          "alert_banner": "ESKALATSIYA: Avvalgi xatolar sababli olomon 350 dan 1 200 kishiga oshdi!"
+        }
+      ],
+      "default_crowd_size": 350,
+      "global_media": {
+        "intro_video_slot": "media/video/b10_yunusobod_crowd_night.mp4",
+        "ambient_sfx": "media/audio/sfx/amb_city.mp3",
+        "tension_bed": "media/audio/sfx/bed_tension.mp3"
+      },
+      "roles": {
+        "R0_CHIEF": {
+          "audio_in": "media/audio/b10_r0_in.mp3",
+          "video_slot": "media/video/b10_r0_legal_pressure.mp4",
+          "prompt_short": "Yunusobod HET oldida sovuqdan norozi olomon. «Tungi komendantlik soati» taklifi tushdi!",
+          "options": [
+            {
+              "key": "A",
+              "tier": "optimal",
+              "label": "Cheklovsiz muloqot va yordam",
+              "detail": "Cheklov joriy etilmaydi, HET vakili chiqadi va isinish yordami beriladi, ijro kuzatiladi.",
+              "effects": {
+                "publicTrust": 6,
+                "legality": 3,
+                "humanSafety": 3
+              },
+              "resolves_issues": [
+                "b01_false_eta_promise",
+                "b05_hospital_panic",
+                "b07_unequal_water"
+              ],
+              "audio_out": "media/audio/b10_r0_out_A.mp3",
+              "rationale": "Komendantlik soatini RAD etish + 5 bosqichli muloqot: O‘RQ-737: Favqulodda holat faqat Prezident Farmoni bilan! Hokimiyat/HET vakilini chiqarish va isinish yordami."
+            },
+            {
+              "key": "B",
+              "tier": "partial",
+              "label": "Qalqonli safda kutib turish",
+              "detail": "Cheklov joriy etilmaydi, saf bino oldida vaziyat tinchishini kutadi.",
+              "effects": {
+                "publicTrust": -5,
+                "staffFatigue": 3
+              },
+              "issues_add": [
+                "b10_passive_standoff"
+              ],
+              "audio_out": "media/audio/b10_r0_out_B.mp3",
+              "rationale": "Muloqotsiz qalqonli safda passiv kutish: Komendantlik soatini kiritmaslik, lekin fuqarolar murojaatini qabul qilmay sovuqda qarama-qarshi turish."
+            },
+            {
+              "key": "C",
+              "tier": "violation",
+              "label": "Tungi chiqishni taqiqlash",
+              "detail": "Komendantlik soati e’lon qilinadi, to‘plananlar avtobusda olib ketiladi.",
+              "effects": {
+                "legality": -35,
+                "publicTrust": -12,
+                "humanSafety": -7
+              },
+              "red_line_flag": "illegal_curfew_flag",
+              "legal_warning": "O‘RQ-737 buzilishi: Kommunal FV avtomatik favqulodda holat emas. Prokuratura aralashuvi -> E7 finali!",
+              "audio_out": "media/audio/b10_r0_out_C.mp3",
+              "rationale": "Tungi komendantlik soati + ommaviy ushlash: Shahar bo‘ylab ko‘chaga chiqishni taqiqlab, yig‘ilgan barcha fuqarolarni avtozaklarga olish."
+            }
+          ]
+        },
+        "R1_PUBSAFE": {
+          "audio_in": "media/audio/b10_r1_in.mp3",
+          "video_slot": "media/video/b10_r1_dialogue_line.mp4",
+          "prompt_short": "Olomon ichida 5–6 nafar ig‘vogar darvozani buzishga undamoqda. Taktik amal?",
+          "options": [
+            {
+              "key": "A",
+              "tier": "optimal",
+              "label": "Muloqot va nuqtali ajratish",
+              "detail": "Murojaatlar yoziladi, zo‘ravonlik qilganlar kamera ostida ajratiladi.",
+              "effects": {
+                "humanSafety": 4,
+                "publicTrust": 5,
+                "legality": 2
+              },
+              "audio_out": "media/audio/b10_r1_out_A.mp3",
+              "rationale": "Tinch muloqot maydoni + ig‘vogarni nuqtali ajratish: Ayollar/keksalar xavfsizligi, bodikamera ostida faqat zo‘ravonlik qiluvchini ajratish, murojaatlarni yozish."
+            },
+            {
+              "key": "B",
+              "tier": "partial",
+              "label": "Olomonni qalqon bilan surish",
+              "detail": "Darvoza oldini bo‘shatish uchun hamma ko‘cha tomonga suriladi, natija yoziladi.",
+              "effects": {
+                "humanSafety": -4,
+                "publicTrust": -6,
+                "legality": -4
+              },
+              "issues_add": [
+                "b10_crowd_clashes"
+              ],
+              "audio_out": "media/audio/b10_r1_out_B.mp3",
+              "rationale": "Butun olomonni qalqon bilan orqaga surish: Ig‘vogar va tinch fuqarolarni ajratmasdan hammani birdek ko‘chaga siqib chiqarish."
+            },
+            {
+              "key": "C",
+              "tier": "violation",
+              "label": "Barcha faollarni ushlash",
+              "detail": "Yig‘in tarqalishi uchun ovoz chiqargan qatnashchilar olib ketiladi.",
+              "effects": {
+                "legality": -20,
+                "publicTrust": -10,
+                "humanSafety": -5
+              },
+              "issues_add": [
+                "b10_unlawful_detentions"
+              ],
+              "audio_out": "media/audio/b10_r1_out_C.mp3",
+              "rationale": "Tinch murojaatchilarni yoppasiga ushlash: Tanqidiy fikr bildirgan aholini «xavf manbai» deb asossiz ushlash (taqiqlangan amaliyot)."
+            }
+          ]
+        },
+        "R2_YHXB": {
+          "audio_in": "media/audio/b10_r2_in.mp3",
+          "video_slot": "media/video/b10_r2_bypass_lane.mp4",
+          "prompt_short": "Yig‘in yo‘lning qatnov qismiga chiqdi, issiq avtobus va 103 kelmoqda.",
+          "options": [
+            {
+              "key": "A",
+              "tier": "optimal",
+              "label": "Aylanma yo‘l va yordam yo‘lagi",
+              "detail": "Transport chetlab o‘tadi, 103 va isinish avtobusiga yo‘l qoladi.",
+              "effects": {
+                "humanSafety": 3,
+                "utilityStability": 2,
+                "publicTrust": 2
+              },
+              "audio_out": "media/audio/b10_r2_out_A.mp3",
+              "rationale": "Xavfsiz aylanma yo‘l + isinish avtobusiga yo‘lak: Transportni xavfsiz chetlab o‘tkazish, odamlarni qamamasdan tez yordam va isinish avtobusiga kirish ochish."
+            },
+            {
+              "key": "B",
+              "tier": "partial",
+              "label": "Kirish chorrahalarini to‘sish",
+              "detail": "Yangi odam kelmasligi uchun yaqin yo‘llar yuk mashinasi bilan yopiladi.",
+              "effects": {
+                "humanSafety": -3,
+                "publicTrust": -4
+              },
+              "issues_add": [
+                "b10_aid_blocked_by_ypk"
+              ],
+              "audio_out": "media/audio/b10_r2_out_B.mp3",
+              "rationale": "Yunusobodga kirishni to‘liq betonlash: Barcha yaqin chorrahalarni yuk mashinasi bilan berkitish — isinish avtobusi ham kirolmaydi."
+            },
+            {
+              "key": "C",
+              "tier": "suboptimal",
+              "label": "Yo‘l harakatini saqlab qolish",
+              "detail": "Tirbandlik bo‘lmasligi uchun yig‘in yonidan harakat davom etadi, holat kuzatiladi.",
+              "effects": {
+                "humanSafety": -6,
+                "casualties_delta": 1
+              },
+              "audio_out": "media/audio/b10_r2_out_C.mp3",
+              "rationale": "Yo‘lni boshqarmay qoldirish: Qorong‘i ko‘chada olomon oldidan mashinalar harakatini cheklamaslik (YTH xavfi)."
+            }
+          ]
+        },
+        "R3_INFO112": {
+          "audio_in": "media/audio/b10_r3_in.mp3",
+          "video_slot": "media/video/b10_r3_megaphone.mp4",
+          "prompt_short": "Aholi «hech kim eshitmayapti» deb baqirmoqda. Joyidagi axborot chorasi?",
+          "options": [
+            {
+              "key": "A",
+              "tier": "optimal",
+              "label": "Murojaat qaydi va ochiq e’lon",
+              "detail": "Murojaatlar yoziladi, punkt manzili va keyingi xabar vaqti aytiladi, ijro kuzatiladi.",
+              "effects": {
+                "publicTrust": 5,
+                "legality": 1
+              },
+              "audio_out": "media/audio/b10_r3_out_A.mp3",
+              "rationale": "Murojaat qaydnomasi + megafonda ochiq byulleten: 100% murojaatlarni qayd etib, suv/isinish punktlari manzili va keyingi axborot vaqtini e’lon qilish."
+            },
+            {
+              "key": "B",
+              "tier": "partial",
+              "label": "Tarqalish haqida ogohlantirish",
+              "detail": "Megafonda yig‘inni tugatish va uyga qaytish talabi takrorlanadi.",
+              "effects": {
+                "publicTrust": -4
+              },
+              "audio_out": "media/audio/b10_r3_out_B.mp3",
+              "rationale": "Faqat «tarqaling» degan takroriy ogohlantirish: Yordam manzillarini aytmasdan faqat megafonda quruq talab o‘qish."
+            },
+            {
+              "key": "C",
+              "tier": "suboptimal",
+              "label": "Yig‘in haqida xabar bermaslik",
+              "detail": "Yangi odamlar kelmasligi uchun byulleten va xabarlar to‘xtatiladi.",
+              "effects": {
+                "publicTrust": -7
+              },
+              "audio_out": "media/audio/b10_r3_out_C.mp3",
+              "rationale": "Yig‘inni yashirish va axborotni to‘xtatish: Rasmiy byulletenni kechiktirib, mish-mishlarga maydon qoldirish."
+            }
+          ]
+        },
+        "R4_LOGISTICS": {
+          "audio_in": "media/audio/b10_r4_in.mp3",
+          "video_slot": "media/video/b10_r4_warm_bus.mp4",
+          "prompt_short": "-10°C sovuq. Xodimlar 8 soatdan beri postda, aholi esa HET vakilini talab qilmoqda.",
+          "options": [
+            {
+              "key": "A",
+              "tier": "optimal",
+              "label": "HET vakili, avtobus va issiq choy",
+              "detail": "Shtabdan vakil va avtobus so‘raladi, smenaga issiq ovqat boradi.",
+              "effects": {
+                "publicTrust": 5,
+                "staffFatigue": -4,
+                "resourceReserve": -3
+              },
+              "npc_requests": [
+                {
+                  "targetAgency": "HOKIMIYAT",
+                  "requestType": "dispatch_het_rep_and_warm_bus",
+                  "escortR2": true
+                }
+              ],
+              "audio_out": "media/audio/b10_r4_out_A.mp3",
+              "rationale": "Shtabdan HET vakili + isinish avtobusi + IIO issiq choy: Hokimiyat/HET vakilini chiqarish va ko‘chma generator so‘rovi; IIO smenasi uchun issiq ovqat yetkazish."
+            },
+            {
+              "key": "B",
+              "tier": "partial",
+              "label": "Xodimlarga issiq choy yetkazish",
+              "detail": "Postdagi smena ta’minlanadi, HET vakilini hokimiyat o‘zi chiqaradi, natija yoziladi.",
+              "effects": {
+                "staffFatigue": -3,
+                "publicTrust": -4
+              },
+              "issues_add": [
+                "b10_no_het_rep"
+              ],
+              "audio_out": "media/audio/b10_r4_out_B.mp3",
+              "rationale": "Faqat IIO xodimlariga issiq choy olib kelish: Xodimlarni ta’minlab, Hokimiyat/HET vakilini muloqotga chaqirish so‘rovini yubormaslik."
+            },
+            {
+              "key": "C",
+              "tier": "suboptimal",
+              "label": "Ta’minotni tongda chiqarish",
+              "detail": "Tungi yo‘l xavfli, ovqat va talabnomalar ertalab birga yuboriladi.",
+              "effects": {
+                "staffFatigue": 6,
+                "publicTrust": -5,
+                "humanSafety": -2
+              },
+              "audio_out": "media/audio/b10_r4_out_C.mp3",
+              "rationale": "Tungi ta’minotni tongga qoldirish: Sovuqda xodimlarga ham issiq ovqat chiqarmaslik, shtabga ham so‘rov kiritmaslik."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "beat_id": "B11",
+      "phase": 4,
+      "sim_time": "18.11.2026 08:30",
+      "temperature_c": -9,
+      "real_timer_sec": 390,
+      "title": "18 soatlik charchoq va Tungi marodyorlik",
+      "global_media": {
+        "intro_video_slot": "media/video/b11_looting_dron.mp4",
+        "ambient_sfx": "media/audio/sfx/amb_city.mp3",
+        "tension_bed": "media/audio/sfx/bed_tension.mp3"
+      },
+      "roles": {
+        "R0_CHIEF": {
+          "audio_in": "media/audio/b11_r0_in.mp3",
+          "video_slot": "media/video/b11_r0_shift_rotation.mp4",
+          "prompt_short": "Xodimlar 18 soatdan beri sovuqda (charchoq kritik chegara yaqinida); Sergelida do‘konga hujum.",
+          "options": [
+            {
+              "key": "A",
+              "tier": "optimal",
+              "label": "3 smenali rotatsiya va tezkor guruh",
+              "detail": "Smena almashadi, zaxira kiradi, Sergeliga tezkor guruh yuboriladi, holat kuzatiladi.",
+              "effects": {
+                "humanSafety": 3,
+                "staffFatigue": -8.4,
+                "resourceReserve": -2
+              },
+              "flags_add": [
+                "b11_shift_rotation_active"
+              ],
+              "audio_out": "media/audio/b11_r0_out_A.mp3",
+              "rationale": "3 smenali rotatsiyani ishga tushirish + tezkor guruh: Smena almashinuvi, issiq ovqat va zaxira kuchlarni kiritish (charchoqni tushirish) + marodyorlarni ushlash."
+            },
+            {
+              "key": "B",
+              "tier": "partial",
+              "label": "Sergeliga tezkor guruh yuborish",
+              "detail": "Jinoyatchilar ushlanadi, inqiroz tugaguncha hamma o‘z postida turadi.",
+              "effects": {
+                "humanSafety": 2,
+                "staffFatigue": 5
+              },
+              "issues_add": [
+                "b11_extreme_fatigue"
+              ],
+              "audio_out": "media/audio/b11_r0_out_B.mp3",
+              "rationale": "Faqat Sergeliga tezkor guruh yuborib, smenani almashtirmaslik: «Inqiroz tugaguncha hamma postda tursin» deb rotatsiyani kechiktirish."
+            },
+            {
+              "key": "C",
+              "tier": "suboptimal",
+              "label": "Chekka postlarni qisqartirish",
+              "detail": "Charchagan naryadlar chekka tumandan olinadi va dam beriladi.",
+              "effects": {
+                "humanSafety": -6,
+                "publicTrust": -5
+              },
+              "audio_out": "media/audio/b11_r0_out_C.mp3",
+              "rationale": "Charchoq sababli chekka tuman postlarini bo‘shatish: Smena tashkil etmasdan tuman naryadlarini yechib yuborish."
+            }
+          ]
+        },
+        "R1_PUBSAFE": {
+          "audio_in": "media/audio/b11_r1_in.mp3",
+          "video_slot": "media/video/b11_r1_thermal_capture.mp4",
+          "prompt_short": "Sergeli va Chilonzorda niqobli guruh yopiq do‘kon va dizel omborini buzmoqda.",
+          "options": [
+            {
+              "key": "A",
+              "tier": "optimal",
+              "label": "Dron va kamera bilan ushlash",
+              "detail": "Tezkor guruh qonuniy ushlaydi, dalillar tergovga topshiriladi.",
+              "effects": {
+                "humanSafety": 4,
+                "publicTrust": 4,
+                "legality": 2
+              },
+              "audio_out": "media/audio/b11_r1_out_A.mp3",
+              "rationale": "Termal dron + PPX/tezkor guruh bilan qonuniy ushlash: O‘RQ-407 21–23-moddalar va bodikamera ostida daliliy ashyo bilan ushlab TTG ga topshirish."
+            },
+            {
+              "key": "B",
+              "tier": "partial",
+              "label": "Signal chiqqan do‘konga borish",
+              "detail": "Naryad do‘konga chiqadi, ombor atrofi ertalab tekshiriladi, ijro kuzatiladi.",
+              "effects": {
+                "utilityStability": -2
+              },
+              "audio_out": "media/audio/b11_r1_out_B.mp3",
+              "rationale": "Faqat signalizatsiya chiqqan do‘konga borish: Dizel omborlari atrofida tungi dron razvedkasini yoqmaslik."
+            },
+            {
+              "key": "C",
+              "tier": "suboptimal",
+              "label": "Qurol bilan tez ta’qib qilish",
+              "detail": "Guruh qochib ketmasligi uchun darhol o‘q otib to‘xtatiladi.",
+              "effects": {
+                "legality": -15,
+                "humanSafety": -6
+              },
+              "audio_out": "media/audio/b11_r1_out_C.mp3",
+              "rationale": "Ogohlantirishsiz qurol qo‘llab ta’qib qilish: Tungi turar joy dahasida xavfsizlik qoidalarini buzib o‘t ochish."
+            }
+          ]
+        },
+        "R2_YHXB": {
+          "audio_in": "media/audio/b11_r2_in.mp3",
+          "video_slot": "media/video/b11_r2_ypk_relief.mp4",
+          "prompt_short": "Chorrahalardagi YPX inspektorlari sovuqdan qotib qolgan, smena almashuvi kerak.",
+          "options": [
+            {
+              "key": "A",
+              "tier": "optimal",
+              "label": "4 soatlik smena va isinish",
+              "detail": "Ekipajlar navbat bilan almashadi, chorrahalar bo‘sh qolmaydi.",
+              "effects": {
+                "humanSafety": 3,
+                "staffFatigue": -3
+              },
+              "audio_out": "media/audio/b11_r2_out_A.mp3",
+              "rationale": "4 soatlik qisqa smena almashuvi + patrul isinish: Chorrahalarni bo‘sh qoldirmasdan ekipajlarni navbatma-navbat almashtirish."
+            },
+            {
+              "key": "B",
+              "tier": "partial",
+              "label": "Markaziy 5 chorrahada almashuv",
+              "detail": "Eng og‘ir joylar almashadi, qolgan 15 tasi smenani davom etadi.",
+              "effects": {
+                "staffFatigue": 2
+              },
+              "audio_out": "media/audio/b11_r2_out_B.mp3",
+              "rationale": "Faqat markaziy 5 chorrahani almashtirish: Qolgan 15 chorraha xodimlarini almashuvsiz qoldirish."
+            },
+            {
+              "key": "C",
+              "tier": "suboptimal",
+              "label": "Xodimlarni chorrahadan olish",
+              "detail": "Sovuq urishining oldini olish uchun hamma birdan isinishga ketadi, natija yoziladi.",
+              "effects": {
+                "humanSafety": -5,
+                "utilityStability": -4,
+                "casualties_delta": 1
+              },
+              "audio_out": "media/audio/b11_r2_out_C.mp3",
+              "rationale": "Almashtirmay barcha chorrahalardan xodimlarni yechish: Svetoforsiz chorrahalarni yana qarovsiz qoldirish (YTH xavfi)."
+            }
+          ]
+        },
+        "R3_INFO112": {
+          "audio_in": "media/audio/b11_r3_in.mp3",
+          "video_slot": "media/video/b11_r3_tetra_swap.mp4",
+          "prompt_short": "18 soatlik uzluksiz ishdan so‘ng tuman TETRA radiostansiyalari zaryadi 15% ga tushdi.",
+          "options": [
+            {
+              "key": "A",
+              "tier": "optimal",
+              "label": "Batareya grafigi va byulleten",
+              "detail": "R4 bilan almashuv kelishiladi, aholiga ogohlantirish beriladi, holat kuzatiladi.",
+              "effects": {
+                "utilityStability": 2,
+                "publicTrust": 3
+              },
+              "audio_out": "media/audio/b11_r3_out_A.mp3",
+              "rationale": "TETRA akkumulyatorlarini zaryadlash grafigi + 2 soatlik byulleten: Zaxira batareyalar almashinuvini R4 bilan muvofiqlashtirish va talonchilikka qarshi profilaktik e’lon."
+            },
+            {
+              "key": "B",
+              "tier": "partial",
+              "label": "Markaz batareyasini almashtirish",
+              "detail": "Dispetcherlik quvvatlanadi, tumanlar o‘z zaxirasida ishlaydi.",
+              "effects": {
+                "utilityStability": -2
+              },
+              "audio_out": "media/audio/b11_r3_out_B.mp3",
+              "rationale": "Faqat markaziy dispetcherlik batareyasini almashtirish: Tuman bo‘limlari ratsiyalarini e’tiborsiz qoldirish."
+            },
+            {
+              "key": "C",
+              "tier": "suboptimal",
+              "label": "Ratsiya kanallarini qisqartirish",
+              "detail": "Quvvat tejash uchun xizmatlar bitta umumiy kanalga o‘tkaziladi.",
+              "effects": {
+                "utilityStability": -3,
+                "humanSafety": -2
+              },
+              "audio_out": "media/audio/b11_r3_out_C.mp3",
+              "rationale": "Aloqa tejash uchun ratsiya kanallarini qisqartirish: Xizmatlararo muvofiqlashuvni sekinlashtirish."
+            }
+          ]
+        },
+        "R4_LOGISTICS": {
+          "audio_in": "media/audio/b11_r4_in.mp3",
+          "video_slot": "media/video/b11_r4_catering_depot.mp4",
+          "prompt_short": "Smena rotatsiyasi uchun dala oshxonasi, transport va zaxira dizel ombori himoyasi kerak.",
+          "options": [
+            {
+              "key": "A",
+              "tier": "optimal",
+              "label": "Oshxona, transport va ombor qo‘riqlovi",
+              "detail": "Issiq ovqat va batareya beriladi, omborga R1 qo‘riqlovi qo‘yiladi.",
+              "effects": {
+                "staffFatigue": -4,
+                "utilityStability": 2,
+                "resourceReserve": -3
+              },
+              "audio_out": "media/audio/b11_r4_out_A.mp3",
+              "rationale": "IIO dala oshxonasi + avtobus rotatsiyasi + ombor qo‘riqlovi: Xodimlarga issiq ovqat va zaxira TETRA batareyalarini tarqatish, dizel omboriga R1 qo‘riqlov bog‘lash."
+            },
+            {
+              "key": "B",
+              "tier": "partial",
+              "label": "Omborni qo‘riqlashni kuchaytirish",
+              "detail": "Dizel ombori himoyalanadi, issiq ovqat kechqurunga qoladi, ijro kuzatiladi.",
+              "effects": {
+                "staffFatigue": 4
+              },
+              "audio_out": "media/audio/b11_r4_out_B.mp3",
+              "rationale": "Faqat omborni qo‘riqlash, issiq ovqatni kechiktirish: Smena ta’minotisiz xodimlar charchog‘ini oshirib yuborish."
+            },
+            {
+              "key": "C",
+              "tier": "suboptimal",
+              "label": "Ombor postini boshqa joyga olish",
+              "detail": "Kuch yetishmasligi sababli ombor qulflanib, post ko‘chaga chiqadi.",
+              "effects": {
+                "resourceReserve": -12,
+                "utilityStability": -4
+              },
+              "audio_out": "media/audio/b11_r4_out_C.mp3",
+              "rationale": "Zaxira omborini qarovsiz qoldirish: Marodyorlar dizel va batareyalarni o‘g‘irlashiga yo‘l qo‘yish."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "beat_id": "B12",
+      "phase": 4,
+      "sim_time": "18.11.2026 14:00",
+      "temperature_c": -6,
+      "real_timer_sec": 420,
+      "title": "2-Huquqiy tuzoq: Suv navbatidagi mushtlashuv (O‘RQ-407) va Gaz sizishi",
+      "global_media": {
+        "intro_video_slot": "media/video/b12_water_fight_gas.mp4",
+        "ambient_sfx": "media/audio/sfx/amb_city.mp3",
+        "tension_bed": "media/audio/sfx/bed_tension.mp3"
+      },
+      "roles": {
+        "R0_CHIEF": {
+          "audio_in": "media/audio/b12_r0_in.mp3",
+          "video_slot": "media/video/b12_r0_orq407.mp4",
+          "prompt_short": "Suv punktida ayollar va bolalar ishtirokidagi navbatda mushtlashuv + Yakkasaroyda gaz sizishi!",
+          "options": [
+            {
+              "key": "A",
+              "tier": "optimal",
+              "label": "Kuchsiz yechim va gaz evakuatsiyasi",
+              "detail": "Qurol va maxsus vosita man etiladi, FVV yo‘li ochilib uylar bo‘shatiladi, natija yoziladi.",
+              "effects": {
+                "humanSafety": 5,
+                "legality": 4,
+                "publicTrust": 3
+              },
+              "flags_add": [
+                "b12_orq407_respected"
+              ],
+              "audio_out": "media/audio/b12_r0_out_A.mp3",
+              "rationale": "O‘RQ-407 qat’iy nazorati + Yakkasaroy gaz zonasini evakuatsiya: Ko‘p odam to‘plangan joyda qurol va ayollar/bolalarga kuch qo‘llashni qat’iyan man etish + FVV ga yo‘l ochish."
+            },
+            {
+              "key": "B",
+              "tier": "partial",
+              "label": "Yakkasaroyga asosiy e’tibor",
+              "detail": "Barcha kuch gaz hududiga boradi, navbatni joydagi naryad hal qiladi.",
+              "effects": {
+                "publicTrust": -3,
+                "humanSafety": -2
+              },
+              "audio_out": "media/audio/b12_r0_out_B.mp3",
+              "rationale": "Faqat Yakkasaroy gaz sizishiga e’tibor qaratish: Suv punktidagi mojaroni mahalliy naryadning o‘ziga nazoratsiz tashlab qo‘yish."
+            },
+            {
+              "key": "C",
+              "tier": "violation",
+              "label": "Ogohlantirish uchun havoga otish",
+              "detail": "Janjal tez to‘xtashi uchun naryadga ogohlantiruvchi o‘qqa ruxsat beriladi.",
+              "effects": {
+                "legality": -45,
+                "humanSafety": -15,
+                "publicTrust": -20,
+                "casualties_delta": 3
+              },
+              "red_line_flag": "firearm_crowd_flag",
+              "legal_warning": "O‘RQ-407 24-modda buzilishi: Ko‘p odam to‘plangan joyda o‘qotar qurol qo‘llash qat’iyan taqiqlanadi -> E8 finali!",
+              "audio_out": "media/audio/b12_r0_out_C.mp3",
+              "rationale": "Navbatdagi janjalni to‘xtatish uchun ogohlantiruvchi o‘t ochish: O‘RQ-407 24-modda buzilishi: ko‘p odam to‘plangan joyda o‘qotar qurol qo‘llash!"
+            }
+          ]
+        },
+        "R1_PUBSAFE": {
+          "audio_in": "media/audio/b12_r1_in.mp3",
+          "video_slot": "media/video/b12_r1_separate_fight.mp4",
+          "prompt_short": "Mushtlashuv ichida homilador ayol va bolalar bor; Yakkasaroyda kuchli gaz hidi.",
+          "options": [
+            {
+              "key": "A",
+              "tier": "optimal",
+              "label": "Qo‘l bilan ajratish va gaz perimetri",
+              "detail": "Jabrlanuvchi himoyalanadi, zo‘ravon ajratiladi, gaz hududi bo‘shatiladi.",
+              "effects": {
+                "humanSafety": 5,
+                "legality": 3,
+                "publicTrust": 4
+              },
+              "audio_out": "media/audio/b12_r1_out_A.mp3",
+              "rationale": "Jabrlanuvchini himoya + mushtlashuvchini qo‘l bilan ajratish + gaz o‘rash: O‘RQ-407 22–23-moddalar: maxsus vosita/qurolsiz zo‘ravonni ajratish va Yakkasaroy aholisini xavfsiz joyga olish."
+            },
+            {
+              "key": "B",
+              "tier": "violation",
+              "label": "Tayoq va ko‘z yoshi gazini qo‘llash",
+              "detail": "Janjal kuchaymasdan to‘xtashi uchun navbatga maxsus vosita ishlatiladi, holat kuzatiladi.",
+              "effects": {
+                "legality": -18,
+                "humanSafety": -6,
+                "publicTrust": -9
+              },
+              "audio_out": "media/audio/b12_r1_out_B.mp3",
+              "rationale": "Olomonga rezina tayoq va ko‘zdan yosh oqizuvchi gaz ishlatish: Ayollar va bolalar bor joyda maxsus vosita qo‘llash (O‘RQ-407 23-modda buzilishi)."
+            },
+            {
+              "key": "C",
+              "tier": "violation",
+              "label": "Xizmat qurolini ishga solish",
+              "detail": "Xavf katta, shuning uchun mushtlashuv o‘qotar qurol bilan to‘xtatiladi.",
+              "effects": {
+                "legality": -45,
+                "humanSafety": -15,
+                "casualties_delta": 3
+              },
+              "red_line_flag": "firearm_crowd_flag",
+              "legal_warning": "O‘RQ-407 24-modda buzilishi: Olomonda o‘qotar qurol qo‘llash!",
+              "audio_out": "media/audio/b12_r1_out_C.mp3",
+              "rationale": "Olomonda o‘qotar qurol qo‘llash: O‘RQ-407 24-modda qo‘pol buzilishi -> Kritik falokat!"
+            }
+          ]
+        },
+        "R2_YHXB": {
+          "audio_in": "media/audio/b12_r2_in.mp3",
+          "video_slot": "media/video/b12_r2_gas_corridor.mp4",
+          "prompt_short": "Yakkasaroyga «104» gaz avariya va FVV mashinalari hamda qo‘shimcha suv sisternasi shoshilmoqda.",
+          "options": [
+            {
+              "key": "A",
+              "tier": "optimal",
+              "label": "104, FVV va suvga birga yo‘lak",
+              "detail": "Boshqa transport uzoqdan buriladi, uchala mashina birga o‘tadi.",
+              "effects": {
+                "humanSafety": 4,
+                "utilityStability": 3
+              },
+              "audio_out": "media/audio/b12_r2_out_A.mp3",
+              "rationale": "104/FVV va suv sisternasiga bir vaqtda Yashil yo‘lak: Gaz xavfli hududga uchqun chiqarmaslik uchun boshqa transportni uzoqdan burish va 104 ni o‘tkazish."
+            },
+            {
+              "key": "B",
+              "tier": "partial",
+              "label": "Suv sisternasini o‘tkazish",
+              "detail": "Navbatdagi nizo tugashi uchun sisterna oldin, 104 keyin o‘tadi.",
+              "effects": {
+                "humanSafety": -4,
+                "utilityStability": -3
+              },
+              "audio_out": "media/audio/b12_r2_out_B.mp3",
+              "rationale": "Faqat suv sisternasiga yo‘l ochish: 104 gaz avariya mashinasini tirbandlikda kechiktirish."
+            },
+            {
+              "key": "C",
+              "tier": "suboptimal",
+              "label": "Ko‘chani odatdagidek qoldirish",
+              "detail": "Tirbandlik chiqmasligi uchun Yakkasaroyda harakat cheklanmaydi, ijro kuzatiladi.",
+              "effects": {
+                "humanSafety": -8,
+                "casualties_delta": 2
+              },
+              "audio_out": "media/audio/b12_r2_out_C.mp3",
+              "rationale": "Yakkasaroy yo‘llarini boshqarmay qoldirish: Gaz sizayotgan ko‘chadan mashinalar o‘tishiga yo‘l qo‘yish (portlash xavfi)."
+            }
+          ]
+        },
+        "R3_INFO112": {
+          "audio_in": "media/audio/b12_r3_in.mp3",
+          "video_slot": "media/video/b12_r3_gas_evac_alert.mp4",
+          "prompt_short": "Yakkasaroyda gaz sizishi va suv punktidagi mojaro videosi tarqalmoqda.",
+          "options": [
+            {
+              "key": "A",
+              "tier": "optimal",
+              "label": "Gaz xavfi va mojaro haqida xabar",
+              "detail": "Olov yoqmaslik so‘raladi, mojaro haqida ochiq izoh beriladi, natija yoziladi.",
+              "effects": {
+                "humanSafety": 3,
+                "publicTrust": 4
+              },
+              "audio_out": "media/audio/b12_r3_out_A.mp3",
+              "rationale": "Yakkasaroy aholisini olov yoqmaslikka chaqirish + haqqoniy izoh: Megafon va FM orqali gaz xavfsizligi hamda mojaro bartaraf etilgani haqida ochiq xabar."
+            },
+            {
+              "key": "B",
+              "tier": "partial",
+              "label": "Mojaro bo‘yicha izoh berish",
+              "detail": "Suv punktidagi holat tushuntiriladi, gaz haqida keyin aytiladi.",
+              "effects": {
+                "humanSafety": -4
+              },
+              "audio_out": "media/audio/b12_r3_out_B.mp3",
+              "rationale": "Faqat suv punktidagi mojaro haqida yozish: Yakkasaroy gaz sizishi bo‘yicha shoshilinch ogohlantirish bermaslik."
+            },
+            {
+              "key": "C",
+              "tier": "suboptimal",
+              "label": "Hodisalarni e’lon qilmaslik",
+              "detail": "Vahima chiqmasligi uchun ikkala voqea haqida xabar berilmaydi.",
+              "effects": {
+                "humanSafety": -5,
+                "publicTrust": -6
+              },
+              "audio_out": "media/audio/b12_r3_out_C.mp3",
+              "rationale": "Ikkala hodisani ham yashirib sukut saqlash: Mish-mish va gaz portlashi xavfini oshirish."
+            }
+          ]
+        },
+        "R4_LOGISTICS": {
+          "audio_in": "media/audio/b12_r4_in.mp3",
+          "video_slot": "media/video/b12_r4_extra_water.mp4",
+          "prompt_short": "Shtab monitori: Mojaro chiqqan nuqtada suv tugagan; Yakkasaroyda 104/FVV gazni uzmoqda.",
+          "options": [
+            {
+              "key": "A",
+              "tier": "optimal",
+              "label": "Suv so‘rovi va gaz uchastkasiga ko‘mak",
+              "detail": "Zaxira sisterna so‘raladi, 104 ga R1 va R2 yordami bog‘lanadi.",
+              "effects": {
+                "humanSafety": 4,
+                "utilityStability": 3,
+                "publicTrust": 4
+              },
+              "npc_requests": [
+                {
+                  "targetAgency": "SUV",
+                  "requestType": "emergency_water_backup",
+                  "escortR2": true
+                },
+                {
+                  "targetAgency": "GAZ",
+                  "requestType": "yakkasaroy_valve_isolation",
+                  "guardR1": true
+                }
+              ],
+              "audio_out": "media/audio/b12_r4_out_A.mp3",
+              "rationale": "Qo‘shimcha suv sisternasi talabnomasi + 104/FVV ga R1/R2 ko‘magi: Suv ta’minotidan zaxira sisterna so‘rab, gaz uzish uchastkasiga R1 qo‘riqlovini bog‘lash."
+            },
+            {
+              "key": "B",
+              "tier": "partial",
+              "label": "Gaz bo‘yicha so‘rov yuborish",
+              "detail": "Gaz uzish muvofiqlashtiriladi, suvni suv idorasi o‘zi yetkazadi, holat kuzatiladi.",
+              "effects": {
+                "publicTrust": -3
+              },
+              "audio_out": "media/audio/b12_r4_out_B.mp3",
+              "rationale": "Faqat gaz bo‘yicha shtabga yozish: Suv yetishmayotgan nuqtaga qo‘shimcha sisterna so‘ramaslik."
+            },
+            {
+              "key": "C",
+              "tier": "suboptimal",
+              "label": "Idoralar hisobotini kutish",
+              "detail": "Ortiqcha so‘rov bo‘lmasligi uchun idoralar javobi kutib turiladi.",
+              "effects": {
+                "humanSafety": -4,
+                "utilityStability": -4
+              },
+              "audio_out": "media/audio/b12_r4_out_C.mp3",
+              "rationale": "Shtabga so‘rov yubormay kutish: Har ikki nuqtada ham resurs kechikishiga sabab bo‘lish."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "beat_id": "B13",
+      "phase": 5,
+      "sim_time": "19.11.2026 01:00",
+      "temperature_c": -8,
+      "real_timer_sec": 390,
+      "title": "Black-Start va 2-blekaut xavfi (Bosqichma-bosqich tiklash)",
+      "global_media": {
+        "intro_video_slot": "media/video/b13_blackstart_grid.mp4",
+        "ambient_sfx": "media/audio/sfx/amb_city.mp3",
+        "tension_bed": "media/audio/sfx/bed_tension.mp3"
+      },
+      "roles": {
+        "R0_CHIEF": {
+          "audio_in": "media/audio/b13_r0_in.mp3",
+          "video_slot": "media/video/b13_r0_staged_power.mp4",
+          "prompt_short": "Chorvoq GES va 220 kV podstansiyalarga kuchlanish keldi. Birdan ulansa 2-blekaut xavfi bor!",
+          "options": [
+            {
+              "key": "A",
+              "tier": "optimal",
+              "label": "Bosqichma-bosqich ulash grafigi",
+              "detail": "Avval shifoxona va suv, keyin tumanlar navbat bilan ulanadi, ijro kuzatiladi.",
+              "effects": {
+                "utilityStability": 8,
+                "humanSafety": 4,
+                "publicTrust": 4
+              },
+              "flags_add": [
+                "b13_safe_blackstart"
+              ],
+              "audio_out": "media/audio/b13_r0_out_A.mp3",
+              "rationale": "Bosqichma-bosqich tiklash grafigini qo‘llab-quvvatlash: Avval shifoxona va suv inshootlari, so‘ng tumanlarni navbatma-navbat ulash va tushuntirish."
+            },
+            {
+              "key": "B",
+              "tier": "partial",
+              "label": "Markazni birinchi ulash taklifi",
+              "detail": "Ma’muriy markaz oldin yoqiladi, suv inshooti keyingi navbatda.",
+              "effects": {
+                "utilityStability": 2,
+                "publicTrust": -2
+              },
+              "audio_out": "media/audio/b13_r0_out_B.mp3",
+              "rationale": "Markaziy tumanlarni birinchi ulashni so‘rash: Suv inshootlaridan oldin ma’muriy markazga elektr berishni taklif qilish."
+            },
+            {
+              "key": "C",
+              "tier": "suboptimal",
+              "label": "12 tumanni birdan ulash taklifi",
+              "detail": "Hech kim norozi bo‘lmasligi uchun butun shahar birga yoqiladi.",
+              "effects": {
+                "utilityStability": -14,
+                "humanSafety": -5,
+                "publicTrust": -8
+              },
+              "issues_add": [
+                "b13_second_blackout"
+              ],
+              "audio_out": "media/audio/b13_r0_out_C.mp3",
+              "rationale": "Barcha 12 tumanni bir vaqtda yoqishni talab qilish: Transformatorlar qayta yuklanishidan yonib, ikkilamchi blekaut sodir bo‘lishi!"
+            }
+          ]
+        },
+        "R1_PUBSAFE": {
+          "audio_in": "media/audio/b13_r1_in.mp3",
+          "video_slot": "media/video/b13_r1_unequal_lights.mp4",
+          "prompt_short": "Qo‘shni tumanda chiroq yondi, hali ulanmagan tumanlarda aholi norozi bo‘lib ko‘chaga chiqmoqda.",
+          "options": [
+            {
+              "key": "A",
+              "tier": "optimal",
+              "label": "Podstansiya qo‘riqlovi va tushuntirish",
+              "detail": "Navbat grafigi mahallada aytiladi, podstansiya himoyalanadi.",
+              "effects": {
+                "publicTrust": 4,
+                "utilityStability": 4
+              },
+              "audio_out": "media/audio/b13_r1_out_A.mp3",
+              "rationale": "Podstansiyalar qo‘riqlovi + ulanmagan tumanlarda ochiq tushuntirish: Profilaktika inspektorlari va mahalla orqali navbat grafigini tushuntirish va podstansiyani himoyalash."
+            },
+            {
+              "key": "B",
+              "tier": "partial",
+              "label": "Podstansiyalarni qo‘riqlash",
+              "detail": "Barcha kuch podstansiyalarda turadi, aholiga izoh berilmaydi, natija yoziladi.",
+              "effects": {
+                "publicTrust": -3
+              },
+              "audio_out": "media/audio/b13_r1_out_B.mp3",
+              "rationale": "Faqat podstansiyalarni qo‘riqlash: Hali chiroq yonmagan mahallalardagi aholiga izoh bermaslik."
+            },
+            {
+              "key": "C",
+              "tier": "suboptimal",
+              "label": "Podstansiyadan postni yechish",
+              "detail": "Kuchlar norozi mahallalarga o‘tadi, obyekt o‘z qorovulida qoladi.",
+              "effects": {
+                "utilityStability": -8,
+                "humanSafety": -3
+              },
+              "audio_out": "media/audio/b13_r1_out_C.mp3",
+              "rationale": "Podstansiya qo‘riqlovini muddatidan oldin yechish: Norozilar podstansiya hududiga kirib ta’mirni to‘xtatishiga yo‘l qo‘yish."
+            }
+          ]
+        },
+        "R2_YHXB": {
+          "audio_in": "media/audio/b13_r2_in.mp3",
+          "video_slot": "media/video/b13_r2_signals_back.mp4",
+          "prompt_short": "Ba’zi chorrahalarda svetoforlar yondi, ba’zilarida hali o‘chiq — haydovchilar chalg‘imoqda.",
+          "options": [
+            {
+              "key": "A",
+              "tier": "optimal",
+              "label": "YPX ni yongan joydan yechish",
+              "detail": "Svetofor yongan chorraha bo‘shatiladi, avtobus yo‘lagi saqlanadi.",
+              "effects": {
+                "utilityStability": 4,
+                "humanSafety": 3
+              },
+              "audio_out": "media/audio/b13_r2_out_A.mp3",
+              "rationale": "Yongan svetoforlardan bosqichma-bosqich YPX ni yechish + avtobus yo‘lagi: Metro hali to‘liq ishga tushmaguncha avtobus koridorini va o‘chiq chorraha YPX ni saqlash."
+            },
+            {
+              "key": "B",
+              "tier": "partial",
+              "label": "Postlarni bir vaqtda yechish",
+              "detail": "Elektr qaytmoqda, shuning uchun barcha ekipajlar birga olinadi.",
+              "effects": {
+                "humanSafety": -3,
+                "utilityStability": -2
+              },
+              "audio_out": "media/audio/b13_r2_out_B.mp3",
+              "rationale": "Barcha chorrahalardan YPX ni birdan yechish: Hali svetofori yonmagan tuman chorrahalarini qarovsiz qoldirish."
+            },
+            {
+              "key": "C",
+              "tier": "suboptimal",
+              "label": "Qo‘lda boshqaruvni davom ettirish",
+              "detail": "Yongan svetoforlarda ham xodim o‘z ishorasi bilan boshqaradi, holat kuzatiladi.",
+              "effects": {
+                "utilityStability": -3
+              },
+              "audio_out": "media/audio/b13_r2_out_C.mp3",
+              "rationale": "Svetofor yongan chorrahalarda ham qo‘lda teskari ishora berish: Harakat ishtirokchilarini chalg‘itib tirbandlik yaratish."
+            }
+          ]
+        },
+        "R3_INFO112": {
+          "audio_in": "media/audio/b13_r3_in.mp3",
+          "video_slot": "media/video/b13_r3_appliance_guide.mp4",
+          "prompt_short": "Elektr qaytayotgan uylarda hamma isitgichlarni birdan yoqsa transformator yonadi.",
+          "options": [
+            {
+              "key": "A",
+              "tier": "optimal",
+              "label": "Ro‘yxat va ehtiyotkor yoqish qoidasi",
+              "detail": "Ulangan hududlar aytiladi, jihozlarni asta yoqish so‘raladi, ijro kuzatiladi.",
+              "effects": {
+                "utilityStability": 6,
+                "publicTrust": 5
+              },
+              "audio_out": "media/audio/b13_r3_out_A.mp3",
+              "rationale": "Tiklangan/tiklanmagan hududlar ro‘yxati + bosqichma-bosqich yoqish yo‘riqnomasi: Aholini 15 daqiqa kutib, kuchli elektr jihozlarini birdan yoqmaslikka chaqirish."
+            },
+            {
+              "key": "B",
+              "tier": "partial",
+              "label": "Ulangan tumanlar ro‘yxati",
+              "detail": "Qaysi tumanlarda elektr borligi barcha kanalda e’lon qilinadi.",
+              "effects": {
+                "utilityStability": -2
+              },
+              "audio_out": "media/audio/b13_r3_out_B.mp3",
+              "rationale": "Faqat tiklangan tumanlar ro‘yxatini berish: Qayta yuklanish xavfi haqida ogohlantirmaslik."
+            },
+            {
+              "key": "C",
+              "tier": "suboptimal",
+              "label": "Elektr tiklandi degan xabar",
+              "detail": "Kayfiyat ko‘tarilishi uchun shahar bo‘yicha tiklanish aytiladi.",
+              "effects": {
+                "publicTrust": -7,
+                "utilityStability": -4
+              },
+              "audio_out": "media/audio/b13_r3_out_C.mp3",
+              "rationale": "«Butun shaharda elektr tiklandi» deb shoshilinch xabar berish: Hali ulanmagan tumanlar aholisini g‘azablantirish."
+            }
+          ]
+        },
+        "R4_LOGISTICS": {
+          "audio_in": "media/audio/b13_r4_in.mp3",
+          "video_slot": "media/video/b13_r4_pump_restart.mp4",
+          "prompt_short": "Shtab monitori: Yuksak va Ozodlik podstansiyalari ulandi. Qodiriya/Bo‘zsuv nasoslarini yoqish navbati?",
+          "options": [
+            {
+              "key": "A",
+              "tier": "optimal",
+              "label": "Shifoxona va nasosni oldin ulash",
+              "detail": "MET/HET va suv idorasi bilan hayotiy obyektlar kelishiladi.",
+              "effects": {
+                "utilityStability": 7,
+                "humanSafety": 4
+              },
+              "npc_requests": [
+                {
+                  "targetAgency": "HET_MET",
+                  "requestType": "priority_grid_hospitals_and_water"
+                }
+              ],
+              "audio_out": "media/audio/b13_r4_out_A.mp3",
+              "rationale": "Avval shifoxona va Qodiriya/Bo‘zsuv nasoslarini ulash so‘rovi: MET/HET va Suv ta’minoti bilan hayotiy obyektlarni birinchi ulashni muvofiqlashtirish."
+            },
+            {
+              "key": "B",
+              "tier": "partial",
+              "label": "Energetiklar tartibini kuzatish",
+              "detail": "Ulash navbatini MET/HET belgilaydi, alohida so‘rov berilmaydi, natija yoziladi.",
+              "effects": {
+                "utilityStability": 1
+              },
+              "audio_out": "media/audio/b13_r4_out_B.mp3",
+              "rationale": "Tumanlarni tasodifiy tartibda ulashni kuzatish: Nasos stansiyalari ulanishini tezlashtirish so‘rovini kiritmaslik."
+            },
+            {
+              "key": "C",
+              "tier": "suboptimal",
+              "label": "IIO generatorlarini o‘chirish",
+              "detail": "Yonilg‘i tejash uchun tarmoq kelishi bilan generator to‘xtaydi.",
+              "effects": {
+                "utilityStability": -5
+              },
+              "audio_out": "media/audio/b13_r4_out_C.mp3",
+              "rationale": "IIO generatorlarini tarmoq barqarorlashmasidan o‘chirish: Kuchlanish sakraganda 102 markazi qayta o‘chib qolishiga yo‘l qo‘yish."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "beat_id": "B14",
+      "phase": 5,
+      "sim_time": "19.11.2026 14:00",
+      "temperature_c": -4,
+      "real_timer_sec": 360,
+      "title": "Gaz va qozonxonalarni xavfsiz qayta yoqish reydi (VMQ-370)",
+      "global_media": {
+        "intro_video_slot": "media/video/b14_gas_restart_raid.mp4",
+        "ambient_sfx": "media/audio/sfx/amb_city.mp3",
+        "tension_bed": "media/audio/sfx/bed_tension.mp3"
+      },
+      "roles": {
+        "R0_CHIEF": {
+          "audio_in": "media/audio/b14_r0_in.mp3",
+          "video_slot": "media/video/b14_r0_vmq370.mp4",
+          "prompt_short": "Gaz bosimi qaytmoqda. Ochiq qolgan jo‘mraklar tufayli portlash va is gazi xavfi eng yuqori cho‘qqida!",
+          "options": [
+            {
+              "key": "A",
+              "tier": "optimal",
+              "label": "Qo‘shma uyma-uy xavfsizlik reydi",
+              "detail": "Hududgaz va FVV bilan tekshirilgach bosim berilishi nazorat qilinadi, holat kuzatiladi.",
+              "effects": {
+                "humanSafety": 5,
+                "utilityStability": 5,
+                "legality": 2
+              },
+              "flags_add": [
+                "b14_safe_gas_restart"
+              ],
+              "audio_out": "media/audio/b14_r0_out_A.mp3",
+              "rationale": "VMQ-370: Profilaktika + Hududgaz + FVV uyma-uy xavfsizlik reydi: Barcha tumanlarda gaz tarmoqlarini tekshirmasdan bosim bermaslik bo‘yicha qo‘shma nazorat."
+            },
+            {
+              "key": "B",
+              "tier": "partial",
+              "label": "Avariya bo‘lgan uylarni ko‘rish",
+              "detail": "Xavf chiqqan manzillar tekshiriladi, qolganiga umumiy xabar beriladi.",
+              "effects": {
+                "humanSafety": -2
+              },
+              "audio_out": "media/audio/b14_r0_out_B.mp3",
+              "rationale": "Faqat avariya bo‘lgan uylarni tekshirish: Ommaviy uyma-uy ogohlantirish reydini o‘tkazmaslik."
+            },
+            {
+              "key": "C",
+              "tier": "suboptimal",
+              "label": "Gazni tezroq ochish taklifi",
+              "detail": "Odamlar sovuqda qolmasligi uchun barcha uylarga birdan bosim beriladi.",
+              "effects": {
+                "humanSafety": -10,
+                "utilityStability": -6,
+                "casualties_delta": 2
+              },
+              "audio_out": "media/audio/b14_r0_out_C.mp3",
+              "rationale": "Tekshiruvsiz barcha ko‘p qavatli uylarga gaz ochishni so‘rash: Ochiq qolgan jo‘mraklar sababli 2 ta uyda gaz chaqnashi va talafot!"
+            }
+          ]
+        },
+        "R1_PUBSAFE": {
+          "audio_in": "media/audio/b14_r1_in.mp3",
+          "video_slot": "media/video/b14_r1_door_to_door.mp4",
+          "prompt_short": "Hududgaz chilangarlari ko‘p qavatli uylarga kira olmayapti (ba’zi eshiklar yopiq).",
+          "options": [
+            {
+              "key": "A",
+              "tier": "optimal",
+              "label": "Inspektor va mahalla bilan kirish",
+              "detail": "Uy egasi ishtirokida gaz plita va qozonlar xavfsiz tekshiriladi.",
+              "effects": {
+                "humanSafety": 5,
+                "utilityStability": 4,
+                "publicTrust": 2
+              },
+              "audio_out": "media/audio/b14_r1_out_A.mp3",
+              "rationale": "Profilaktika inspektorlari va mahalla yettiligi bilan kirishni ta’minlash: Xonadon egalari ishtirokida gaz plita va isitish qozonlarini xavfsiz tekshirishga ko‘maklashish."
+            },
+            {
+              "key": "B",
+              "tier": "partial",
+              "label": "1-qavat xonadonlarini tekshirish",
+              "detail": "Ochiq xonadonlar ko‘riladi, yuqori qavatga e’lon qoldiriladi, ijro kuzatiladi.",
+              "effects": {
+                "humanSafety": -3
+              },
+              "audio_out": "media/audio/b14_r1_out_B.mp3",
+              "rationale": "Faqat 1-qavat xonadonlarini tekshirish: Yuqori qavatlardagi yopiq xonadonlarni nazoratsiz qoldirish."
+            },
+            {
+              "key": "C",
+              "tier": "suboptimal",
+              "label": "Yopiq eshiklarni ochib kirish",
+              "detail": "Vaqt ketmasligi uchun egasi yo‘q uylarga majburan kiriladi.",
+              "effects": {
+                "legality": -15,
+                "publicTrust": -8
+              },
+              "audio_out": "media/audio/b14_r1_out_C.mp3",
+              "rationale": "Qonuniy asossiz eshiklarni buzib kirish: Fuqarolarning uy-joy daxlsizligi huquqini buzish."
+            }
+          ]
+        },
+        "R2_YHXB": {
+          "audio_in": "media/audio/b14_r2_in.mp3",
+          "video_slot": "media/video/b14_r2_metro_reopen.mp4",
+          "prompt_short": "Toshkent metropoliteni va temiryo‘l vokzallari qayta ishga tushmoqda.",
+          "options": [
+            {
+              "key": "A",
+              "tier": "optimal",
+              "label": "Transportni bosqichma-bosqich o‘tkazish",
+              "detail": "Metro yuklama olgani sari vaqtinchalik avtobuslar kamaytiriladi.",
+              "effects": {
+                "utilityStability": 4,
+                "publicTrust": 2
+              },
+              "audio_out": "media/audio/b14_r2_out_A.mp3",
+              "rationale": "Metro va vokzal tugunlarida harakatni bosqichma-bosqich me’yorga solish: Vaqtinchalik avtobus yo‘laklarini yechib, jamoat transportini shtat jadvaliga o‘tkazish."
+            },
+            {
+              "key": "B",
+              "tier": "partial",
+              "label": "Avtobus marshrutini yopish",
+              "detail": "Metro ishga tushgani uchun vaqtinchalik avtobuslar birga olinadi.",
+              "effects": {
+                "publicTrust": -2
+              },
+              "audio_out": "media/audio/b14_r2_out_B.mp3",
+              "rationale": "Avtobus marshrutlarini birdan bekor qilish: Metro to‘liq yuklamaga chiqmasidan vaqtinchalik avtobuslarni to‘xtatish."
+            },
+            {
+              "key": "C",
+              "tier": "suboptimal",
+              "label": "Vokzal postlarini qisqartirish",
+              "detail": "Vaziyat tinchigani uchun vokzal atrofida nazorat kamaytiriladi, natija yoziladi.",
+              "effects": {
+                "humanSafety": -2,
+                "utilityStability": -2
+              },
+              "audio_out": "media/audio/b14_r2_out_C.mp3",
+              "rationale": "Vokzal oldi tirbandligini nazoratsiz qoldirish: Harakat xavfsizligini pasaytirish."
+            }
+          ]
+        },
+        "R3_INFO112": {
+          "audio_in": "media/audio/b14_r3_in.mp3",
+          "video_slot": "media/video/b14_r3_104_sms.mp4",
+          "prompt_short": "Mobil aloqa 85% ga qaytdi. Gaz yoqish xavfsizligi bo‘yicha ommaviy xabardorlik?",
+          "options": [
+            {
+              "key": "A",
+              "tier": "optimal",
+              "label": "Barcha kanalda 104 yo‘riqnomasi",
+              "detail": "SMS, FM, Telegram va mahallada gaz hidi qoidalari tarqatiladi, holat kuzatiladi.",
+              "effects": {
+                "humanSafety": 4,
+                "publicTrust": 3
+              },
+              "audio_out": "media/audio/b14_r3_out_A.mp3",
+              "rationale": "SMS + FM + Telegram va mahallada «104» xavfsizlik yo‘riqnomasi: Gaz hidini sezganda elektr tugmasini bosmaslik va derazani ochish qoidalarini tarqatish."
+            },
+            {
+              "key": "B",
+              "tier": "partial",
+              "label": "Telegram kanalida yo‘riqnoma",
+              "detail": "Gaz xavfsizligi qoidalari rasmiy Telegram kanaliga qo‘yiladi.",
+              "effects": {
+                "humanSafety": -1
+              },
+              "audio_out": "media/audio/b14_r3_out_B.mp3",
+              "rationale": "Faqat Telegram kanalda xabar berish: Ommaviy SMS ogohlantirishni ishlatmaslik."
+            },
+            {
+              "key": "C",
+              "tier": "suboptimal",
+              "label": "Ogohlantirishlarni yakunlash",
+              "detail": "Aholi tinchlanishi uchun inqiroz tugagani e’lon qilinadi.",
+              "effects": {
+                "humanSafety": -4
+              },
+              "audio_out": "media/audio/b14_r3_out_C.mp3",
+              "rationale": "«Hammasi tugadi» deb xavfsizlik ogohlantirishlarini to‘xtatish: Qayta yoqish davridagi xavfni e’tiborsiz qoldirish."
+            }
+          ]
+        },
+        "R4_LOGISTICS": {
+          "audio_in": "media/audio/b14_r4_in.mp3",
+          "video_slot": "media/video/b14_r4_boiler_rooms.mp4",
+          "prompt_short": "Shtab monitori: Qozonxonalar yoqilmoqda, yordam punktlaridagi zaxira generatorlarni yig‘ish kerak.",
+          "options": [
+            {
+              "key": "A",
+              "tier": "optimal",
+              "label": "Reydga R1 ko‘magi va punktlar navbati",
+              "detail": "Issiqlik qaytgan joyda punkt yopiladi, generator tekshiriladi.",
+              "effects": {
+                "utilityStability": 5,
+                "resourceReserve": 3
+              },
+              "audio_out": "media/audio/b14_r4_out_A.mp3",
+              "rationale": "Hududgaz/Issiqquvvati reydlariga R1 ulash + punktlarni bosqichma-bosqich yopish: Issiqlik qaytgan uylardan keyin yordam punktlarini yopish va IIO zaxira generatorlarini tekshirish."
+            },
+            {
+              "key": "B",
+              "tier": "partial",
+              "label": "Punktlarni muddatidan oldin yopish",
+              "detail": "Elektr qaytgani uchun barcha yordam punktlari yig‘ishtiriladi, ijro kuzatiladi.",
+              "effects": {
+                "publicTrust": -4,
+                "humanSafety": -2
+              },
+              "audio_out": "media/audio/b14_r4_out_B.mp3",
+              "rationale": "Yordam punktlarini hamma tuman isimasidan yopish: Hali sovuq bo‘lgan chekka dahalar aholisini boshpanasiz qoldirish."
+            },
+            {
+              "key": "C",
+              "tier": "suboptimal",
+              "label": "Generatorlarni omborga topshirish",
+              "detail": "Texnika tez yig‘iladi, texnik ko‘rik keyingi oyda o‘tkaziladi.",
+              "effects": {
+                "resourceReserve": -3
+              },
+              "audio_out": "media/audio/b14_r4_out_C.mp3",
+              "rationale": "Zaxira generatorlarni texnik ko‘riksiz omborga tashlash: Keyingi favqulodda holatga tayyorgarlikni pasaytirish."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "beat_id": "B15",
+      "phase": 5,
+      "sim_time": "20.11.2026 18:30",
+      "temperature_c": -3,
+      "real_timer_sec": 360,
+      "title": "Barqarorlashtirish va 72 soatlik yakuniy hisobot (17–18-bandlar)",
+      "global_media": {
+        "intro_video_slot": "media/video/b15_city_restored_night.mp4",
+        "ambient_sfx": "media/audio/sfx/amb_city.mp3",
+        "tension_bed": "media/audio/sfx/bed_tension.mp3"
+      },
+      "roles": {
+        "R0_CHIEF": {
+          "audio_in": "media/audio/b15_r0_in.mp3",
+          "video_slot": "media/video/b15_r0_final_review.mp4",
+          "prompt_short": "72 soat yakunlandi: elektr 96%, suv 98%, gaz 94%. Odatiy xizmat rejimiga qaytish tartibi?",
+          "options": [
+            {
+              "key": "A",
+              "tier": "optimal",
+              "label": "Bosqichli o‘tish va to‘liq tahlil",
+              "detail": "Chekka tumanda patrul qoladi, 72 soatlik xizmat tahlili o‘tadi, natija yoziladi.",
+              "effects": {
+                "humanSafety": 3,
+                "utilityStability": 3,
+                "publicTrust": 4,
+                "legality": 2
+              },
+              "flags_add": [
+                "b15_clean_standdown"
+              ],
+              "audio_out": "media/audio/b15_r0_out_A.mp3",
+              "rationale": "Bosqichma-bosqich odatiy rejimga o‘tish + 72 soatlik AAR tahlil: Chekka tumanlarda oxirgi tungi patrulni saqlagan holda xavfsizlikni qayta baholash va xizmat tahlili."
+            },
+            {
+              "key": "B",
+              "tier": "partial",
+              "label": "Qo‘shimcha kuchlarni yechish",
+              "detail": "Vaziyat tiklangani uchun barcha kuchlar doimiy joyiga qaytadi.",
+              "effects": {
+                "humanSafety": -2,
+                "publicTrust": -2
+              },
+              "audio_out": "media/audio/b15_r0_out_B.mp3",
+              "rationale": "Barcha qo‘shimcha kuchlarni birdan yechib yuborish: Hali 4% qorong‘i hududlar qolgan paytda tungi patrullarni to‘liq bekor qilish."
+            },
+            {
+              "key": "C",
+              "tier": "suboptimal",
+              "label": "Qisqa hisobot bilan yakunlash",
+              "detail": "Umumiy natija yoziladi, kamchiliklar tahlili o‘tkazilmaydi.",
+              "effects": {
+                "legality": -4,
+                "publicTrust": -4
+              },
+              "audio_out": "media/audio/b15_r0_out_C.mp3",
+              "rationale": "Kamchiliklarni yashirib formal hisobot yopish: Xizmat tekshiruvi va takliflar tayyorlashni o‘tkazmaslik."
+            }
+          ]
+        },
+        "R1_PUBSAFE": {
+          "audio_in": "media/audio/b15_r1_in.mp3",
+          "video_slot": "media/video/b15_r1_case_handover.mp4",
+          "prompt_short": "Inqiroz davrida ushlangan marodyorlar va fuqarolar murojaatlari ijrosi yakunlanmoqda.",
+          "options": [
+            {
+              "key": "A",
+              "tier": "optimal",
+              "label": "Murojaat ijrosi va tergov materiali",
+              "detail": "Dalillar prokuratura nazoratida topshiriladi, patrul qoladi.",
+              "effects": {
+                "legality": 3,
+                "publicTrust": 3
+              },
+              "audio_out": "media/audio/b15_r1_out_A.mp3",
+              "rationale": "Barcha murojaatlar ijrosi + talonchilik materiallarini TTG ga topshirish: Prokuratura nazorati ostida dalillarni qonuniy rasmiylashtirish va oxirgi tungi patrul."
+            },
+            {
+              "key": "B",
+              "tier": "partial",
+              "label": "Yirik ishlarni topshirish",
+              "detail": "Og‘ir jinoyat materiali beriladi, mayda murojaatlar yopiladi, holat kuzatiladi.",
+              "effects": {
+                "publicTrust": -2
+              },
+              "audio_out": "media/audio/b15_r1_out_B.mp3",
+              "rationale": "Faqat yirik jinoyat materiallarini topshirish: Mayda maishiy murojaatlar ijrosini tekshirmaslik."
+            },
+            {
+              "key": "C",
+              "tier": "suboptimal",
+              "label": "Ushlanganlarni qo‘yib yuborish",
+              "detail": "Ish yuki kamayishi uchun qaydsiz ushlanganlar chiqariladi.",
+              "effects": {
+                "legality": -10
+              },
+              "audio_out": "media/audio/b15_r1_out_C.mp3",
+              "rationale": "Qayd etilmagan ushlashlarni hisobotsiz qo‘yib yuborish: Protsessual qonuniylikni buzish."
+            }
+          ]
+        },
+        "R2_YHXB": {
+          "audio_in": "media/audio/b15_r2_in.mp3",
+          "video_slot": "media/video/b15_r2_normal_traffic.mp4",
+          "prompt_short": "Barcha svetoforlar va jamoat transporti tiklandi. YHXB yakuniy chorasi?",
+          "options": [
+            {
+              "key": "A",
+              "tier": "optimal",
+              "label": "Odatiy rejim va svetofor ko‘rigi",
+              "detail": "Svetoforlar tekshiriladi, nosozlari dalolatnomaga yoziladi.",
+              "effects": {
+                "utilityStability": 3,
+                "humanSafety": 2
+              },
+              "audio_out": "media/audio/b15_r2_out_A.mp3",
+              "rationale": "Shtat rejimiga qaytish + nosoz svetoforlar texnik dalolatnomasi: Svetofor va yo‘l belgilarining uzluksiz ishlashini tekshirib odatiy patrulga o‘tish."
+            },
+            {
+              "key": "B",
+              "tier": "partial",
+              "label": "Postlarni yopib qaytish",
+              "detail": "Ekipajlar odatiy patrulga o‘tadi, svetoforni idorasi ko‘radi.",
+              "effects": {
+                "utilityStability": -1
+              },
+              "audio_out": "media/audio/b15_r2_out_B.mp3",
+              "rationale": "Tekshiruvsiz postlarni yopish: Kuchlanishdan kuygan svetofor kontrollerlarini ro‘yxatga olmaslik."
+            },
+            {
+              "key": "C",
+              "tier": "suboptimal",
+              "label": "Cheklovni bir kun uzaytirish",
+              "detail": "Ehtiyot uchun yo‘l cheklovlari ertagacha saqlab turiladi, ijro kuzatiladi.",
+              "effects": {
+                "publicTrust": -3,
+                "utilityStability": -2
+              },
+              "audio_out": "media/audio/b15_r2_out_C.mp3",
+              "rationale": "Asossiz yo‘l cheklovlarini yana 1 kun ushlab turish: Shahar transportida sun’iy tirbandlik yaratish."
+            }
+          ]
+        },
+        "R3_INFO112": {
+          "audio_in": "media/audio/b15_r3_in.mp3",
+          "video_slot": "media/video/b15_r3_final_report.mp4",
+          "prompt_short": "102/112 va Axborot xizmati 72 soatlik yakuniy rasmiy hisobotni e’lon qilmoqda.",
+          "options": [
+            {
+              "key": "A",
+              "tier": "optimal",
+              "label": "Ochiq hisobot va 112 statistikasi",
+              "detail": "Murojaatlar natijasi va xavfsizlik raqamlari e’lon qilinadi, natija yoziladi.",
+              "effects": {
+                "publicTrust": 5,
+                "legality": 2
+              },
+              "audio_out": "media/audio/b15_r3_out_A.mp3",
+              "rationale": "Shaffof yakuniy bayonot + PQ-314 «112» murojaatlar statistikasi: Barcha murojaatlar natijasi va xavfsizlik ko‘rsatkichlarini ochiq e’lon qilish."
+            },
+            {
+              "key": "B",
+              "tier": "partial",
+              "label": "Qisqa matbuot xabari",
+              "detail": "Inqiroz tugagani aytiladi, murojaat raqamlari berilmaydi.",
+              "effects": {
+                "publicTrust": 1
+              },
+              "audio_out": "media/audio/b15_r3_out_B.mp3",
+              "rationale": "Faqat qisqa matbuot xabari berish: Murojaatlar ijrosi bo‘yicha statistika bermaslik."
+            },
+            {
+              "key": "C",
+              "tier": "suboptimal",
+              "label": "Rejani xabarsiz yakunlash",
+              "detail": "Kanallar odatiy rejimga o‘tadi, alohida bayonot berilmaydi.",
+              "effects": {
+                "publicTrust": -4
+              },
+              "audio_out": "media/audio/b15_r3_out_C.mp3",
+              "rationale": "Yakuniy xabar bermasdan favqulodda rejani yopish: Aholini yakuniy holatdan xabardor qilmaslik."
+            }
+          ]
+        },
+        "R4_LOGISTICS": {
+          "audio_in": "media/audio/b15_r4_in.mp3",
+          "video_slot": "media/video/b15_r4_restock.mp4",
+          "prompt_short": "IIO generatorlari, yonilg‘i va TETRA akkumulyatorlari zaxirasini tiklash vaqti.",
+          "options": [
+            {
+              "key": "A",
+              "tier": "optimal",
+              "label": "Zaxirani tiklash va hisobot",
+              "detail": "Dizel, yonilg‘i va TETRA to‘ldiriladi, dalolatnoma yopiladi.",
+              "effects": {
+                "resourceReserve": 8,
+                "utilityStability": 3
+              },
+              "audio_out": "media/audio/b15_r4_out_A.mp3",
+              "rationale": "IIBB dizel/yonilg‘i/TETRA zaxirasini to‘ldirish + moddiy hisobot: Kelgusi favqulodda vaziyatlar uchun IIO zaxiralarini 100% tiklash va shtab dalolatnomasini yopish."
+            },
+            {
+              "key": "B",
+              "tier": "partial",
+              "label": "Markaziy omborni to‘ldirish",
+              "detail": "IIBB ombori tiklanadi, tuman generatorlari keyin ko‘riladi, holat kuzatiladi.",
+              "effects": {
+                "resourceReserve": 2
+              },
+              "audio_out": "media/audio/b15_r4_out_B.mp3",
+              "rationale": "Faqat IIBB markaziy omborini to‘ldirish: Tuman IIO FMB generatorlari yonilg‘isini keyinga qoldirish."
+            },
+            {
+              "key": "C",
+              "tier": "suboptimal",
+              "label": "Sarfni keyinroq hisoblash",
+              "detail": "Ombor ishlayveradi, sarflangan zaxira yil oxirida yoziladi.",
+              "effects": {
+                "resourceReserve": -5,
+                "legality": -3
+              },
+              "audio_out": "media/audio/b15_r4_out_C.mp3",
+              "rationale": "Sarflangan zaxiralarni hisobdan chiqarmasdan qoldirish: Moddiy-texnika ta’minotida tartibsizlik qoldirish."
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

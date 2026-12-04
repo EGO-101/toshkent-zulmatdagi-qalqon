@@ -1,0 +1,476 @@
+{
+  "_izoh": "O’qituvchi sozlaydigan yagona fayl. gain - yutuqlar, loss - yo’qotishlar ko’paytmasi. O’zgartirgach: npm run balance",
+  "gain": {
+    "humanSafety": 0.22,
+    "utilityStability": 0.46,
+    "publicTrust": 0.2,
+    "resourceReserve": 0.8
+  },
+  "loss": {
+    "humanSafety": 0.06,
+    "utilityStability": 0.12,
+    "publicTrust": 0.1,
+    "resourceReserve": 0.8
+  },
+  "noDecisionEffects": {
+    "humanSafety": -0.6,
+    "utilityStability": -0.6,
+    "publicTrust": -0.6,
+    "staffFatigue": 0.5
+  },
+  "debt": {
+    "add": {
+      "partial": 0.15,
+      "suboptimal": 1,
+      "violation": 1.5,
+      "no_decision": 1
+    },
+    "optimalRepay": 0.6,
+    "threshold": 1.4,
+    "cap": 6,
+    "penaltyPerPoint": {
+      "R0_CHIEF": {
+        "staffFatigue": 0.4,
+        "humanSafety": -0.15,
+        "utilityStability": -0.5,
+        "publicTrust": -0.5,
+        "legality": -0.4
+      },
+      "R1_PUBSAFE": {
+        "humanSafety": -1.6,
+        "publicTrust": -0.4
+      },
+      "R2_YHXB": {
+        "utilityStability": -1,
+        "humanSafety": -0.2
+      },
+      "R3_INFO112": {
+        "publicTrust": -3.6,
+        "humanSafety": -0.1
+      },
+      "R4_LOGISTICS": {
+        "resourceReserve": -2.1,
+        "utilityStability": -0.6,
+        "humanSafety": -0.4
+      }
+    }
+  },
+  "recoverRefund": 0.5,
+  "issues": {
+    "b01_slow_hq_sync": {
+      "hitBeat": "B02",
+      "effects": {
+        "utilityStability": -1
+      },
+      "recover": [
+        {
+          "beat": "B03",
+          "role": "R0_CHIEF"
+        }
+      ]
+    },
+    "b01_outer_districts_empty": {
+      "hitBeat": "B03",
+      "effects": {
+        "humanSafety": -2,
+        "publicTrust": -1
+      },
+      "banner": "Chekka tumanlarda naryad yo’q: 102 ga shikoyatlar ko’paydi.",
+      "recover": [
+        {
+          "beat": "B06",
+          "role": "R0_CHIEF"
+        }
+      ]
+    },
+    "b01_metro_crush_risk": {
+      "recover": [
+        {
+          "beat": "B02",
+          "role": "R1_PUBSAFE"
+        }
+      ]
+    },
+    "b01_streets_unpatrolled": {
+      "recover": [
+        {
+          "beat": "B03",
+          "role": "R1_PUBSAFE"
+        }
+      ]
+    },
+    "b01_inner_gridlock": {
+      "recover": [
+        {
+          "beat": "B04",
+          "role": "R2_YHXB"
+        }
+      ]
+    },
+    "b01_total_gridlock": {
+      "recover": [
+        {
+          "beat": "B04",
+          "role": "R2_YHXB"
+        }
+      ]
+    },
+    "b01_false_eta_promise": {
+      "hitBeat": "B07",
+      "effects": {
+        "publicTrust": -3
+      },
+      "banner": "Va’da qilingan chiroq yonmadi: aholi rasmiy xabarlarga ishonmayapti.",
+      "recover": [
+        {
+          "beat": "B08",
+          "role": "R3_INFO112"
+        }
+      ]
+    },
+    "b01_comms_blindness": {
+      "hitBeat": "B04",
+      "effects": {
+        "humanSafety": -1,
+        "utilityStability": -1
+      },
+      "banner": "Ratsiyada shovqin: 2- va 3-kanalda aloqa uzilmoqda.",
+      "recover": [
+        {
+          "beat": "B08",
+          "role": "R3_INFO112"
+        }
+      ]
+    },
+    "b01_no_hospital_audit": {
+      "recover": [
+        {
+          "beat": "B03",
+          "role": "R4_LOGISTICS"
+        }
+      ]
+    },
+    "b01_102_power_drop": {
+      "hitBeat": "B03",
+      "effects": {
+        "humanSafety": -1,
+        "publicTrust": -1
+      },
+      "recover": [
+        {
+          "beat": "B03",
+          "role": "R4_LOGISTICS"
+        }
+      ]
+    },
+    "b02_delayed_rescue": {
+      "hitBeat": "B03",
+      "casualties": 1,
+      "recover": [
+        {
+          "beat": "B03",
+          "role": "R0_CHIEF"
+        }
+      ]
+    },
+    "b02_metro_lockdown": {
+      "hitBeat": "B03",
+      "effects": {
+        "publicTrust": -2
+      },
+      "banner": "Metroda ushlab turilgan yo’lovchilar videosi tarqaldi.",
+      "recover": [
+        {
+          "beat": "B03",
+          "role": "R0_CHIEF"
+        }
+      ]
+    },
+    "b02_exit_crush": {
+      "hitBeat": "B03",
+      "casualties": 1,
+      "recover": [
+        {
+          "beat": "B03",
+          "role": "R1_PUBSAFE"
+        }
+      ]
+    },
+    "b02_passengers_stranded": {
+      "hitBeat": "B03",
+      "effects": {
+        "humanSafety": -1,
+        "publicTrust": -1
+      },
+      "recover": [
+        {
+          "beat": "B03",
+          "role": "R2_YHXB"
+        }
+      ]
+    },
+    "b02_triage_bottleneck": {
+      "hitBeat": "B03",
+      "effects": {
+        "humanSafety": -2
+      },
+      "recover": [
+        {
+          "beat": "B05",
+          "role": "R3_INFO112"
+        }
+      ]
+    },
+    "b03_info_vacuum": {
+      "recover": [
+        {
+          "beat": "B07",
+          "role": "R3_INFO112"
+        }
+      ]
+    },
+    "b05_understaffed_corridor": {
+      "hitBeat": "B06",
+      "effects": {
+        "humanSafety": -1,
+        "staffFatigue": 2
+      },
+      "recover": [
+        {
+          "beat": "B06",
+          "role": "R0_CHIEF"
+        }
+      ]
+    },
+    "b05_icu_critical_delay": {
+      "hitBeat": "B06",
+      "effects": {
+        "humanSafety": -3,
+        "publicTrust": -2
+      },
+      "casualties": 1,
+      "banner": "Reanimatsiyada kechikish: qarindoshlar g’azabda.",
+      "recover": [
+        {
+          "beat": "B06",
+          "role": "R4_LOGISTICS"
+        }
+      ]
+    },
+    "b05_hospital_crowd_tension": {
+      "hitBeat": "B07",
+      "effects": {
+        "publicTrust": -2
+      },
+      "banner": "Shifoxona darvozasi oldida olomon to’plandi.",
+      "recover": [
+        {
+          "beat": "B06",
+          "role": "R1_PUBSAFE"
+        }
+      ]
+    },
+    "b05_tanker_blocked_at_gate": {
+      "hitBeat": "B06",
+      "effects": {
+        "humanSafety": -2,
+        "utilityStability": -1
+      },
+      "recover": [
+        {
+          "beat": "B06",
+          "role": "R1_PUBSAFE"
+        }
+      ]
+    },
+    "b05_diesel_late_40m": {
+      "hitBeat": "B06",
+      "casualties": 1,
+      "recover": [
+        {
+          "beat": "B06",
+          "role": "R2_YHXB"
+        }
+      ]
+    },
+    "b05_convoy_stalled": {
+      "hitBeat": "B06",
+      "casualties": 1,
+      "recover": [
+        {
+          "beat": "B06",
+          "role": "R2_YHXB"
+        }
+      ]
+    },
+    "b05_offline_gap": {
+      "hitBeat": "B06",
+      "effects": {
+        "publicTrust": -1
+      },
+      "recover": [
+        {
+          "beat": "B06",
+          "role": "R3_INFO112"
+        }
+      ]
+    },
+    "b05_hospital_panic": {
+      "hitBeat": "B07",
+      "effects": {
+        "publicTrust": -2
+      },
+      "recover": [
+        {
+          "beat": "B07",
+          "role": "R3_INFO112"
+        }
+      ]
+    },
+    "b05_ssv_uncoordinated": {
+      "hitBeat": "B06",
+      "casualties": 1,
+      "recover": [
+        {
+          "beat": "B06",
+          "role": "R4_LOGISTICS"
+        }
+      ]
+    },
+    "b05_authority_overreach": {
+      "hitBeat": "B07",
+      "effects": {
+        "legality": -4
+      },
+      "banner": "Hokimiyat: IIO vakolatidan chiqqan ko’rsatma bo’yicha izoh so’raldi.",
+      "recover": [
+        {
+          "beat": "B06",
+          "role": "R4_LOGISTICS"
+        }
+      ]
+    },
+    "b06_no_gas_warning": {
+      "recover": [
+        {
+          "beat": "B12",
+          "role": "R3_INFO112"
+        }
+      ]
+    },
+    "b07_unequal_water": {
+      "recover": [
+        {
+          "beat": "B10",
+          "role": "R0_CHIEF"
+        }
+      ]
+    },
+    "b08_panic_spike": {
+      "recover": [
+        {
+          "beat": "B11",
+          "role": "R1_PUBSAFE"
+        }
+      ]
+    },
+    "b09_bonfire_backlash": {
+      "hitBeat": "B10",
+      "effects": {
+        "publicTrust": -2
+      },
+      "recover": [
+        {
+          "beat": "B10",
+          "role": "R0_CHIEF"
+        }
+      ]
+    },
+    "b10_passive_standoff": {
+      "hitBeat": "B11",
+      "effects": {
+        "publicTrust": -2,
+        "staffFatigue": 2
+      },
+      "recover": [
+        {
+          "beat": "B12",
+          "role": "R0_CHIEF"
+        }
+      ]
+    },
+    "b10_crowd_clashes": {
+      "hitBeat": "B11",
+      "effects": {
+        "publicTrust": -2,
+        "legality": -2
+      },
+      "recover": [
+        {
+          "beat": "B12",
+          "role": "R1_PUBSAFE"
+        }
+      ]
+    },
+    "b10_unlawful_detentions": {
+      "hitBeat": "B12",
+      "effects": {
+        "legality": -6,
+        "publicTrust": -3
+      },
+      "banner": "Prokuratura asossiz ushlashlar bo’yicha tekshiruv boshladi.",
+      "recover": [
+        {
+          "beat": "B15",
+          "role": "R1_PUBSAFE"
+        }
+      ]
+    },
+    "b10_aid_blocked_by_ypk": {
+      "hitBeat": "B11",
+      "effects": {
+        "humanSafety": -2
+      },
+      "recover": [
+        {
+          "beat": "B12",
+          "role": "R2_YHXB"
+        }
+      ]
+    },
+    "b10_no_het_rep": {
+      "hitBeat": "B11",
+      "effects": {
+        "publicTrust": -2
+      },
+      "recover": [
+        {
+          "beat": "B13",
+          "role": "R4_LOGISTICS"
+        }
+      ]
+    },
+    "b11_extreme_fatigue": {
+      "hitBeat": "B13",
+      "effects": {
+        "staffFatigue": 4,
+        "humanSafety": -2
+      },
+      "banner": "Charchoq: postlarda xatolar ko’paymoqda.",
+      "recover": [
+        {
+          "beat": "B12",
+          "role": "R4_LOGISTICS"
+        }
+      ]
+    },
+    "b13_second_blackout": {
+      "recover": [
+        {
+          "beat": "B14",
+          "role": "R4_LOGISTICS"
+        }
+      ]
+    }
+  }
+}

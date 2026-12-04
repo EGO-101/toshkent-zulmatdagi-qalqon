@@ -1,0 +1,90 @@
+b01_city_blackout|F||High aerial view over central Tashkent at evening rush hour with the TV tower on the horizon, whole districts already black, only car headlights drawing lines along the avenues|slow drone push forward while the remaining lit districts go dark one sector after another, headlights keep crawling
+b01_r0_cabinet_alert|F|CH|The police chief stands up behind a long walnut desk in a wood-panelled command office as five wall monitors turn on with blank dark screens, an aide holds out a phone|the chief rises and takes the phone, the aide steps back, emergency lamp flickers once
+b01_r1_metro_exits|F|JX|Wide view of a dark Tashkent metro station exit, hundreds of passengers climb the stairs with phone lights, officers keep a clear corridor|passengers walk up steadily, officers wave flashlights to guide them
+b01_r2_dark_crossroads|F|YP|A road police inspector directs traffic by hand in the middle of a huge dark intersection with dead traffic lights, headlights glow in fog|the inspector raises one arm to stop cars and sweeps the baton with the other, cars roll past slowly
+b01_r3_dispatch_112|F|DI|Emergency call hall on backup power, rows of operators in headsets answer calls, dim red emergency light, desk lanterns|operators type and speak, one raises a hand for help, indicator lights blink
+b01_r4_generator_room|F|LO|Basement diesel generator room of police headquarters, two logistics officers check the fuel gauge with a flashlight and a tablet|the generator shakes slightly, one officer turns a valve, exhaust haze drifts
+b02_metro_tunnel_stop|F||Inside a stopped Tashkent metro train in a dark tunnel, passengers stand with phone lights, a train driver with a lantern calms them|lights flicker, the driver walks along the car, passengers turn their heads
+b02_r0_directive|F|CH|Close view of the police chief at the desk with a radio in hand, rescue service liaison in blue-orange jacket beside him over a city map|the chief speaks short firm words into the radio, the liaison points at the map
+b02_r1_lift_sos|F|JX|Dark stairwell of a tall apartment block, rescuers in blue-orange gear hold open elevator doors, a neighbourhood inspector helps an elderly woman step out|doors are pulled wider, the woman steps out holding the inspector's arm, lantern light sways
+b02_r2_bus_bridge|F|YP|Line of city buses with lit windows boards metro passengers on a dark avenue, inspectors keep the bus lane open with cones|passengers board, an inspector waves the first bus forward
+b02_r3_112_triage|F|DI|Close view of a female dispatcher in a headset sorting paper call cards into three trays by lantern light, senior officer watches|she places a card into the first tray and speaks, the officer nods
+b02_r4_torches|F|LO|Police storeroom by lantern light, logistics officers hand out flashlights and radio batteries to a queue of patrol officers|items pass hand to hand, a flashlight is switched on and checked
+b03_hq_briefing|F|CH|Crisis headquarters on emergency power, senior officers around a long table with a large paper city map, lanterns and radios|officers lean in, one moves a marker on the map, the chief points
+b03_r0_5orders|F|CH|The chief counts points on his fingers while four service heads write notes at the table|he lifts a second and third finger, pens move quickly
+b03_r1_critical_objects|F|JX|Two patrol officers and a patrol car guard the gate of an electrical substation at night, transformers behind a fence|a flashlight beam sweeps along the fence, breath vapour rises
+b03_r2_airport_station|F|YP|Night forecourt of Tashkent railway station, travellers with suitcases, an inspector separates a bus lane and an ambulance lane with cones|the ambulance passes, the inspector holds back cars, people walk
+b03_r3_first_bulletin|F|DI|A press officer reads a statement into a microphone in a small radio studio by lantern light, colleague holds the paper sheet|the officer reads calmly, the sheet is turned over
+b03_r4_water_audit|F|LO|Dark water pumping hall, a logistics officer and a water engineer inspect stopped pumps and an analog pressure gauge at zero|the engineer taps the gauge, the officer writes, flashlight moves
+b04_central_gridlock|F||High view of a fully locked central intersection in Tashkent at night, cars bumper to bumper in every direction, dead traffic lights|brake lights pulse, nothing moves, slow drone drift
+b04_r0_pq314|F|CH|The chief signs an order on the desk while a patrol commander and a road police commander stand side by side ready|he signs and hands the paper over, both commanders salute and turn
+b04_r1_ppx_assist|F|JX|Patrol officers putting on reflective vests jump out of a van beside a jammed crossroads and spread between the cars|officers run to positions and start waving flashlights
+b04_r2_green_wave|F|YP|A cleared lane through jammed cars on a wide avenue at night leading to a hospital building, inspectors spaced along it|an ambulance with blue lights speeds through the cleared lane
+b04_r3_traffic_broadcast|F|DI|Patrol car with a roof loudspeaker stops beside jammed cars, an officer speaks into the microphone, drivers listen with windows down|the officer speaks, drivers nod, one car starts turning aside
+b04_r4_route_list|F|LO|Logistics officer passes a route sheet and a stack of reflective vests to a road police inspector at an open van|the sheet is checked with a flashlight, vests are handed over
+b05_rshtyoim_icu_flicker|F||Hospital intensive care ward on weak generator power, lamps dim, nurses check ventilators and bend over covered patients|lamps flicker, a nurse looks up at the lamp, a doctor turns a portable light on
+b05_r0_hospital_call|F|CH|The chief on a desk phone with a worried hospital director on the line, aide marks two hospitals on a map|he listens, frowns, points to the map, the aide draws a line
+b05_r1_hospital_gate|F|JX|Hospital gate at night, officers keep the gate open for an ambulance and a fuel tanker, relatives stand aside calmly|the tanker rolls in slowly, an officer signals it forward
+b05_r2_escort_siren|F|YP|Two road police cars with flashing lights lead a diesel tanker and an ambulance along a dark avenue|the convoy drives forward, lights flash on wet asphalt
+b05_r3_rumor_alert|F|DI|Dispatcher shows a senior officer a phone with a blurred video, other operators on calls behind|she raises the phone, the officer lifts a radio to check the fact
+b05_r4_scada_diesel|F|LO|Monitoring desk in a dark room, logistics officer watches abstract glowing gauge shapes dropping on blank-text screens, holds a phone|a red gauge bar falls, the officer picks up the phone
+b06_gas_fire_alert|F||Small kitchen fire behind a window of an apartment block at night, smoke, residents outside look up, fire engine arrives|flame flickers behind glass, smoke rises, fire engine lights sweep
+b06_r0_risk_map|F|CH|The chief and officers place red, orange and yellow paper markers on a printed map of twelve city districts|hands place markers, the chief nods
+b06_r1_cordon_fire|F|JX|Officers hold a safety cordon with tape in front of a burning apartment block and move residents back, firefighters with hoses|residents step back, hose water arcs, officers spread arms
+b06_r2_gas_queues|F|YP|Kilometre-long queue at a dark fuel station, an inspector lines cars along the curb so a fire engine can pass|cars edge to the curb, the fire engine passes
+b06_r3_gas_warning|F|DI|A police car with a loudspeaker drives slowly between dark apartment blocks, residents listen from balconies|the car rolls slowly, people lean from balconies with lanterns
+b06_r4_fuel_balance|F|LO|Police motor pool at night, logistics officer fills a patrol car from a fuel drum and marks a list|fuel nozzle is inserted, the officer ticks the list
+b07_water_queues|N||Long calm queue of residents with canisters at a water tanker between dark apartment blocks|water pours into canisters, the queue steps forward
+b07_r0_24points|N|CH|The chief with a city official and a mahalla elder in a traditional doppi cap choose aid points on a map by lantern light|the elder points to a block, the official writes
+b07_r1_water_queue_order|N|JX|Officers arrange a separate line for elderly people and mothers with children at a water point|an officer carries a full canister for an elderly man
+b07_r2_water_convoy|N|YP|Three water tankers enter a narrow residential street, an inspector guides them past parked cars|the first tanker turns slowly following hand signals
+b07_r3_leaflets|N|DI|Officers and volunteers hand out printed leaflets at an apartment entrance, one sheet taped on the door|leaflets are handed out, a woman reads by phone light
+b07_r4_water_allocation|N|LO|Logistics officer and a water company manager in a yard with rows of water tankers, checking a list on a tablet|engines start, headlights turn on one by one
+b08_deepfake_rumor|N||Frightened residents in a dark yard gather around glowing phones, worried faces lit by screens|phones pass around, people whisper, one covers her mouth
+b08_r0_info_stance|N|CH|The chief firmly shakes his head refusing a paper offered by an adviser, sanitary doctor in white coat waits with a folder|he pushes the paper back and turns to the doctor
+b08_r1_chorsu_patrol|N|JX|Patrol officers with flashlights near the great blue dome of Chorsu bazaar and a pharmacy, a small drone above|flashlights sweep, the drone hovers and moves sideways
+b08_r2_city_exits|N|YP|Road checkpoint at the edge of the city, streams of cars leaving, inspectors separate lanes with cones and keep one lane free|cars advance in order, an ambulance passes in the free lane
+b08_r3_debunk_radio|N|DI|A press officer speaks into a studio microphone next to a sanitary doctor holding a glass of clear water|the doctor lifts the glass, the officer speaks calmly
+b08_r4_ses_check|N|LO|Small laboratory by lamp light, a sanitary doctor tests a water sample, logistics officer waits with a sealed folder and radio batteries|a drop falls into a tube, the liquid stays clear, the doctor nods
+b09_night_frost_bonfire|S||Snowy courtyard of dark apartment blocks, residents warm themselves around a small bonfire|fire flickers, breath vapour, people hold hands to the heat
+b09_r0_vulnerable|S|CH|The chief reads a list of names of lonely elderly people with a social worker and an inspector at the desk|he marks names, passes the list to the inspector
+b09_r1_mahalla_aid|S|JX|A neighbourhood inspector wraps an elderly woman in a blanket and helps her into a warm patrol car|the blanket is adjusted, the car door opens, warm light inside
+b09_r2_warm_shuttle|S|YP|City bus with warm lit windows on an icy street, an inspector helps families board|people board, the door closes, the bus moves off slowly
+b09_r3_112_elderly|S|DI|Close view of a kind female dispatcher speaking softly into a headset and writing an address, wall clock blurred behind|she nods, writes, waves to a colleague
+b09_r4_heating_shelters|S|LO|School hall as a heating point, heaters and lamps, elderly people with blankets, logistics officer brings a generator and tea urn|tea is poured, steam rises, a heater glows
+b10_yunusobod_crowd_night|S||About three hundred cold frustrated but peaceful residents in front of a power company office at night|the crowd shifts, breath vapour rises, phone lights move
+b10_r0_legal_pressure|S|CH|Nervous adviser puts an unsigned order on the chief's desk, the chief calmly covers it with his palm and shakes his head, law book open|the palm comes down on the paper, he turns the law book to the adviser
+b10_r1_dialogue_line|S|JX|Officers in service caps without shields talk face to face with residents, a body camera visible on a chest, one notes requests|an officer listens and writes, a resident explains with hands
+b10_r2_bypass_lane|S|YP|Inspectors redirect traffic around a street gathering and keep a lane for a warm bus and an ambulance|cars turn aside, the warm bus arrives
+b10_r3_megaphone|S|DI|An officer with a megaphone and a civilian power company manager speak from bus steps, people listen|he speaks, the crowd quiets, some people nod
+b10_r4_warm_bus|S|LO|Warm buses beside the gathering, logistics officers pour hot tea for residents and for officers|steam rises, cups are handed over
+b11_looting_dron|S||Aerial thermal-camera style grey image of a dark street, two bright figures near a broken shop shutter|the drone orbits slowly, the figures move along the wall
+b11_r0_shift_rotation|S|CH|The chief sends tired officers to rest as a fresh shift in clean winter coats lines up in the headquarters yard at dawn|the tired shift walks off, the fresh shift steps forward
+b11_r1_thermal_capture|S|JX|Officers with body cameras lawfully detain two masked men near a broken shutter at dawn, evidence bags on the ground, no drawn weapons|hands are placed behind backs calmly, an officer bags evidence
+b11_r2_ypk_relief|S|YP|At a frosty crossroads a rested inspector replaces a frozen colleague who hands over the baton|the baton is handed over, the tired one walks to a warm van
+b11_r3_tetra_swap|S|DI|Communications officer swaps radio batteries on a charging rack, rows of radios with small green lights|batteries click in, lights turn green one by one
+b11_r4_catering_depot|S|LO|Field kitchen tent in a grey morning, officers receive hot soup, fuel depot guarded behind|ladle pours soup, steam, officers step forward
+b12_water_fight_gas|D||Tense argument in a water queue, people with canisters push, an officer steps between with open hands|people pull back as the officer raises open palms
+b12_r0_orq407|D|CH|The chief speaks sternly into a radio with one hand raised in a clear stop gesture, open law book on the desk|he speaks, lowers the hand onto the law book
+b12_r1_separate_fight|D|JX|Two officers calmly separate arguing men with bare hands and shield a pregnant woman and a child|the men are moved apart, the woman is led aside
+b12_r2_gas_corridor|D|YP|A gas service van and a fire engine drive a cleared street, inspectors turn other cars away far from the area|the van and engine pass, cars turn back
+b12_r3_gas_evac_alert|D|DI|An officer with a megaphone asks residents to leave a street marked with tape, people walk out calmly|he speaks, families walk past with bags
+b12_r4_extra_water|D|LO|A second water tanker arrives at a crowded point, logistics officer guides it in, relieved faces|the tanker stops, the hose is opened
+b13_blackstart_grid|N||Night view of a large substation as first nearby blocks light up while the rest stay dark|blocks switch on one by one, transformers hum
+b13_r0_staged_power|N|CH|The chief and a power engineer look at a step chart with hospital and water icons first, no text|the engineer points step by step, the chief agrees
+b13_r1_unequal_lights|N|JX|One street side bright, the other dark, an inspector explains calmly to residents on the dark side|he points to a paper schedule, residents calm down
+b13_r2_signals_back|N|YP|A traffic light turns green at a crossroads, an inspector steps off the road while the next crossroads is still hand controlled|the light changes, the inspector lowers the baton
+b13_r3_appliance_guide|N|DI|Press officer shows a simple picture card of one lamp on and a heater off for a video address|the card is raised, the officer explains
+b13_r4_pump_restart|N|LO|Water pumping hall as pumps start again under bright lamps, engineer and logistics officer watch the gauge rise|the gauge needle climbs, pump shaft spins
+b14_gas_restart_raid|D||Gas workers with detectors and officers enter an apartment block together in winter daylight|the team walks in, a detector is switched on
+b14_r0_vmq370|D|CH|The chief, a rescue officer and a gas company engineer agree on a block-by-block check plan on a large map|fingers move along the map, hands shake
+b14_r1_door_to_door|D|JX|A neighbourhood inspector and a mahalla elder knock on a door with a gas worker, the woman owner opens|the door opens, they greet, the worker shows the detector
+b14_r2_metro_reopen|D|YP|Commuters enter a reopened Tashkent metro entrance, inspector lets city buses leave|people walk down the stairs, a bus departs
+b14_r3_104_sms|D|DI|Close view of hands opening a window and turning off a gas tap in a kitchen, phone with blurred message on the table|the tap is turned, the window opens, curtain moves
+b14_r4_boiler_rooms|D|LO|Boiler house operators light a large boiler, logistics officer checks backup generators being loaded on a truck|flame lights in the sight glass, a generator is rolled up a ramp
+b15_city_restored_night|R||High aerial view of fully lit Tashkent at night with the TV tower, traffic flowing|slow drone rise, traffic flows smoothly
+b15_r0_final_review|R|CH|Calm command office, the chief closes a folder and thanks the team standing around the table|he closes the folder, shakes hands, tired smiles
+b15_r1_case_handover|R|JX|Officer hands sealed evidence boxes and files to an investigator at a desk, a prosecutor in blue suit watches|the box is passed, a form is signed
+b15_r2_normal_traffic|R|YP|Sunny crossroads with working lights, an inspector checks a traffic controller cabinet with a technician|the light changes, cars move, the cabinet is closed
+b15_r3_final_report|R|DI|Press officer at a briefing table with several microphones, journalists listen|he speaks, cameras flash softly
+b15_r4_restock|R|LO|Bright warehouse, logistics officers stack full fuel cans, generators and charged radio batteries on shelves|the last box is put on the shelf, a list is ticked

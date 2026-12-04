@@ -1,0 +1,1 @@
+{"version":"0.0.1","configurations":[{"name":"qalqon","runtimeExecutable":"npm","runtimeArgs":["start"],"port":2567},{"name":"qalqon-sinov","runtimeExecutable":"node","runtimeArgs":["-e","process.env.PORT=2700;process.env.HTTPS_PORT=2701;import(\"./dist/main.js\")"],"port":2700}]}

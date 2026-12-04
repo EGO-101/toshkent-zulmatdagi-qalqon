@@ -1,0 +1,36 @@
+{
+  "name": "toshkent-zulmatdagi-qalqon",
+  "version": "3.0.0",
+  "description": "Toshkent: Zulmatdagi Qalqon — 5+1 kishilik IIBB B-model multiplayer taktik simulyatori (Unified 3-Team Edition)",
+  "main": "dist/main.js",
+  "scripts": {
+    "predev": "node tools/build_slots.cjs",
+    "prestart": "node tools/build_slots.cjs",
+    "dev": "tsx watch src/main.ts",
+    "build": "tsc",
+    "start": "node dist/main.js",
+    "check": "tsc --noEmit",
+    "test": "tsx --test tests/*.test.ts",
+    "balance": "tsx tools/balance_test.ts"
+  },
+  "dependencies": {
+    "@colyseus/schema": "^5.0.0",
+    "@colyseus/sdk": "^0.18.0",
+    "@colyseus/ws-transport": "^0.18.5",
+    "colyseus": "^0.18.0",
+    "cors": "^2.8.5",
+    "express": "^4.21.2"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.17",
+    "@types/express": "^5.0.0",
+    "@types/node": "^22.0.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true,
+    "msgpackr-extract@3.0.7": true
+  },
+  "type": "module"
+}

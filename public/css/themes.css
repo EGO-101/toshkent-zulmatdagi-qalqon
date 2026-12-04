@@ -1,0 +1,62 @@
+/* 6 ta rang rejimi. Hamma rang shu yerdan olinadi: t0 (eng to'q) ... t5 (eng och), acc — asosiy urg'u, ok/warn/bad — holatlar. */
+:root, html[data-theme="moviy"] {
+  --t0c: 2, 4, 18; --t1c: 8, 13, 46; --t2c: 14, 24, 92; --t3c: 36, 60, 150; --t4c: 124, 160, 240; --t5c: 236, 243, 255;
+  --acc: 46, 108, 255; --hi: 74, 206, 255; --on-acc: #fff;
+  --ok-c: 88, 214, 190; --warn-c: 236, 196, 118; --bad-c: 250, 92, 104;
+  --hair-c: 120, 160, 255; --lit-c: 120, 200, 255;
+  --aurora: radial-gradient(46% 44% at 74% 24%, rgba(30, 70, 255, 0.34), transparent 72%), radial-gradient(40% 46% at 18% 84%, rgba(16, 34, 200, 0.28), transparent 74%);
+}
+html[data-theme="fern"] {
+  --t0c: 10, 20, 18; --t1c: 23, 50, 46; --t2c: 39, 82, 75; --t3c: 77, 123, 115; --t4c: 143, 184, 174; --t5c: 220, 235, 230;
+  --acc: 143, 184, 174; --hi: 190, 222, 213; --on-acc: #0a1412;
+  --ok-c: 136, 208, 166; --warn-c: 222, 198, 138; --bad-c: 226, 122, 108;
+  --hair-c: 190, 222, 213; --lit-c: 214, 236, 226;
+  --aurora: radial-gradient(60% 60% at 78% 70%, rgba(77, 123, 115, 0.6), transparent 74%), radial-gradient(52% 56% at 16% 18%, rgba(39, 82, 75, 0.85), transparent 74%);
+}
+html[data-theme="arktika"] {
+  --t0c: 8, 19, 31; --t1c: 22, 49, 74; --t2c: 46, 79, 107; --t3c: 95, 127, 152; --t4c: 169, 189, 201; --t5c: 232, 239, 243;
+  --acc: 169, 198, 218; --hi: 214, 230, 240; --on-acc: #08131f;
+  --ok-c: 138, 208, 196; --warn-c: 228, 204, 152; --bad-c: 232, 124, 120;
+  --hair-c: 205, 224, 236; --lit-c: 226, 238, 246;
+  --aurora: radial-gradient(70% 54% at 50% 6%, rgba(95, 127, 152, 0.75), transparent 76%), radial-gradient(60% 50% at 70% 92%, rgba(46, 79, 107, 0.75), transparent 76%);
+}
+html[data-theme="polat"] {
+  --t0c: 6, 20, 27; --t1c: 17, 33, 45; --t2c: 37, 55, 69; --t3c: 74, 92, 106; --t4c: 155, 168, 171; --t5c: 204, 208, 207;
+  --acc: 204, 208, 207; --hi: 226, 229, 228; --on-acc: #06141b;
+  --ok-c: 146, 194, 176; --warn-c: 210, 188, 144; --bad-c: 214, 118, 108;
+  --hair-c: 204, 208, 207; --lit-c: 224, 226, 222;
+  --aurora: radial-gradient(60% 70% at 4% 0%, rgba(74, 92, 106, 0.62), transparent 76%), radial-gradient(50% 50% at 96% 100%, rgba(17, 33, 45, 0.9), transparent 76%);
+}
+html[data-theme="chog"] {
+  --t0c: 5, 5, 6; --t1c: 20, 20, 22; --t2c: 34, 34, 37; --t3c: 78, 78, 84; --t4c: 166, 165, 168; --t5c: 246, 243, 240;
+  --acc: 255, 150, 82; --hi: 255, 182, 128; --on-acc: #1c0d03;
+  --ok-c: 176, 206, 160; --warn-c: 255, 206, 120; --bad-c: 255, 84, 74;
+  --hair-c: 255, 255, 255; --lit-c: 255, 176, 108;
+  --aurora: radial-gradient(36% 30% at 50% 102%, rgba(255, 130, 50, 0.3), transparent 74%), radial-gradient(34% 30% at 8% 4%, rgba(255, 130, 50, 0.12), transparent 74%);
+}
+html[data-theme="zumrad"] {
+  --t0c: 5, 31, 32; --t1c: 11, 43, 38; --t2c: 22, 56, 50; --t3c: 35, 83, 71; --t4c: 142, 182, 155; --t5c: 218, 241, 222;
+  --acc: 142, 182, 155; --hi: 201, 168, 119; --on-acc: #051f20;
+  --ok-c: 134, 212, 152; --warn-c: 220, 190, 132; --bad-c: 226, 116, 100;
+  --hair-c: 201, 168, 119; --lit-c: 232, 206, 150;
+  --aurora: radial-gradient(64% 76% at 0% 0%, rgba(35, 83, 71, 0.95), transparent 76%), radial-gradient(40% 40% at 100% 100%, rgba(22, 56, 50, 0.7), transparent 76%);
+}
+
+/* Rang rejimi tanlagichi */
+.th-btn { display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 36px; border-radius: 99px; border: 1px solid var(--border); background: var(--inset); cursor: pointer; flex: none; }
+.th-btn:hover { background: var(--fill-hover); }
+.th-dot { width: 20px; height: 20px; border-radius: 50%; flex: none; border: 1px solid rgba(255, 255, 255, 0.35); }
+.th-pop { position: fixed; z-index: 130; width: 236px; padding: 8px; display: grid; gap: 4px; background: rgba(var(--t1c), 0.86) !important; }
+.th-pop button { display: flex; align-items: center; gap: 11px; min-height: 42px; padding: 6px 10px; border-radius: 13px; border: 1px solid transparent; background: none; text-align: left; font-weight: 600; cursor: pointer; }
+.th-pop button:hover { background: var(--fill-hover); }
+.th-pop button[aria-pressed="true"] { border-color: rgb(var(--acc)); background: rgba(var(--acc), 0.16); }
+.th-pop .th-dot { width: 28px; height: 28px; }
+.th-row { display: flex; gap: 8px; padding: 6px; border-radius: 99px; background: var(--inset); border: 1px solid var(--border-soft); }
+.th-row button { width: 38px; height: 38px; padding: 3px; border-radius: 50%; border: 2px solid transparent; background: none; cursor: pointer; }
+.th-row button:hover { border-color: rgba(255, 255, 255, 0.4); }
+.th-row button[aria-pressed="true"] { border-color: var(--text); }
+.th-row .th-dot { display: block; width: 100%; height: 100%; }
+.lobby-side { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; justify-content: flex-end; }
+@media print { .th-pop { display: none; } }
+html[data-theme="chog"], html[data-theme="zumrad"] { --rest: rgb(var(--t5c)); }
+@media (max-width: 520px) { .lobby-call { flex-wrap: wrap; } .lobby-call input { flex: 1 1 100% !important; max-width: none !important; } .lobby-call .btn { flex: 1; } }

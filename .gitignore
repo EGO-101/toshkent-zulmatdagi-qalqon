@@ -1,0 +1,19 @@
+node_modules/
+dist/
+.env
+*.log
+.DS_Store
+Thumbs.db
+public/media/video/*.mp4
+public/media/room/*.webm
+public/media/room/*.mp4
+public/models/*.glb
+
+data/cert/
+data/aar/
+_media_xom/
+tarqatish/
+
+# Haqiqiy odamlar fotosi: faqat shu kompyuterda qoladi
+public/media/images/slots/_ref/forma/
+desktop.ini

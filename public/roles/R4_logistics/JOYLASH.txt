@@ -1,0 +1,1 @@
+[2-OYNA] Bu yerga R4_logistics.js (IIO ta'minoti + Read-Only SCADA) faylini joylang.

@@ -1,0 +1,463 @@
+{
+ "slots": {
+  "media/video/b01_city_blackout.mp4": {
+   "image": "media/images/slots/b01_city_blackout.jpg",
+   "video": false
+  },
+  "media/video/b01_r0_cabinet_alert.mp4": {
+   "image": "media/images/slots/b01_r0_cabinet_alert.jpg",
+   "video": false
+  },
+  "media/video/b01_r1_metro_exits.mp4": {
+   "image": "media/images/slots/b01_r1_metro_exits.jpg",
+   "video": false
+  },
+  "media/video/b01_r2_dark_crossroads.mp4": {
+   "image": "media/images/slots/b01_r2_dark_crossroads.jpg",
+   "video": false
+  },
+  "media/video/b01_r3_dispatch_112.mp4": {
+   "image": "media/images/slots/b01_r3_dispatch_112.jpg",
+   "video": false
+  },
+  "media/video/b01_r4_generator_room.mp4": {
+   "image": "media/images/slots/b01_r4_generator_room.jpg",
+   "video": false
+  },
+  "media/video/b02_metro_tunnel_stop.mp4": {
+   "image": "media/images/slots/b02_metro_tunnel_stop.jpg",
+   "video": false
+  },
+  "media/video/b02_r0_directive.mp4": {
+   "image": "media/images/slots/b02_r0_directive.jpg",
+   "video": false
+  },
+  "media/video/b02_r1_lift_sos.mp4": {
+   "image": "media/images/slots/b02_r1_lift_sos.jpg",
+   "video": false
+  },
+  "media/video/b02_r2_bus_bridge.mp4": {
+   "image": "media/images/slots/b02_r2_bus_bridge.jpg",
+   "video": false
+  },
+  "media/video/b02_r3_112_triage.mp4": {
+   "image": "media/images/slots/b02_r3_112_triage.jpg",
+   "video": false
+  },
+  "media/video/b02_r4_torches.mp4": {
+   "image": "media/images/slots/b02_r4_torches.jpg",
+   "video": false
+  },
+  "media/video/b03_hq_briefing.mp4": {
+   "image": "media/images/slots/b03_hq_briefing.jpg",
+   "video": false
+  },
+  "media/video/b03_r0_5orders.mp4": {
+   "image": "media/images/slots/b03_r0_5orders.jpg",
+   "video": false
+  },
+  "media/video/b03_r1_critical_objects.mp4": {
+   "image": "media/images/slots/b03_r1_critical_objects.jpg",
+   "video": false
+  },
+  "media/video/b03_r2_airport_station.mp4": {
+   "image": "media/images/slots/b03_r2_airport_station.jpg",
+   "video": false
+  },
+  "media/video/b03_r3_first_bulletin.mp4": {
+   "image": "media/images/slots/b03_r3_first_bulletin.jpg",
+   "video": false
+  },
+  "media/video/b03_r4_water_audit.mp4": {
+   "image": "media/images/slots/b03_r4_water_audit.jpg",
+   "video": false
+  },
+  "media/video/b04_central_gridlock.mp4": {
+   "image": "media/images/slots/b04_central_gridlock.jpg",
+   "video": false
+  },
+  "media/video/b04_r0_pq314.mp4": {
+   "image": "media/images/slots/b04_r0_pq314.jpg",
+   "video": false
+  },
+  "media/video/b04_r1_ppx_assist.mp4": {
+   "image": "media/images/slots/b04_r1_ppx_assist.jpg",
+   "video": false
+  },
+  "media/video/b04_r2_green_wave.mp4": {
+   "image": "media/images/slots/b04_r2_green_wave.jpg",
+   "video": false
+  },
+  "media/video/b04_r3_traffic_broadcast.mp4": {
+   "image": "media/images/slots/b04_r3_traffic_broadcast.jpg",
+   "video": false
+  },
+  "media/video/b04_r4_route_list.mp4": {
+   "image": "media/images/slots/b04_r4_route_list.jpg",
+   "video": false
+  },
+  "media/video/b05_rshtyoim_icu_flicker.mp4": {
+   "image": "media/images/slots/b05_rshtyoim_icu_flicker.jpg",
+   "video": false
+  },
+  "media/video/b05_r0_hospital_call.mp4": {
+   "image": "media/images/slots/b05_r0_hospital_call.jpg",
+   "video": false
+  },
+  "media/video/b05_r1_hospital_gate.mp4": {
+   "image": "media/images/slots/b05_r1_hospital_gate.jpg",
+   "video": false
+  },
+  "media/video/b05_r2_escort_siren.mp4": {
+   "image": "media/images/slots/b05_r2_escort_siren.jpg",
+   "video": false
+  },
+  "media/video/b05_r3_rumor_alert.mp4": {
+   "image": "media/images/slots/b05_r3_rumor_alert.jpg",
+   "video": false
+  },
+  "media/video/b05_r4_scada_diesel.mp4": {
+   "image": "media/images/slots/b05_r4_scada_diesel.jpg",
+   "video": false
+  },
+  "media/video/b06_gas_fire_alert.mp4": {
+   "image": "media/images/slots/b06_gas_fire_alert.jpg",
+   "video": false
+  },
+  "media/video/b06_r0_risk_map.mp4": {
+   "image": "media/images/slots/b06_r0_risk_map.jpg",
+   "video": false
+  },
+  "media/video/b06_r1_cordon_fire.mp4": {
+   "image": "media/images/slots/b06_r1_cordon_fire.jpg",
+   "video": false
+  },
+  "media/video/b06_r2_gas_queues.mp4": {
+   "image": "media/images/slots/b06_r2_gas_queues.jpg",
+   "video": false
+  },
+  "media/video/b06_r3_gas_warning.mp4": {
+   "image": "media/images/slots/b06_r3_gas_warning.jpg",
+   "video": false
+  },
+  "media/video/b06_r4_fuel_balance.mp4": {
+   "image": "media/images/slots/b06_r4_fuel_balance.jpg",
+   "video": false
+  },
+  "media/video/b07_water_queues.mp4": {
+   "image": "media/images/slots/b07_water_queues.jpg",
+   "video": false
+  },
+  "media/video/b07_r0_24points.mp4": {
+   "image": "media/images/slots/b07_r0_24points.jpg",
+   "video": false
+  },
+  "media/video/b07_r1_water_queue_order.mp4": {
+   "image": "media/images/slots/b07_r1_water_queue_order.jpg",
+   "video": false
+  },
+  "media/video/b07_r2_water_convoy.mp4": {
+   "image": "media/images/slots/b07_r2_water_convoy.jpg",
+   "video": false
+  },
+  "media/video/b07_r3_leaflets.mp4": {
+   "image": "media/images/slots/b07_r3_leaflets.jpg",
+   "video": false
+  },
+  "media/video/b07_r4_water_allocation.mp4": {
+   "image": "media/images/slots/b07_r4_water_allocation.jpg",
+   "video": false
+  },
+  "media/video/b08_deepfake_rumor.mp4": {
+   "image": "media/images/slots/b08_deepfake_rumor.jpg",
+   "video": false
+  },
+  "media/video/b08_r0_info_stance.mp4": {
+   "image": "media/images/slots/b08_r0_info_stance.jpg",
+   "video": false
+  },
+  "media/video/b08_r1_chorsu_patrol.mp4": {
+   "image": "media/images/slots/b08_r1_chorsu_patrol.jpg",
+   "video": false
+  },
+  "media/video/b08_r2_city_exits.mp4": {
+   "image": "media/images/slots/b08_r2_city_exits.jpg",
+   "video": false
+  },
+  "media/video/b08_r3_debunk_radio.mp4": {
+   "image": "media/images/slots/b08_r3_debunk_radio.jpg",
+   "video": false
+  },
+  "media/video/b08_r4_ses_check.mp4": {
+   "image": "media/images/slots/b08_r4_ses_check.jpg",
+   "video": false
+  },
+  "media/video/b09_night_frost_bonfire.mp4": {
+   "image": "media/images/slots/b09_night_frost_bonfire.jpg",
+   "video": false
+  },
+  "media/video/b09_r0_vulnerable.mp4": {
+   "image": "media/images/slots/b09_r0_vulnerable.jpg",
+   "video": false
+  },
+  "media/video/b09_r1_mahalla_aid.mp4": {
+   "image": "media/images/slots/b09_r1_mahalla_aid.jpg",
+   "video": false
+  },
+  "media/video/b09_r2_warm_shuttle.mp4": {
+   "image": "media/images/slots/b09_r2_warm_shuttle.jpg",
+   "video": false
+  },
+  "media/video/b09_r3_112_elderly.mp4": {
+   "image": "media/images/slots/b09_r3_112_elderly.jpg",
+   "video": false
+  },
+  "media/video/b09_r4_heating_shelters.mp4": {
+   "image": "media/images/slots/b09_r4_heating_shelters.jpg",
+   "video": false
+  },
+  "media/video/b10_yunusobod_crowd_night.mp4": {
+   "image": "media/images/slots/b10_yunusobod_crowd_night.jpg",
+   "video": false
+  },
+  "media/video/b10_r0_legal_pressure.mp4": {
+   "image": "media/images/slots/b10_r0_legal_pressure.jpg",
+   "video": false
+  },
+  "media/video/b10_r1_dialogue_line.mp4": {
+   "image": "media/images/slots/b10_r1_dialogue_line.jpg",
+   "video": false
+  },
+  "media/video/b10_r2_bypass_lane.mp4": {
+   "image": "media/images/slots/b10_r2_bypass_lane.jpg",
+   "video": false
+  },
+  "media/video/b10_r3_megaphone.mp4": {
+   "image": "media/images/slots/b10_r3_megaphone.jpg",
+   "video": false
+  },
+  "media/video/b10_r4_warm_bus.mp4": {
+   "image": "media/images/slots/b10_r4_warm_bus.jpg",
+   "video": false
+  },
+  "media/video/b11_looting_dron.mp4": {
+   "image": "media/images/slots/b11_looting_dron.jpg",
+   "video": false
+  },
+  "media/video/b11_r0_shift_rotation.mp4": {
+   "image": "media/images/slots/b11_r0_shift_rotation.jpg",
+   "video": false
+  },
+  "media/video/b11_r1_thermal_capture.mp4": {
+   "image": "media/images/slots/b11_r1_thermal_capture.jpg",
+   "video": false
+  },
+  "media/video/b11_r2_ypk_relief.mp4": {
+   "image": "media/images/slots/b11_r2_ypk_relief.jpg",
+   "video": false
+  },
+  "media/video/b11_r3_tetra_swap.mp4": {
+   "image": "media/images/slots/b11_r3_tetra_swap.jpg",
+   "video": false
+  },
+  "media/video/b11_r4_catering_depot.mp4": {
+   "image": "media/images/slots/b11_r4_catering_depot.jpg",
+   "video": false
+  },
+  "media/video/b12_water_fight_gas.mp4": {
+   "image": "media/images/slots/b12_water_fight_gas.jpg",
+   "video": false
+  },
+  "media/video/b12_r0_orq407.mp4": {
+   "image": "media/images/slots/b12_r0_orq407.jpg",
+   "video": false
+  },
+  "media/video/b12_r1_separate_fight.mp4": {
+   "image": "media/images/slots/b12_r1_separate_fight.jpg",
+   "video": false
+  },
+  "media/video/b12_r2_gas_corridor.mp4": {
+   "image": "media/images/slots/b12_r2_gas_corridor.jpg",
+   "video": false
+  },
+  "media/video/b12_r3_gas_evac_alert.mp4": {
+   "image": "media/images/slots/b12_r3_gas_evac_alert.jpg",
+   "video": false
+  },
+  "media/video/b12_r4_extra_water.mp4": {
+   "image": "media/images/slots/b12_r4_extra_water.jpg",
+   "video": false
+  },
+  "media/video/b13_blackstart_grid.mp4": {
+   "image": "media/images/slots/b13_blackstart_grid.jpg",
+   "video": false
+  },
+  "media/video/b13_r0_staged_power.mp4": {
+   "image": "media/images/slots/b13_r0_staged_power.jpg",
+   "video": false
+  },
+  "media/video/b13_r1_unequal_lights.mp4": {
+   "image": "media/images/slots/b13_r1_unequal_lights.jpg",
+   "video": false
+  },
+  "media/video/b13_r2_signals_back.mp4": {
+   "image": "media/images/slots/b13_r2_signals_back.jpg",
+   "video": false
+  },
+  "media/video/b13_r3_appliance_guide.mp4": {
+   "image": "media/images/slots/b13_r3_appliance_guide.jpg",
+   "video": false
+  },
+  "media/video/b13_r4_pump_restart.mp4": {
+   "image": "media/images/slots/b13_r4_pump_restart.jpg",
+   "video": false
+  },
+  "media/video/b14_gas_restart_raid.mp4": {
+   "image": "media/images/slots/b14_gas_restart_raid.jpg",
+   "video": false
+  },
+  "media/video/b14_r0_vmq370.mp4": {
+   "image": "media/images/slots/b14_r0_vmq370.jpg",
+   "video": false
+  },
+  "media/video/b14_r1_door_to_door.mp4": {
+   "image": "media/images/slots/b14_r1_door_to_door.jpg",
+   "video": false
+  },
+  "media/video/b14_r2_metro_reopen.mp4": {
+   "image": "media/images/slots/b14_r2_metro_reopen.jpg",
+   "video": false
+  },
+  "media/video/b14_r3_104_sms.mp4": {
+   "image": "media/images/slots/b14_r3_104_sms.jpg",
+   "video": false
+  },
+  "media/video/b14_r4_boiler_rooms.mp4": {
+   "image": "media/images/slots/b14_r4_boiler_rooms.jpg",
+   "video": false
+  },
+  "media/video/b15_city_restored_night.mp4": {
+   "image": "media/images/slots/b15_city_restored_night.jpg",
+   "video": false
+  },
+  "media/video/b15_r0_final_review.mp4": {
+   "image": "media/images/slots/b15_r0_final_review.jpg",
+   "video": false
+  },
+  "media/video/b15_r1_case_handover.mp4": {
+   "image": "media/images/slots/b15_r1_case_handover.jpg",
+   "video": false
+  },
+  "media/video/b15_r2_normal_traffic.mp4": {
+   "image": "media/images/slots/b15_r2_normal_traffic.jpg",
+   "video": false
+  },
+  "media/video/b15_r3_final_report.mp4": {
+   "image": "media/images/slots/b15_r3_final_report.jpg",
+   "video": false
+  },
+  "media/video/b15_r4_restock.mp4": {
+   "image": "media/images/slots/b15_r4_restock.jpg",
+   "video": false
+  }
+ },
+ "audio": [
+  "media/audio/b01_r0_in.mp3",
+  "media/audio/b01_r1_in.mp3",
+  "media/audio/b01_r2_in.mp3",
+  "media/audio/b01_r3_in.mp3",
+  "media/audio/b01_r4_in.mp3",
+  "media/audio/b02_r0_in.mp3",
+  "media/audio/b02_r1_in.mp3",
+  "media/audio/b02_r2_in.mp3",
+  "media/audio/b02_r3_in.mp3",
+  "media/audio/b02_r4_in.mp3",
+  "media/audio/b03_r0_in.mp3",
+  "media/audio/b03_r1_in.mp3",
+  "media/audio/b03_r2_in.mp3",
+  "media/audio/b03_r3_in.mp3",
+  "media/audio/b03_r4_in.mp3",
+  "media/audio/b04_r0_in.mp3",
+  "media/audio/b04_r1_in.mp3",
+  "media/audio/b04_r2_in.mp3",
+  "media/audio/b04_r3_in.mp3",
+  "media/audio/b04_r4_in.mp3",
+  "media/audio/b05_r0_in.mp3",
+  "media/audio/b05_r1_in.mp3",
+  "media/audio/b05_r2_in.mp3",
+  "media/audio/b05_r3_in.mp3",
+  "media/audio/b05_r4_in.mp3",
+  "media/audio/b06_r0_in.mp3",
+  "media/audio/b06_r1_in.mp3",
+  "media/audio/b06_r2_in.mp3",
+  "media/audio/b06_r3_in.mp3",
+  "media/audio/b06_r4_in.mp3",
+  "media/audio/b07_r0_in.mp3",
+  "media/audio/b07_r1_in.mp3",
+  "media/audio/b07_r2_in.mp3",
+  "media/audio/b07_r3_in.mp3",
+  "media/audio/b07_r4_in.mp3",
+  "media/audio/b08_r0_in.mp3",
+  "media/audio/b08_r1_in.mp3",
+  "media/audio/b08_r2_in.mp3",
+  "media/audio/b08_r3_in.mp3",
+  "media/audio/b08_r4_in.mp3",
+  "media/audio/b09_r0_in.mp3",
+  "media/audio/b09_r1_in.mp3",
+  "media/audio/b09_r2_in.mp3",
+  "media/audio/b09_r3_in.mp3",
+  "media/audio/b09_r4_in.mp3",
+  "media/audio/b10_r0_in.mp3",
+  "media/audio/b10_r1_in.mp3",
+  "media/audio/b10_r2_in.mp3",
+  "media/audio/b10_r3_in.mp3",
+  "media/audio/b10_r4_in.mp3",
+  "media/audio/b11_r0_in.mp3",
+  "media/audio/b11_r1_in.mp3",
+  "media/audio/b11_r2_in.mp3",
+  "media/audio/b11_r3_in.mp3",
+  "media/audio/b11_r4_in.mp3",
+  "media/audio/b12_r0_in.mp3",
+  "media/audio/b12_r1_in.mp3",
+  "media/audio/b12_r2_in.mp3",
+  "media/audio/b12_r3_in.mp3",
+  "media/audio/b12_r4_in.mp3",
+  "media/audio/b13_r0_in.mp3",
+  "media/audio/b13_r1_in.mp3",
+  "media/audio/b13_r2_in.mp3",
+  "media/audio/b13_r3_in.mp3",
+  "media/audio/b13_r4_in.mp3",
+  "media/audio/b14_r0_in.mp3",
+  "media/audio/b14_r1_in.mp3",
+  "media/audio/b14_r2_in.mp3",
+  "media/audio/b14_r3_in.mp3",
+  "media/audio/b14_r4_in.mp3",
+  "media/audio/b15_r0_in.mp3",
+  "media/audio/b15_r1_in.mp3",
+  "media/audio/b15_r2_in.mp3",
+  "media/audio/b15_r3_in.mp3",
+  "media/audio/b15_r4_in.mp3"
+ ],
+ "intro": [
+  {
+   "name": "intro_01_city_lit",
+   "image": "media/intro/intro_01_city_lit.jpg",
+   "video": null
+  },
+  {
+   "name": "intro_02_substation_arc",
+   "image": "media/intro/intro_02_substation_arc.jpg",
+   "video": null
+  },
+  {
+   "name": "intro_03_darkness_wave",
+   "image": "media/intro/intro_03_darkness_wave.jpg",
+   "video": null
+  },
+  {
+   "name": "intro_04_iibb_alarm",
+   "image": "media/intro/intro_04_iibb_alarm.jpg",
+   "video": null
+  }
+ ]
+}
