@@ -114,7 +114,7 @@ if (-not $Server) {
     Write-Host ""
     Write-Host "Server manzilini yoki jamoadosh yuborgan havolani kiriting."
     Write-Host "  Lokal tarmoq:  192.168.1.10   (yoki https://192.168.1.10:2568)"
-    Write-Host "  Internet:      https://zulmatdagi-qalqon.onrender.com/?r=abc12"
+    Write-Host "  Internet:      https://zulmatdagi-qalqon-sjaq.onrender.com/?r=abc12"
     $Server = Ask "Server" $cfg.Server
 }
 if (-not $Server) { Write-Host "Server manzili kiritilmadi." -ForegroundColor Red; exit 1 }
