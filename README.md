@@ -37,7 +37,7 @@ Ushbu arxiv **1-oyna (Backend + 15 tugunli ssenariy + RippleEngine)** to‘liq t
 - Testlar: `npm test`. Yig‘ish: `npm run build`, so‘ng `npm start`.
 - Har bir mashg‘ulot hisoboti `data/aar/` papkasiga yoziladi.
 
-- Ovozlar: `python tools/make_voice.py` (internet va `pip install edge-tts` kerak).
+- Ovozlar (300 ta, har rolga alohida erkak ovozi va o‘z muhit shovqini): `python tools/make_voice_elevenlabs.py` (`ELEVENLABS_API_KEY` va `winget install Gyan.FFmpeg` kerak). Toza ovozlar `_media_xom/voice_raw` da saqlanadi; fonni qayta sozlash bepul: `--fx-only`. Rol muhitlari: `tools/voice_fx.py`.
 - Vaqtinchalik rasmlar: `public/media/images`, asl nusxalar `_media_xom`. Haqiqiy video yoki ovoz qo‘ygach `node tools/build_slots.cjs` ni ishga tushiring.
 
 ## Rasm va videolarni qo‘yish
