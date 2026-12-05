@@ -150,6 +150,7 @@ export class BlackoutRoom extends Room<{ state: BlackoutRoomState }> {
   private elapsedSec = 0;
   private callSeq = 0;
   private lastRadio = new Map<string, number>();
+  private botDelay = new Map<RoleCode, number>();
 
   private code = "";
 
@@ -185,15 +186,17 @@ export class BlackoutRoom extends Room<{ state: BlackoutRoomState }> {
     let previous: PlayerSlot | undefined;
     this.state.players.forEach((p) => {
       if (p.role !== role) return;
-      if (p.connected) throw new Error(`Bu rol (${role}) allaqachon band qilingan.`);
+      if (p.connected && !p.bot) throw new Error(`Bu rol (${role}) allaqachon band qilingan.`);
       previous = p;
     });
 
     const slot = new PlayerSlot();
     slot.sessionId = client.sessionId;
     slot.role = role;
-    slot.callsign = String(options?.callsign || previous?.callsign || role).slice(0, 24);
+    slot.callsign = String(options?.callsign || (previous?.bot ? "" : previous?.callsign) || role).slice(0, 24);
     slot.connected = true;
+    // Bot o'ynayotgan rolga odam kirsa, bot joyini bo'shatadi
+    if (previous?.bot) this.logEvent("link", role, "Bot o‘rniga o‘yinchi kirdi");
     if (previous) {
       slot.submittedCurrentBeat = previous.submittedCurrentBeat;
       slot.lastChoiceKey = previous.lastChoiceKey;
@@ -293,7 +296,69 @@ export class BlackoutRoom extends Room<{ state: BlackoutRoomState }> {
     if (!player) return;
     if (player.connected) this.logEvent("link", player.role, "Chiqdi");
     player.connected = false;
+    if (this.state.status === "running") this.fillWithBots();
     this.resolveIfAllReady();
+  }
+
+  // Odam yo'q faol rollarni bot egallaydi
+  private fillWithBots() {
+    for (const role of ACTIVE_ROLES) {
+      let human: PlayerSlot | undefined;
+      let bot: PlayerSlot | undefined;
+      const stale: string[] = [];
+      this.state.players.forEach((p, id) => {
+        if (p.role !== role) return;
+        if (p.bot) bot = p;
+        else if (p.connected) human = p;
+        else if (!this.droppedSeats.has(id)) stale.push(id); // qaytib kelmaydigan eski joy
+      });
+      if (human || bot) continue;
+      const old = stale.length ? this.state.players.get(stale[0]) : undefined;
+      stale.forEach((id) => this.state.players.delete(id));
+      const slot = new PlayerSlot();
+      slot.submittedCurrentBeat = old?.submittedCurrentBeat ?? false;
+      slot.lastChoiceKey = old?.lastChoiceKey ?? "";
+      slot.sessionId = `bot_${role}`;
+      slot.role = role;
+      slot.callsign = "Bot";
+      slot.connected = true;
+      slot.bot = true;
+      this.state.players.set(slot.sessionId, slot);
+      this.planBot(role);
+      this.logEvent("link", role, "Rolni bot egalladi");
+    }
+  }
+
+  private planBot(role: RoleCode) {
+    const beat = this.scenarioData.beats[this.state.beatIndex];
+    const limit = Math.max(2, (beat?.real_timer_sec ?? 60) - 2);
+    this.botDelay.set(role, Math.min(limit, this.elapsedSec + randomInt(4, 13)));
+  }
+
+  // Bot ko'pincha to'g'ri qaror qiladi, ba'zan xato qiladi; qizil chiziqni hech qachon buzmaydi
+  private runBots() {
+    const beat = this.scenarioData.beats[this.state.beatIndex];
+    if (!beat) return;
+    this.state.players.forEach((p) => {
+      const role = p.role as RoleCode;
+      if (!p.bot || this.pendingChoices.has(role) || !beat.roles[role]) return;
+      if (this.elapsedSec < (this.botDelay.get(role) ?? 0)) return;
+      const options = this.getShuffledOptions(beat, role);
+      const safe = options.filter((o) => !o.red_line_flag && o.tier !== "violation");
+      const pool = safe.length ? safe : options;
+      const weight = (o: ScenarioOption) => ({ optimal: 60, partial: 28, suboptimal: 12, violation: 0 }[o.tier]);
+      let roll = randomInt(pool.reduce((s, o) => s + weight(o), 0) || 1);
+      const chosen = pool.find((o) => (roll -= weight(o)) < 0) || pool[0];
+      this.recordChoice(p, role, beat, KEYS[options.indexOf(chosen)], chosen);
+    });
+  }
+
+  private recordChoice(player: PlayerSlot, role: RoleCode, beat: ScenarioBeat, key: string, chosen: ScenarioOption) {
+    this.pendingChoices.set(role, chosen);
+    player.submittedCurrentBeat = true;
+    player.lastChoiceKey = key;
+    this.responseSecs.set(role, this.elapsedSec);
+    this.logEvent("decision", role, `${key}: ${chosen.label}`);
   }
 
   private attachRoleStateView(client: Client, role: RoleCode) {
@@ -328,6 +393,7 @@ export class BlackoutRoom extends Room<{ state: BlackoutRoomState }> {
       this.state.status = "running";
       this.logEvent("system", player.role, "Mashg‘ulot boshlandi");
       this.loadBeat(0);
+      this.fillWithBots();
     });
 
     this.onMessage("submit_decision", (client, payload: { key: "A" | "B" | "C" }) => {
@@ -346,11 +412,7 @@ export class BlackoutRoom extends Room<{ state: BlackoutRoomState }> {
       const chosen = this.getShuffledOptions(beat, role)[keyIndex];
       if (!chosen) return;
 
-      this.pendingChoices.set(role, chosen);
-      player.submittedCurrentBeat = true;
-      player.lastChoiceKey = payload.key;
-      this.responseSecs.set(role, this.elapsedSec);
-      this.logEvent("decision", role, `${payload.key}: ${chosen.label}`);
+      this.recordChoice(player, role, beat, payload.key, chosen);
 
       client.send("decision_ack", {
         beatId: beat.beat_id,
@@ -616,6 +678,7 @@ export class BlackoutRoom extends Room<{ state: BlackoutRoomState }> {
     this.state.players.forEach((p) => {
       p.submittedCurrentBeat = false;
       p.lastChoiceKey = "";
+      if (p.bot) this.planBot(p.role as RoleCode);
     });
 
     RippleEngine.applyPreBeatModifiers(
@@ -943,6 +1006,10 @@ export class BlackoutRoom extends Room<{ state: BlackoutRoomState }> {
   private stepSecond() {
     if (this.state.status !== "running" || this.state.paused) return;
     this.elapsedSec++;
+    const beatIndex = this.state.beatIndex;
+    this.runBots();
+    this.resolveIfAllReady();
+    if (this.state.status !== "running" || this.state.beatIndex !== beatIndex) return;
 
     applyCorridors(this.state, this.actionContext);
     RippleEngine.tickSecond(this.state, (call) => {

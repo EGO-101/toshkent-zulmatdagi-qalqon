@@ -30,6 +30,7 @@ export class PlayerSlot extends Schema {
   @type("boolean") connected: boolean = true;
   @type("boolean") submittedCurrentBeat: boolean = false;
   @type("string") lastChoiceKey: string = "";
+  @type("boolean") bot: boolean = false; // o'yinchi yetmasa rolni bot o'ynaydi
 }
 
 export class DistrictTelemetry extends Schema {

@@ -125,7 +125,7 @@ test("6 rol: ulanish, fog of war, amallar, qayta kirish, yakun", async () => {
   await until(() => rooms.R1_PUBSAFE.acks.length === 1, "ack");
   const before = rooms.R1_PUBSAFE.beats[0].options.map((o: any) => o.label);
   await rooms.R1_PUBSAFE.leave(true);
-  await until(() => [...rooms.R0_CHIEF.state.players.values()].some((p: any) => p.role === "R1_PUBSAFE" && !p.connected), "chiqdi");
+  await until(() => [...rooms.R0_CHIEF.state.players.values()].some((p: any) => p.role === "R1_PUBSAFE" && p.bot), "chiqdi, o'rnini bot oldi");
   rooms.R1_PUBSAFE = await join("R1_PUBSAFE");
   await until(() => rooms.R1_PUBSAFE.beats.length === 1, "qayta kirish");
   assert.equal(rooms.R1_PUBSAFE.roomId, rooms.R0_CHIEF.roomId);
@@ -171,4 +171,28 @@ test("6 rol: ulanish, fog of war, amallar, qayta kirish, yakun", async () => {
   assert.notEqual(fresh.roomId, oldId);
   await until(() => fresh.state.status === "lobby", "yangi lobbi");
   await fresh.leave();
+});
+
+test("O'yinchi yetmasa bo'sh rollarni bot o'ynaydi", async () => {
+  const teacher = await join("R5_INSTRUCTOR");
+  const chief = await join("R0_CHIEF");
+  teacher.send("start_simulation", {});
+  await until(() => chief.beats.length === 1, "B01");
+  const bots = () => [...teacher.state.players.values()].filter((p: any) => p.bot).map((p: any) => p.role).sort();
+  await until(() => bots().length === 4, "4 bot");
+  assert.deepEqual(bots(), ["R1_PUBSAFE", "R2_YHXB", "R3_INFO112", "R4_LOGISTICS"]);
+
+  // Botni odam almashtiradi
+  const r2 = await join("R2_YHXB");
+  await until(() => r2.beats.length === 1, "R2 kirdi");
+  await until(() => bots().length === 3 && !bots().includes("R2_YHXB"), "R2 boti ketdi");
+
+  // Odamlar javob bersa, botlar o'zi qaror qilib tugunni yopadi
+  chief.send("submit_decision", { key: "A" });
+  r2.send("submit_decision", { key: "B" });
+  await until(() => chief.beats.at(-1)?.beatId === "B02", "botlar qaror qildi", 20000);
+  const b01 = teacher.instructor_update.decisions.filter((d: any) => d.beatId === "B01");
+  assert.equal(b01.length, 5);
+  assert.ok(b01.every((d: any) => d.tier !== "no_decision" && d.tier !== "violation"));
+  for (const r of [teacher, chief, r2]) await r.leave();
 });
