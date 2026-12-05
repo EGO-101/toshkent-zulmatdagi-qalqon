@@ -17,3 +17,7 @@ tarqatish/
 # Haqiqiy odamlar fotosi: faqat shu kompyuterda qoladi
 public/media/images/slots/_ref/forma/
 desktop.ini
+
+ulanish_sozlama.json
+# Tahrirdan oldingi asl rasmlar (zaxira)
+public/media/images/slots/_asl/
