@@ -32,12 +32,12 @@ const RANK = {
 // Doimiy qahramonlar — har kadrda bir xil yuz chiqishi uchun
 const CAST = {
   CH: "POLKOVNIK RUSTAM (the city police chief, head of Tashkent city IIBB): Uzbek man, 52, short black hair with grey temples, clean-shaven, strong square jaw, deep-set dark brown eyes, calm heavy gaze, slightly weathered skin",
-  JX_M: "KAPITAN SHERZOD (patrol-post service PPX officer): Uzbek man, 34, athletic, short black hair, thin trimmed moustache, alert eyes",
+  JX_M: "KAPITAN SHERZOD (patrol-post service PPX officer): Uzbek man, 34, athletic, short black hair, clean-shaven with no moustache, alert eyes",
   JX_F: "KATTA LEYTENANT DILNOZA (mahalla prevention inspector, profilaktika inspektori): Uzbek woman, 30, oval face, dark hair in a neat low bun, warm calm expression",
-  YP: "MAYOR BOBUR (road traffic safety service YHXB inspector): Uzbek man, 40, broad shoulders, short black hair, light stubble, weather-reddened cheeks from the cold",
+  YP: "MAYOR BOBUR (road traffic safety service YHXB inspector): Uzbek man, 40, broad shoulders, short black hair, clean-shaven, weather-reddened cheeks from the cold",
   DI_F: "KATTA LEYTENANT MALIKA (102/112 duty dispatcher): Uzbek woman, 28, dark hair pulled back, small earrings, focused eyes, lightweight headset with a microphone boom",
   DI_M: "MAYOR AZIZ (press service officer, matbuot xizmati): Uzbek man, 38, neat short hair, rectangular thin-frame glasses, clean-shaven",
-  LO: "PODPOLKOVNIK ULUG‘BEK (logistics and supply chief, MTT): Uzbek man, 47, stocky, greying short hair, thick black moustache, practical tired look",
+  LO: "PODPOLKOVNIK ULUG‘BEK (logistics and supply chief, MTT): Uzbek man, 47, stocky, greying short hair, clean-shaven with no moustache, practical tired look",
 };
 
 const WHO = {
@@ -121,11 +121,11 @@ const CAMERA = {
 };
 
 const LOOK =
-  "Photorealistic cinematic documentary still, looks like a real press photo from Uzbekistan, ARRI Alexa look, natural film grain, realistic skin texture, realistic Central Asian (Uzbek) faces, correct hands with five fingers, correct uniform proportions, 16:9, 1920×1080.";
+  "Photorealistic cinematic documentary still, looks like a real press photo from Uzbekistan, ARRI Alexa look, natural film grain, realistic skin texture, realistic Central Asian (Uzbek) faces, every police officer is clean-shaven with no moustache and no beard, correct hands with five fingers, correct uniform proportions, 16:9, 1920×1080.";
 const NOT =
   "No readable text, no letters, no numbers, no logos, no watermark; no visible firearms or weapons, no blood, no injuries.";
 const NEGATIVE =
-  "Russian police uniform, Cyrillic text, ПОЛИЦИЯ, POLICE lettering, American police, sheriff star badge, NYPD, European police checkered pattern, Kazakh or Turkish police uniform, Soviet militsiya grey uniform, red cap band, hammer and sickle, military camouflage, combat helmet, riot shield, rifle, pistol, holster with visible gun, blood, wrong flag, garbled text, extra fingers, deformed hands, duplicate faces, plastic skin, cartoon, anime, 3D render, CGI look, oversaturated colours, watermark, logo.";
+  "moustache on police officers, beard on police officers, Russian police uniform, Cyrillic text, ПОЛИЦИЯ, POLICE lettering, American police, sheriff star badge, NYPD, European police checkered pattern, Kazakh or Turkish police uniform, Soviet militsiya grey uniform, red cap band, hammer and sickle, military camouflage, combat helmet, riot shield, rifle, pistol, holster with visible gun, blood, wrong flag, garbled text, extra fingers, deformed hands, duplicate faces, plastic skin, cartoon, anime, 3D render, CGI look, oversaturated colours, watermark, logo.";
 
 const AUDIO = {
   "": "wind and distant city ambience appropriate to the scene, faint far sirens",
